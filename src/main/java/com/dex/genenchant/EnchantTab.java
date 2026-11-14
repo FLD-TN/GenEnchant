@@ -41,10 +41,11 @@ import java.util.UUID;
  */
 public final class EnchantTab implements MenuTab {
 
-    private static final int ITEM_SLOT = 5;
-    private static final int[] ENCHANT_SLOTS = {12, 13, 14, 15, 16, 21, 22, 23, 24, 25};
-    private static final int INFO_SLOT = 29;
-    private static final int[] LEVEL_SLOTS = {30, 31, 32, 33, 34, 39, 40, 41, 42, 43};
+    /** enchant-menu.layout (content 5 x 7): I item, E enchantments, N information, L levels. */
+    private com.dex.gencore.gui.Layout layout() {
+        return com.dex.gencore.gui.Layout.tab(gui(), "enchant-menu");
+    }
+
     private static final int REMOVE_SLOT = 49;
     private static final int TRIMS_SLOT = 50;
     private static final int REPAIR_SLOT = 51;
@@ -253,7 +254,7 @@ public final class EnchantTab implements MenuTab {
         if (list == null) return out;
         for (String key : list.keys()) {
             Ench e = ench(key);
-            if (e == null || out.size() >= ENCHANT_SLOTS.length) continue;
+            if (e == null || out.size() >= layout().count('E')) continue;
             int max = e.vanilla() != null ? e.vanilla().getMaxLevel() : 5;
             out.put(e, Math.max(1, list.integer(key, max)));
         }
@@ -313,19 +314,24 @@ public final class EnchantTab implements MenuTab {
 
     @Override
     public void render(Player viewer, int page, Pane pane) {
+        var lay = layout();
+        final int ITEM_SLOT = lay.slot('I');
+        final int INFO_SLOT = lay.slot('N');
+        final int[] ENCHANT_SLOTS = lay.all('E');
+        final int[] LEVEL_SLOTS = lay.all('L');
         UUID u = viewer.getUniqueId();
         ItemStack item = item(viewer);
         ItemStack noEnchant = Icons.filler(Icons.material(gui().str("enchant-menu.enchant-filler",
                 "GRAY_STAINED_GLASS_PANE"), Material.GRAY_STAINED_GLASS_PANE));
         ItemStack bundle = Icons.of(gui(), "enchant-menu.level-empty", Material.GRAY_BUNDLE);
         if (item == null) {
-            pane.slot(ITEM_SLOT, Icons.of(gui(), "enchant-menu.no-item", Material.ITEM_FRAME), null);
-            for (int s : ENCHANT_SLOTS) pane.slot(s, noEnchant, null);
-            pane.slot(INFO_SLOT, Icons.of(gui(), "enchant-menu.info-no-item", Material.BOOK), null);
-            for (int s : LEVEL_SLOTS) pane.slot(s, bundle, null);
+            pane.content(ITEM_SLOT, Icons.of(gui(), "enchant-menu.no-item", Material.ITEM_FRAME), null);
+            for (int s : ENCHANT_SLOTS) pane.content(s, noEnchant, null);
+            pane.content(INFO_SLOT, Icons.of(gui(), "enchant-menu.info-no-item", Material.BOOK), null);
+            for (int s : LEVEL_SLOTS) pane.content(s, bundle, null);
             return;
         }
-        pane.slot(ITEM_SLOT, selectedItem(item), click -> {
+        pane.content(ITEM_SLOT, selectedItem(item), click -> {
             giveBack(viewer);
             pane.redraw();
         });
@@ -340,17 +346,17 @@ public final class EnchantTab implements MenuTab {
             lore.addAll(Text.fill(gui().list("enchant-menu.enchants." + e.key() + ".description"), ph));
             lore.add("");
             lore.addAll(Text.fill(gui().list("enchant-menu.enchant.lore-click"), ph));
-            pane.slot(ENCHANT_SLOTS[i++], Icons.of(Material.ENCHANTED_BOOK,
+            pane.content(ENCHANT_SLOTS[i++], Icons.of(Material.ENCHANTED_BOOK,
                     Text.fill(gui().str("enchant-menu.enchant.name", "%color%%name% &fI - %max%"), ph), lore), click -> {
                 chosen.put(u, e.key());
                 plugin.sounds().click(viewer);
                 pane.redraw();
             });
         }
-        for (; i < ENCHANT_SLOTS.length; i++) pane.slot(ENCHANT_SLOTS[i], noEnchant, null);
+        for (; i < ENCHANT_SLOTS.length; i++) pane.content(ENCHANT_SLOTS[i], noEnchant, null);
         if (chosenE == null) {
-            pane.slot(INFO_SLOT, Icons.of(gui(), "enchant-menu.info-pick", Material.BOOK), null);
-            for (int s : LEVEL_SLOTS) pane.slot(s, bundle, null);
+            pane.content(INFO_SLOT, Icons.of(gui(), "enchant-menu.info-pick", Material.BOOK), null);
+            for (int s : LEVEL_SLOTS) pane.content(s, bundle, null);
         } else {
             renderLevels(viewer, item, chosenE, offered.get(chosenE), pane);
         }
@@ -384,10 +390,13 @@ public final class EnchantTab implements MenuTab {
     }
 
     private void renderLevels(Player viewer, ItemStack item, Ench e, int max, Pane pane) {
+        var lay = layout();
+        final int INFO_SLOT = lay.slot('N');
+        final int[] LEVEL_SLOTS = lay.all('L');
         int current = level(item, e);
         int cap = rankCap(viewer);
         Enchantment conflict = conflict(item, e);
-        pane.slot(INFO_SLOT, Icons.of(gui(), "enchant-menu.info-chosen", Material.ENCHANTED_BOOK,
+        pane.content(INFO_SLOT, Icons.of(gui(), "enchant-menu.info-chosen", Material.ENCHANTED_BOOK,
                 "name", name(e), "color", color(e)), null);
         double off = discount();
         for (int i = 0; i < LEVEL_SLOTS.length && i < max; i++) {
@@ -409,7 +418,7 @@ public final class EnchantTab implements MenuTab {
             };
             ItemStack icon = Icons.of(gui(), "enchant-menu.level-" + state, m, ph);
             icon.setAmount(level);
-            pane.slot(LEVEL_SLOTS[i], icon, click -> {
+            pane.content(LEVEL_SLOTS[i], icon, click -> {
                 if (click == ClickType.LEFT && level(item, e) + 1 == level && level <= rankCap(viewer)) {
                     buy(viewer, e, level, pane);
                 }
@@ -528,7 +537,7 @@ public final class EnchantTab implements MenuTab {
 
         @Override
         protected int rows() {
-            return 4;
+            return com.dex.gencore.gui.Layout.menu(gui(), "enchant-remove").rows(4);
         }
 
         @Override
@@ -540,8 +549,9 @@ public final class EnchantTab implements MenuTab {
         protected void draw() {
             ItemStack item = item(viewer);
             if (item == null) return;
-            set(4, selectedItem(item), null);
-            int[] slots = {10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25};
+            var l = com.dex.gencore.gui.Layout.menu(gui(), "enchant-remove");
+            set(l.slot('I'), selectedItem(item), null);
+            int[] slots = l.all('O');
             int i = 0;
             for (Ench e : applied(item)) {
                 if (i >= slots.length) break;
@@ -564,7 +574,7 @@ public final class EnchantTab implements MenuTab {
 
         @Override
         protected int rows() {
-            return 3;
+            return com.dex.gencore.gui.Layout.menu(gui(), "enchant-remove.confirm-menu").rows(3);
         }
 
         @Override
@@ -578,8 +588,9 @@ public final class EnchantTab implements MenuTab {
             if (item == null) return;
             Object[] ph = {"name", name(ench), "color", color(ench), "level", roman(level(item, ench)),
                     "refund", Numbers.money(refund(item, ench))};
-            set(4, selectedItem(item), null);
-            set(11, Icons.of(gui(), "enchant-remove.confirm", Material.LIME_STAINED_GLASS_PANE, ph), click -> {
+            var l = com.dex.gencore.gui.Layout.menu(gui(), "enchant-remove.confirm-menu");
+            set(l.slot('I'), selectedItem(item), null);
+            set(l.slot('Y'), Icons.of(gui(), "enchant-remove.confirm", Material.LIME_STAINED_GLASS_PANE, ph), click -> {
                 removeAll(viewer, ench);
                 ItemStack now = item(viewer);
                 if (now != null && !applied(now).isEmpty()) {
@@ -589,7 +600,7 @@ public final class EnchantTab implements MenuTab {
                     back();
                 }
             });
-            set(15, Icons.of(gui(), "enchant-remove.cancel", Material.RED_STAINED_GLASS_PANE, ph), click -> {
+            set(l.slot('N'), Icons.of(gui(), "enchant-remove.cancel", Material.RED_STAINED_GLASS_PANE, ph), click -> {
                 plugin.sounds().click(viewer);
                 go(new RemoveMenu(viewer, nav));
             });

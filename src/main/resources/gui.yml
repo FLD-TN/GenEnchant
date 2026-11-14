@@ -17,6 +17,13 @@ tabs:
 # Combat > Enchantments (bố cục Pika: 5 đồ đang chọn, 12-16/21-25 enchant, 29 hướng dẫn, 30-34/39-43 level,
 # 49 Remove, 50 Armor Trims, 51 Repair)
 enchant-menu:
+  # Tab (7 chữ / hàng, 5 hàng): I món đồ, E các enchant, N thông tin, L các cấp. Nút xoá / trims / sửa ở chân trang
+  layout:
+    - '...I...'
+    - '.EEEEE.'
+    - '.EEEEE.'
+    - 'NLLLLL.'
+    - '.LLLLL.'
   title-pick: 'Select an item...'
   title-enchant: 'Select an enchantment...'
   # %name%
@@ -208,6 +215,18 @@ enchant-menu:
 # Pika "Remove an enchantment..." (4 hàng: ô 4 món đồ, sách từ ô 10) và "Confirm removal..." (3 hàng: 11 xác nhận,
 # 15 huỷ). %name% %color% %level% %refund%
 enchant-remove:
+  # Menu xoá: I món đồ, O các enchant
+  layout:
+    - '....I....'
+    - '.OOOOOOO.'
+    - '.OOOOOOO.'
+    - '.........'
+  confirm-menu:
+    # Xác nhận xoá: I món đồ, Y xoá, N huỷ
+    layout:
+      - '....I....'
+      - '..Y...N..'
+      - '.........'
   title: 'Remove an enchantment...'
   confirm-title: 'Confirm removal...'
   entry:
