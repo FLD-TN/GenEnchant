@@ -275,7 +275,7 @@ public final class EnchantTab implements MenuTab {
 
     /** Percent off this week ({@code enchant.discount}: week -> percent, highest week not above the current). */
     private double discount() {
-        if (!com.dex.gencore.shop.ShopConfig.discounts) return 0;
+        if (!GenMenuApi.discounts()) return 0;
         Cfg d = cfg().section("enchant.discount");
         if (d == null) return 0;
         TreeMap<Integer, Double> t = new TreeMap<>();
