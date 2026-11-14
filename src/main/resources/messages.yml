@@ -1,0 +1,22 @@
+# GenEnchant - messages.yml
+
+# %price% %balance%
+not-enough-money: '&#FF6B6B✘ Không đủ tiền: cần &a%price%&#FF6B6B, bạn có &a%balance%'
+# %enchant% %level% %price%
+enchanted: '%enchant% &fđã được nâng lên level &6%level%&f! &7(%price%)'
+enchant-not-enchantable: '&#FF6B6B✘ Món này không enchant được'
+# %enchant%
+enchant-conflict: '&#FF6B6B✘ Xung đột với %enchant%'
+enchant-trims-soon: '&#FF6B6BArmor Trims chưa mở'
+enchant-remove-min: '&#FF6B6B✘ Chỉ hạ được enchant từ level II trở lên'
+# %enchant% %refund%
+enchant-removed-all:
+  - '&#7CFC9A✔ Đã xoá %enchant% &#7CFC9Akhỏi món đồ'
+  - '&#7CFC9A✔ Được hoàn &a%refund%'
+enchant-none-to-remove: '&#FF6B6B✘ Món đồ này không còn enchant nào để xoá'
+# %enchant% %level% %refund%
+enchant-removed: '&#7CFC9A✔ %enchant% còn %level% &7(hoàn %refund%)'
+# %price%
+enchant-repaired: '&#7CFC9A✔ Đã sửa đồ &7(%price%)'
+enchant-recovered: '&#7CFC9A✔ Món đồ còn trong menu Enchant lần trước đã được trả lại'
+enchant-returned-mail: '&#FFD166(!) Túi đồ đầy, món đồ trong menu Enchant được gửi vào hộp thư &7(/mail)'

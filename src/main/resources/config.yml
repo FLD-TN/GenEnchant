@@ -1,0 +1,68 @@
+# GenEnchant - config.yml: giá, cấp tối đa, hoàn tiền xoá enchant, sửa đồ (enchant), lửa Fire Aspect / Flame.
+# Nhóm menu tổng chứa tab Enchant
+menu:
+  group: combat
+
+enchant:
+  # Pika không giới hạn level theo rank. true = bật giới hạn theo bảng tier-max-level bên dưới
+  rank-limit: false
+  # Rank có quyền gencore.enchant.tier.<n>: level phù phép cao nhất mua được (không có quyền = tier 0)
+  tier-max-level:
+    0: 2
+    1: 3
+    3: 4
+    5: 5
+  # Giá = price-per-level x level x level
+  default-price-per-level: 5000
+  price-per-level:
+    sharpness: 8000
+    protection: 8000
+    efficiency: 4000
+    unbreaking: 4000
+  # Giá từng level (I, II, III...). Pika: Protection I 500, II 25.000, III 500.000; từ IV trở đi là ước lượng.
+  # Enchant không có trong prices dùng default-prices.
+  default-prices: [500, 25000, 500000, 5000000, 50000000, 500000000]
+  prices:
+    # Strength (cúp): I 25K, II 500K, III 10M (Pika), IV / V ước lượng x20 mỗi level
+    strength: [25000, 500000, 10000000, 200000000, 4000000000]
+  # Giảm giá enchant theo tuần (tuần: %), chỉ dùng khi discounts.enabled: true. Pika đang giảm 50%.
+  discount: {}
+  # Nút Remove Enchantments (Pika): chọn 1 enchant, xác nhận, xoá hẳn enchant đó và hoàn % tổng giá các level đã mua
+  remove-refund-percent: 10
+  # Nút Repair Item: giá mỗi điểm độ bền bị mất
+  repair-cost-per-point: 50
+  # Nút Armor Trims: lệnh chạy bằng người chơi (trống = báo chưa mở)
+  trims-command: ''
+  # Enchant hiện theo loại đồ (thứ tự = ô 12-16 rồi 21-25, tối đa 10), số = level cao nhất.
+  # Loại: helmet chestplate leggings boots sword axe pickaxe shovel hoe spear bow crossbow trident mace
+  # fishing_rod shield elytra. Pika: mũ có Protection, Curse of Vanishing, Unbreaking, Thorns (I - VI).
+  items:
+    helmet: { protection: 6, vanishing_curse: 1, unbreaking: 6, thorns: 6 }
+    chestplate: { protection: 6, vanishing_curse: 1, unbreaking: 6, thorns: 6 }
+    leggings: { protection: 6, vanishing_curse: 1, unbreaking: 6, thorns: 6 }
+    boots: { protection: 6, vanishing_curse: 1, unbreaking: 6, thorns: 6 }
+    # Pika (14/11/2026): kiếm / rìu Knockback III, Fire Aspect V; spear Lunge III; cung Flame V, Punch V;
+    # nỏ Quick Charge VI, Piercing V. Cúp: Strength I - V (riêng GenPvP: mỗi level +1 hit vào block thủ), không Fortune.
+    # Lưu ý vanilla: Flame trên I không mạnh hơn (lửa luôn 5 giây); Quick Charge V trở lên = nạp tức thì.
+    sword: { sharpness: 6, fire_aspect: 5, knockback: 3, unbreaking: 6, vanishing_curse: 1 }
+    axe: { sharpness: 6, efficiency: 5, fire_aspect: 5, knockback: 3, unbreaking: 6, vanishing_curse: 1 }
+    pickaxe: { strength: 5, efficiency: 6, unbreaking: 6, vanishing_curse: 1 }
+    shovel: { efficiency: 6, unbreaking: 6, vanishing_curse: 1 }
+    spear: { sharpness: 6, lunge: 3, fire_aspect: 5, knockback: 3, unbreaking: 6, vanishing_curse: 1 }
+    bow: { power: 6, punch: 5, flame: 5, infinity: 1, unbreaking: 6, vanishing_curse: 1 }
+    crossbow: { quick_charge: 6, multishot: 1, piercing: 5, unbreaking: 6, vanishing_curse: 1 }
+    mace: { density: 5, breach: 4, wind_burst: 3, unbreaking: 6, vanishing_curse: 1 }
+    trident: { loyalty: 3, impaling: 5, riptide: 3, unbreaking: 6, vanishing_curse: 1 }
+    shield: { unbreaking: 6, vanishing_curse: 1 }
+    elytra: { unbreaking: 6, vanishing_curse: 1 }
+
+# Lửa của Fire Aspect / Flame: thời gian cháy không quá max-seconds (vanilla: Fire Aspect II = 8 giây, Flame = 5 giây),
+# cấp cao hơn chỉ làm mỗi giây cháy đau hơn: damage = nhân theo cấp (I, II, III, IV, V)
+enchant-fire:
+  enabled: true
+  fire-aspect:
+    max-seconds: 8
+    damage: [1.0, 1.0, 1.25, 1.5, 2.0]
+  flame:
+    max-seconds: 5
+    damage: [1.0, 1.25, 1.5, 1.75, 2.0]

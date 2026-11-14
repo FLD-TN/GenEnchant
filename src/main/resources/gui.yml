@@ -1,0 +1,238 @@
+# GenEnchant - gui.yml: menu Enchant, menu xoá enchant, icon tab.
+
+tabs:
+  enchant:
+    title: 'Phù phép'
+    material: ENCHANTED_BOOK
+    name: '&#C3A6FFPhù phép'
+    # %max%
+    lore:
+      - '&#BFC7D5Phù phép đồ trong túi'
+      - ''
+      - '&#FFD166Thông tin:'
+      - '&7⬩ Level tối đa của bạn: &f%max%'
+      - ''
+      - '&8[&#7CFC9AChuột trái để mở&8]'
+
+# Combat > Enchantments (bố cục Pika: 5 đồ đang chọn, 12-16/21-25 enchant, 29 hướng dẫn, 30-34/39-43 level,
+# 49 Remove, 50 Armor Trims, 51 Repair)
+enchant-menu:
+  title-pick: 'Select an item...'
+  title-enchant: 'Select an enchantment...'
+  # %name%
+  title-upgrading: 'Upgrading %name%...'
+  no-item:
+    material: ITEM_FRAME
+    name: '&#FF5555✘ No Item Selected'
+    lore:
+      - '&fClick an item in your inventory'
+      - '&fto begin enchanting!'
+  # ô enchant trống (12-16, 21-25)
+  enchant-filler: GRAY_STAINED_GLASS_PANE
+  info-no-item:
+    material: BOOK
+    name: '&#FF5555✘ No Item Selected'
+    lore:
+      - '&fClick an item in your inventory'
+      - '&fto begin enchanting!'
+  # ô level khi chưa chọn enchant (30-34, 39-43)
+  level-empty:
+    material: GRAY_BUNDLE
+    name: '&7Enchantment Level'
+    lore:
+      - '&7Select an enchantment above.'
+  selected:
+    lore-top:
+      - ''
+      - '&#8A9BB0| &#C9D3E0Enchants'
+    none:
+      - '&7No Enchants'
+    line: '&#8A9BB0| %color%%name% %level%'
+    lore-bottom:
+      - ''
+      - '&7Click to take it back.'
+  # %name% %color% %max%
+  enchant:
+    name: '%color%%name% &fI - %max%'
+    lore-top:
+      - '&7Enchantment Category'
+      - ''
+    lore-click:
+      - '&#FFD24C▸ &fClick to browse %color%%name% &fupgrades.'
+    lore-remove:
+      - '&#FF5555▸ &fClick to lower %color%%name% &fby one level.'
+  info-pick:
+    material: BOOK
+    name: '&#7CFC00Select an Enchantment'
+    lore:
+      - '&fClick one of the enchantments above'
+      - '&fto begin upgrading it.'
+  # %name% %color%
+  info-chosen:
+    material: ENCHANTED_BOOK
+    name: '&#7CFC00Upgrading %color%%name%'
+    lore:
+      - '&7Upgrade Menu'
+      - ''
+      - '&fClick the colored buttons on the right'
+      - '&fto purchase enchantment levels.'
+      - ''
+      - '&#7CFC00Progress your item and boost power!'
+  # giá: %price% đã gồm giá gạch khi có giảm giá
+  price: '&a%price%'
+  price-discount: '&c&m%base%&r &a%price%'
+  # Ô level (số trên ô = level). %name% %color% %level% %price% %conflict%
+  level-owned:
+    name: '%color%%name% %level%'
+    lore:
+      - '&7Enchantment Level Upgrade'
+      - ''
+      - '&fYour item already has this enchantment level.'
+  level-buy:
+    name: '%color%%name% %level%'
+    lore:
+      - '&7Enchantment Level Upgrade'
+      - ''
+      - '&fCost:'
+      - '&8| &a$ Money %price%'
+      - ''
+      - '&#FFD24C▸ &eLeft Click to upgrade with &a$ Money'
+  level-poor:
+    name: '%color%%name% %level%'
+    lore:
+      - '&7Enchantment Level Upgrade'
+      - ''
+      - '&fCost:'
+      - '&8| &a$ Money %price%'
+      - ''
+      - '&#FF5555▸ &cYou cannot afford this with &a$ Money'
+  level-previous:
+    name: '%color%%name% %level%'
+    lore:
+      - '&7Enchantment Level Upgrade'
+      - ''
+      - '&fYou must unlock lower enchant levels first.'
+  level-locked:
+    name: '%color%%name% %level%'
+    lore:
+      - '&7Enchantment Level Upgrade'
+      - ''
+      - '&cLocked'
+  level-conflict:
+    name: '%color%%name% %level%'
+    lore:
+      - '&7Enchantment Level Upgrade'
+      - ''
+      - '&cCannot be combined with %conflict%.'
+  # %refund%
+  remove:
+    material: GRINDSTONE
+    name: '&#55FFFFRemove Enchantments'
+    lore:
+      - '&7Item Modification'
+      - ''
+      - '&fRemove an enchantment from your'
+      - '&fitem entirely.'
+      - ''
+      - '&fRefunds %refund%% of what its levels cost.'
+      - ''
+      - '&#FFD24C▸ &eClick to select'
+  remove-on:
+    material: GRINDSTONE
+    name: '&#55FFFFRemove Enchantments &a(Active)'
+    lore:
+      - '&fClick an enchantment above to lower'
+      - '&fit by one level.'
+      - ''
+      - '&#FFD24C▸ &eClick to stop removing'
+  trims:
+    material: SMITHING_TABLE
+    name: '&#FF55FFArmor Trims'
+    lore:
+      - '&7Item Modification'
+      - ''
+      - '&fApply a trim to this piece to'
+      - '&fchange how it looks.'
+      - ''
+      - '&#FFD24C▸ &eClick to open'
+  # %cost% %damage%
+  repair:
+    material: ANVIL
+    name: '&#FFAA00Repair Item'
+    lore:
+      - '&7Item Maintenance'
+      - ''
+      - '&fCost: &a%cost%'
+      - ''
+      - '&#FFD24C▸ &eClick to repair'
+  repair-full:
+    material: ANVIL
+    name: '&#FFAA00Repair Item'
+    lore:
+      - '&7Item Maintenance'
+      - ''
+      - '&aThis item is already at max durability.'
+  # Tên, màu và mô tả từng enchant
+  enchants:
+    protection: { name: 'Protection', color: '&#4F86E8', description: ['&fReduce the amount of incoming damage.'] }
+    vanishing_curse: { name: 'Curse of Vanishing', color: '&#FF5555', description: ['&fThis item will vanish on death.'] }
+    unbreaking: { name: 'Unbreaking', color: '&#9C86E0', description: ['&fLose less durability when using the item.'] }
+    thorns: { name: 'Thorns', color: '&#55D655', description: ['&fDeal damage to enemies when they hit you.'] }
+    swift_sneak: { name: 'Swift Sneak', color: '&#55FFFF', description: ['&fMove faster while sneaking.'] }
+    feather_falling: { name: 'Feather Falling', color: '&#F2EDC4', description: ['&fTake less fall damage.'] }
+    depth_strider: { name: 'Depth Strider', color: '&#3F76E4', description: ['&fMove faster under water.'] }
+    sharpness: { name: 'Sharpness', color: '&#FF5555', description: ['&fDeal more melee damage.'] }
+    fire_aspect: { name: 'Fire Aspect', color: '&#FF9900', description: ['&fSets your target on fire.'] }
+    knockback: { name: 'Knockback', color: '&#BFC7D5', description: ['&fPushes your target further away.'] }
+    looting: { name: 'Looting', color: '&#FFD24C', description: ['&fMobs drop more loot.'] }
+    sweeping_edge: { name: 'Sweeping Edge', color: '&#55FFFF', description: ['&fStronger sweep attacks.'] }
+    efficiency: { name: 'Efficiency', color: '&#7CFC9A', description: ['&fMine and chop faster.'] }
+    fortune: { name: 'Fortune', color: '&#FFD24C', description: ['&fBlocks drop more items.'] }
+    power: { name: 'Power', color: '&#FF5555', description: ['&fArrows deal more damage.'] }
+    punch: { name: 'Punch', color: '&#BFC7D5', description: ['&fArrows push targets further.'] }
+    flame: { name: 'Flame', color: '&#FF9900', description: ['&fArrows set targets on fire.'] }
+    infinity: { name: 'Infinity', color: '&#B57BFF', description: ['&fShooting does not use arrows.'] }
+    quick_charge: { name: 'Quick Charge', color: '&#55FFFF', description: ['&fLoad the crossbow faster.'] }
+    multishot: { name: 'Multishot', color: '&#B57BFF', description: ['&fShoots three arrows at once.'] }
+    piercing: { name: 'Piercing', color: '&#BFC7D5', description: ['&fArrows pass through targets.'] }
+    density: { name: 'Density', color: '&#8B6B61', description: ['&fMore damage the further you fall.'] }
+    breach: { name: 'Breach', color: '&#FF5555', description: ['&fIgnores part of the armor.'] }
+    wind_burst: { name: 'Wind Burst', color: '&#55FFFF', description: ['&fLaunches you up after a smash.'] }
+    loyalty: { name: 'Loyalty', color: '&#7CFC9A', description: ['&fThe trident comes back to you.'] }
+    impaling: { name: 'Impaling', color: '&#3F76E4', description: ['&fMore damage to wet targets.'] }
+    riptide: { name: 'Riptide', color: '&#55FFFF', description: ['&fLaunch yourself in water or rain.'] }
+    lunge: { name: 'Lunge', color: '&#55FFFF', description: ['&fDash forward with your spear.'] }
+    # riêng GenPvP (cúp): mỗi level +1 hit vào block thủ
+    strength: { name: 'Strength', color: '&#FF5555', description: ['&fDeal 1 more damage to protected blocks per break.'] }
+
+# Pika "Remove an enchantment..." (4 hàng: ô 4 món đồ, sách từ ô 10) và "Confirm removal..." (3 hàng: 11 xác nhận,
+# 15 huỷ). %name% %color% %level% %refund%
+enchant-remove:
+  title: 'Remove an enchantment...'
+  confirm-title: 'Confirm removal...'
+  entry:
+    material: ENCHANTED_BOOK
+    name: '&#FF5555Remove %color%%name% %level%'
+    lore:
+      - '&7Enchantment'
+      - ''
+      - '&fYou get back:'
+      - '&7⬩ &a%refund%'
+      - ''
+      - '&e▸ Click here to remove it'
+  confirm:
+    material: LIME_STAINED_GLASS_PANE
+    name: '&a&lConfirm'
+    lore:
+      - ''
+      - '&fThis removes %color%%name% %level%'
+      - '&ffrom your item entirely.'
+      - ''
+      - '&fYou get back:'
+      - '&7⬩ &f%refund%'
+  cancel:
+    material: RED_STAINED_GLASS_PANE
+    name: '&c&lCancel'
+    lore:
+      - ''
+      - '&fKeep the enchantment.'

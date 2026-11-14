@@ -1,0 +1,17 @@
+name: GenEnchant
+version: '${version}'
+main: com.dex.genenchant.GenEnchantPlugin
+api-version: '1.21'
+author: Dex
+description: GenPvP enchanting - Enchant tab (levels, remove, repair, Strength), Fire Aspect / Flame fire
+depend: [GenCore]
+
+commands:
+  genenchant:
+    description: GenEnchant admin
+    usage: /genenchant reload
+
+permissions:
+  genenchant.admin:
+    description: /genenchant
+    default: op
