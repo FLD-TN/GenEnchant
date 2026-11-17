@@ -12,7 +12,7 @@ tabs:
       - '&#FFD166Thông tin:'
       - '&7⬩ Level tối đa của bạn: &f%max%'
       - ''
-      - '&#FFD24C▸ &eChuột trái để mở'
+      - '&8[&#7CFC9AChuột trái để mở&8]'
 
 # Combat > Enchantments (bố cục Pika: 5 đồ đang chọn, 12-16/21-25 enchant, 29 hướng dẫn, 30-34/39-43 level,
 # 49 Remove, 50 Armor Trims, 51 Repair)
@@ -57,7 +57,7 @@ enchant-menu:
     line: '&#8A9BB0| %color%%name% %level%'
     lore-bottom:
       - ''
-      - '&#FFD24C▸ &eChuột trái để lấy lại'
+      - '&7Chuột trái để lấy lại'
   # %name% %color% %max%
   enchant:
     name: '%color%%name% &fI - %max%'
@@ -65,9 +65,9 @@ enchant-menu:
       - '&7Loại phù phép'
       - ''
     lore-click:
-      - '&#FFD24C▸ &fChuột trái để xem cấp %color%%name%'
+      - '&8[&#7CFC9AChuột trái để xem cấp %color%%name%&8]'
     lore-remove:
-      - '&#FF5555▸ &fChuột trái để giảm %color%%name% &f1 cấp'
+      - '&8[&#FF8A8AChuột trái để giảm %color%%name% &#FF8A8A1 cấp&8]'
   info-pick:
     material: BOOK
     name: '&#7CFC00Chọn phù phép'
@@ -103,7 +103,7 @@ enchant-menu:
       - '&fGiá:'
       - '&8| &a%price% $'
       - ''
-      - '&#FFD24C▸ &eChuột trái để nâng cấp bằng tiền'
+      - '&8[&#7CFC9AChuột trái để nâng cấp bằng tiền&8]'
   level-poor:
     name: '%color%%name% %level%'
     lore:
@@ -143,7 +143,7 @@ enchant-menu:
       - ''
       - '&fHoàn lại %refund%% số tiền đã nâng.'
       - ''
-      - '&#FFD24C▸ &eChuột trái để chọn'
+      - '&8[&#7CFC9AChuột trái để chọn&8]'
   remove-on:
     material: GRINDSTONE
     name: '&#55FFFFGỡ phù phép &a(Đang bật)'
@@ -151,7 +151,7 @@ enchant-menu:
       - '&fBấm một phù phép ở trên để'
       - '&fgiảm 1 cấp.'
       - ''
-      - '&#FFD24C▸ &eChuột trái để thôi gỡ'
+      - '&8[&#FF8A8AChuột trái để thôi gỡ&8]'
   trims:
     material: SMITHING_TABLE
     name: '&#FF55FFHoạ tiết giáp'
@@ -161,7 +161,7 @@ enchant-menu:
       - '&fGắn hoạ tiết lên món giáp'
       - '&fđể đổi vẻ ngoài.'
       - ''
-      - '&#FFD24C▸ &eChuột trái để mở'
+      - '&8[&#7CFC9AChuột trái để mở&8]'
   # %cost% %damage%
   repair:
     material: ANVIL
@@ -171,7 +171,7 @@ enchant-menu:
       - ''
       - '&fGiá: &a%cost%'
       - ''
-      - '&#FFD24C▸ &eChuột trái để sửa'
+      - '&8[&#7CFC9AChuột trái để sửa&8]'
   repair-full:
     material: ANVIL
     name: '&#FFAA00Sửa đồ'
@@ -238,7 +238,7 @@ enchant-remove:
       - '&fBạn nhận lại:'
       - '&7⬩ &a%refund%'
       - ''
-      - '&e▸ Chuột trái để gỡ'
+      - '&8[&#7CFC9AChuột trái để gỡ&8]'
   confirm:
     material: LIME_STAINED_GLASS_PANE
     name: '&aXác nhận'
