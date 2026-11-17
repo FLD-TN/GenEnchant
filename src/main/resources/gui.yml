@@ -12,7 +12,7 @@ tabs:
       - '&#FFD166Thông tin:'
       - '&7⬩ Level tối đa của bạn: &f%max%'
       - ''
-      - '&8[&#7CFC9AChuột trái để mở&8]'
+      - '&#FFD24C▸ &eChuột trái để mở'
 
 # Combat > Enchantments (bố cục Pika: 5 đồ đang chọn, 12-16/21-25 enchant, 29 hướng dẫn, 30-34/39-43 level,
 # 49 Remove, 50 Armor Trims, 51 Repair)
@@ -57,7 +57,7 @@ enchant-menu:
     line: '&#8A9BB0| %color%%name% %level%'
     lore-bottom:
       - ''
-      - '&7Chuột trái để lấy lại'
+      - '&#FFD24C▸ &eChuột trái để lấy lại'
   # %name% %color% %max%
   enchant:
     name: '%color%%name% &fI - %max%'

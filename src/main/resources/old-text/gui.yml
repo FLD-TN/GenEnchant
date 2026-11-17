@@ -239,3 +239,12 @@ enchant-remove:
     lore:
     - ''
     - '&fKeep the enchantment.'
+tabs:
+  enchant:
+    lore:
+    - '&#BFC7D5Phù phép đồ trong túi'
+    - ''
+    - '&#FFD166Thông tin:'
+    - '&7⬩ Level tối đa của bạn: &f%max%'
+    - ''
+    - '&8[&#7CFC9AChuột trái để mở&8]'
