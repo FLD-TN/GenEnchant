@@ -31,12 +31,12 @@ import java.util.TreeMap;
 import java.util.UUID;
 
 /**
- * {@code enchant} (Pika "Select an item..." / "Select an enchantment..." / "Upgrading X..."). A click on an item of
+ * {@code enchant} (Pika "Chọn vật phẩm..." / "Chọn phù phép..." / "Upgrading X..."). A click on an item of
  * the inventory moves it into the menu (slot 5); it goes back to the inventory when the menu is closed, another tab
  * is opened, slot 5 is clicked or another item is picked - the menu keeps nothing. Slots: 12-16 / 21-25 the item's
  * enchantments (gray panes when none), 29 help / the chosen enchantment, 30-34 / 39-43 its levels (gray bundles
  * before one is chosen; then a pane per level, amount = level: lime owned, yellow next, red locked), 49 remove
- * (Pika "Remove an enchantment..." then "Confirm removal..."), 50 armor trims (armor only), 51 repair.
+ * (Pika "Gỡ phù phép..." then "Xác nhận gỡ..."), 50 armor trims (armor only), 51 repair.
  * Pickaxes have GenPvP's own Strength I - V (1 more hit on protection blocks per level, {@link CustomEnchants}).
  */
 public final class EnchantTab implements MenuTab {
@@ -85,10 +85,10 @@ public final class EnchantTab implements MenuTab {
     @Override
     public String title(Player viewer) {
         UUID u = viewer.getUniqueId();
-        if (held.get(u) == null) return gui().str("enchant-menu.title-pick", "Select an item...");
+        if (held.get(u) == null) return gui().str("enchant-menu.title-pick", "Chọn vật phẩm...");
         Ench e = chosen.containsKey(u) ? ench(chosen.get(u)) : null;
-        if (e == null) return gui().str("enchant-menu.title-enchant", "Select an enchantment...");
-        return Text.fill(gui().str("enchant-menu.title-upgrading", "Upgrading %name%..."), "name", name(e));
+        if (e == null) return gui().str("enchant-menu.title-enchant", "Chọn phù phép...");
+        return Text.fill(gui().str("enchant-menu.title-upgrading", "Nâng cấp %name%..."), "name", name(e));
     }
 
     // ------------------------------------------------------------------ the held item
@@ -126,7 +126,7 @@ public final class EnchantTab implements MenuTab {
     private static void deliver(GenEnchantPlugin plugin, Player p, ItemStack it) {
         Map<Integer, ItemStack> left = p.getInventory().addItem(it);
         if (left.isEmpty()) return;
-        GenMenuApi.mail(p.getUniqueId(), plugin.gui().str("enchant-menu.mail-sender", "Enchanting"),
+        GenMenuApi.mail(p.getUniqueId(), plugin.gui().str("enchant-menu.mail-sender", "Phù phép"),
                 new ArrayList<>(left.values()));
         plugin.send(p, "enchant-returned-mail");
     }
@@ -529,7 +529,7 @@ public final class EnchantTab implements MenuTab {
         }
     }
 
-    /** "Remove an enchantment...": the item on top, one book per enchantment from slot 10. */
+    /** "Gỡ phù phép...": the item on top, one book per enchantment from slot 10. */
     private final class RemoveMenu extends Sub {
         RemoveMenu(Player viewer, SubMenus nav) {
             super(viewer, nav);
@@ -542,7 +542,7 @@ public final class EnchantTab implements MenuTab {
 
         @Override
         protected String title() {
-            return gui().str("enchant-remove.title", "Remove an enchantment...");
+            return gui().str("enchant-remove.title", "Gỡ phù phép...");
         }
 
         @Override
@@ -563,7 +563,7 @@ public final class EnchantTab implements MenuTab {
         }
     }
 
-    /** "Confirm removal...": 11 confirm, 15 cancel (back to the remove menu). */
+    /** "Xác nhận gỡ...": 11 confirm, 15 cancel (back to the remove menu). */
     private final class ConfirmRemove extends Sub {
         private final Ench ench;
 
@@ -579,7 +579,7 @@ public final class EnchantTab implements MenuTab {
 
         @Override
         protected String title() {
-            return gui().str("enchant-remove.confirm-title", "Confirm removal...");
+            return gui().str("enchant-remove.confirm-title", "Xác nhận gỡ...");
         }
 
         @Override

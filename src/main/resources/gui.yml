@@ -24,67 +24,67 @@ enchant-menu:
     - '.EEEEE.'
     - 'NLLLLL.'
     - '.LLLLL.'
-  title-pick: 'Select an item...'
-  title-enchant: 'Select an enchantment...'
+  title-pick: 'Chọn vật phẩm...'
+  title-enchant: 'Chọn phù phép...'
   # %name%
-  title-upgrading: 'Upgrading %name%...'
+  title-upgrading: 'Nâng cấp %name%...'
   no-item:
     material: ITEM_FRAME
-    name: '&#FF5555✘ No Item Selected'
+    name: '&#FF5555✘ Chưa chọn vật phẩm'
     lore:
-      - '&fClick an item in your inventory'
-      - '&fto begin enchanting!'
+      - '&fBấm một món trong túi đồ'
+      - '&fđể bắt đầu phù phép!'
   # ô enchant trống (12-16, 21-25)
   enchant-filler: GRAY_STAINED_GLASS_PANE
   info-no-item:
     material: BOOK
-    name: '&#FF5555✘ No Item Selected'
+    name: '&#FF5555✘ Chưa chọn vật phẩm'
     lore:
-      - '&fClick an item in your inventory'
-      - '&fto begin enchanting!'
+      - '&fBấm một món trong túi đồ'
+      - '&fđể bắt đầu phù phép!'
   # ô level khi chưa chọn enchant (30-34, 39-43)
   level-empty:
     material: GRAY_BUNDLE
-    name: '&7Enchantment Level'
+    name: '&7Cấp phù phép'
     lore:
-      - '&7Select an enchantment above.'
+      - '&7Chọn một phù phép ở trên.'
   selected:
     lore-top:
       - ''
-      - '&#8A9BB0| &#C9D3E0Enchants'
+      - '&#8A9BB0| &#C9D3E0Phù phép'
     none:
-      - '&7No Enchants'
+      - '&7Chưa có phù phép'
     line: '&#8A9BB0| %color%%name% %level%'
     lore-bottom:
       - ''
-      - '&7Click to take it back.'
+      - '&8[&#7FDBFFChuột trái để lấy lại&8]'
   # %name% %color% %max%
   enchant:
     name: '%color%%name% &fI - %max%'
     lore-top:
-      - '&7Enchantment Category'
+      - '&7Loại phù phép'
       - ''
     lore-click:
-      - '&#FFD24C▸ &fClick to browse %color%%name% &fupgrades.'
+      - '&8[&#7CFC9AChuột trái để xem cấp %color%%name%&8]'
     lore-remove:
-      - '&#FF5555▸ &fClick to lower %color%%name% &fby one level.'
+      - '&8[&#FF8A8AChuột trái để giảm %color%%name% &#FF8A8A1 cấp&8]'
   info-pick:
     material: BOOK
-    name: '&#7CFC00Select an Enchantment'
+    name: '&#7CFC00Chọn phù phép'
     lore:
-      - '&fClick one of the enchantments above'
-      - '&fto begin upgrading it.'
+      - '&fBấm một phù phép ở trên'
+      - '&fđể bắt đầu nâng cấp.'
   # %name% %color%
   info-chosen:
     material: ENCHANTED_BOOK
-    name: '&#7CFC00Upgrading %color%%name%'
+    name: '&#7CFC00Nâng cấp %color%%name%'
     lore:
-      - '&7Upgrade Menu'
+      - '&7Menu nâng cấp'
       - ''
-      - '&fClick the colored buttons on the right'
-      - '&fto purchase enchantment levels.'
+      - '&fBấm các nút màu bên phải'
+      - '&fđể mua cấp phù phép.'
       - ''
-      - '&#7CFC00Progress your item and boost power!'
+      - '&#7CFC00Nâng đồ để mạnh hơn!'
   # giá: %price% đã gồm giá gạch khi có giảm giá
   price: '&a%price%'
   price-discount: '&c&m%base%&r &a%price%'
@@ -92,125 +92,125 @@ enchant-menu:
   level-owned:
     name: '%color%%name% %level%'
     lore:
-      - '&7Enchantment Level Upgrade'
+      - '&7Nâng cấp phù phép'
       - ''
-      - '&fYour item already has this enchantment level.'
+      - '&fĐồ của bạn đã có cấp này.'
   level-buy:
     name: '%color%%name% %level%'
     lore:
-      - '&7Enchantment Level Upgrade'
+      - '&7Nâng cấp phù phép'
       - ''
-      - '&fCost:'
-      - '&8| &a$ Money %price%'
+      - '&fGiá:'
+      - '&8| &a%price% $'
       - ''
-      - '&#FFD24C▸ &eLeft Click to upgrade with &a$ Money'
+      - '&8[&#7CFC9AChuột trái để nâng cấp bằng tiền&8]'
   level-poor:
     name: '%color%%name% %level%'
     lore:
-      - '&7Enchantment Level Upgrade'
+      - '&7Nâng cấp phù phép'
       - ''
-      - '&fCost:'
-      - '&8| &a$ Money %price%'
+      - '&fGiá:'
+      - '&8| &a%price% $'
       - ''
-      - '&#FF5555▸ &cYou cannot afford this with &a$ Money'
+      - '&#FF6B6B✘ Không đủ tiền'
   level-previous:
     name: '%color%%name% %level%'
     lore:
-      - '&7Enchantment Level Upgrade'
+      - '&7Nâng cấp phù phép'
       - ''
-      - '&fYou must unlock lower enchant levels first.'
+      - '&fCần mở các cấp thấp hơn trước.'
   level-locked:
     name: '%color%%name% %level%'
     lore:
-      - '&7Enchantment Level Upgrade'
+      - '&7Nâng cấp phù phép'
       - ''
-      - '&cLocked'
+      - '&#FF6B6B✘ Chưa mở khoá'
   level-conflict:
     name: '%color%%name% %level%'
     lore:
-      - '&7Enchantment Level Upgrade'
+      - '&7Nâng cấp phù phép'
       - ''
-      - '&cCannot be combined with %conflict%.'
+      - '&cKhông dùng chung được với %conflict%.'
   # %refund%
   remove:
     material: GRINDSTONE
-    name: '&#55FFFFRemove Enchantments'
+    name: '&#55FFFFGỡ phù phép'
     lore:
-      - '&7Item Modification'
+      - '&7Chỉnh sửa vật phẩm'
       - ''
-      - '&fRemove an enchantment from your'
-      - '&fitem entirely.'
+      - '&fGỡ hẳn một phù phép'
+      - '&fkhỏi đồ của bạn.'
       - ''
-      - '&fRefunds %refund%% of what its levels cost.'
+      - '&fHoàn lại %refund%% số tiền đã nâng.'
       - ''
-      - '&#FFD24C▸ &eClick to select'
+      - '&8[&#7CFC9AChuột trái để chọn&8]'
   remove-on:
     material: GRINDSTONE
-    name: '&#55FFFFRemove Enchantments &a(Active)'
+    name: '&#55FFFFGỡ phù phép &a(Đang bật)'
     lore:
-      - '&fClick an enchantment above to lower'
-      - '&fit by one level.'
+      - '&fBấm một phù phép ở trên để'
+      - '&fgiảm 1 cấp.'
       - ''
-      - '&#FFD24C▸ &eClick to stop removing'
+      - '&8[&#FF8A8AChuột trái để thôi gỡ&8]'
   trims:
     material: SMITHING_TABLE
-    name: '&#FF55FFArmor Trims'
+    name: '&#FF55FFHoạ tiết giáp'
     lore:
-      - '&7Item Modification'
+      - '&7Chỉnh sửa vật phẩm'
       - ''
-      - '&fApply a trim to this piece to'
-      - '&fchange how it looks.'
+      - '&fGắn hoạ tiết lên món giáp'
+      - '&fđể đổi vẻ ngoài.'
       - ''
-      - '&#FFD24C▸ &eClick to open'
+      - '&8[&#7CFC9AChuột trái để mở&8]'
   # %cost% %damage%
   repair:
     material: ANVIL
-    name: '&#FFAA00Repair Item'
+    name: '&#FFAA00Sửa đồ'
     lore:
-      - '&7Item Maintenance'
+      - '&7Bảo trì vật phẩm'
       - ''
-      - '&fCost: &a%cost%'
+      - '&fGiá: &a%cost%'
       - ''
-      - '&#FFD24C▸ &eClick to repair'
+      - '&8[&#7CFC9AChuột trái để sửa&8]'
   repair-full:
     material: ANVIL
-    name: '&#FFAA00Repair Item'
+    name: '&#FFAA00Sửa đồ'
     lore:
-      - '&7Item Maintenance'
+      - '&7Bảo trì vật phẩm'
       - ''
-      - '&aThis item is already at max durability.'
+      - '&aMón này đã đầy độ bền.'
   # Tên, màu và mô tả từng enchant
   enchants:
-    protection: { name: 'Protection', color: '&#4F86E8', description: ['&fReduce the amount of incoming damage.'] }
-    vanishing_curse: { name: 'Curse of Vanishing', color: '&#FF5555', description: ['&fThis item will vanish on death.'] }
-    unbreaking: { name: 'Unbreaking', color: '&#9C86E0', description: ['&fLose less durability when using the item.'] }
-    thorns: { name: 'Thorns', color: '&#55D655', description: ['&fDeal damage to enemies when they hit you.'] }
-    swift_sneak: { name: 'Swift Sneak', color: '&#55FFFF', description: ['&fMove faster while sneaking.'] }
-    feather_falling: { name: 'Feather Falling', color: '&#F2EDC4', description: ['&fTake less fall damage.'] }
-    depth_strider: { name: 'Depth Strider', color: '&#3F76E4', description: ['&fMove faster under water.'] }
-    sharpness: { name: 'Sharpness', color: '&#FF5555', description: ['&fDeal more melee damage.'] }
-    fire_aspect: { name: 'Fire Aspect', color: '&#FF9900', description: ['&fSets your target on fire.'] }
-    knockback: { name: 'Knockback', color: '&#BFC7D5', description: ['&fPushes your target further away.'] }
-    looting: { name: 'Looting', color: '&#FFD24C', description: ['&fMobs drop more loot.'] }
-    sweeping_edge: { name: 'Sweeping Edge', color: '&#55FFFF', description: ['&fStronger sweep attacks.'] }
-    efficiency: { name: 'Efficiency', color: '&#7CFC9A', description: ['&fMine and chop faster.'] }
-    fortune: { name: 'Fortune', color: '&#FFD24C', description: ['&fBlocks drop more items.'] }
-    power: { name: 'Power', color: '&#FF5555', description: ['&fArrows deal more damage.'] }
-    punch: { name: 'Punch', color: '&#BFC7D5', description: ['&fArrows push targets further.'] }
-    flame: { name: 'Flame', color: '&#FF9900', description: ['&fArrows set targets on fire.'] }
-    infinity: { name: 'Infinity', color: '&#B57BFF', description: ['&fShooting does not use arrows.'] }
-    quick_charge: { name: 'Quick Charge', color: '&#55FFFF', description: ['&fLoad the crossbow faster.'] }
-    multishot: { name: 'Multishot', color: '&#B57BFF', description: ['&fShoots three arrows at once.'] }
-    piercing: { name: 'Piercing', color: '&#BFC7D5', description: ['&fArrows pass through targets.'] }
-    density: { name: 'Density', color: '&#8B6B61', description: ['&fMore damage the further you fall.'] }
-    breach: { name: 'Breach', color: '&#FF5555', description: ['&fIgnores part of the armor.'] }
-    wind_burst: { name: 'Wind Burst', color: '&#55FFFF', description: ['&fLaunches you up after a smash.'] }
-    loyalty: { name: 'Loyalty', color: '&#7CFC9A', description: ['&fThe trident comes back to you.'] }
-    impaling: { name: 'Impaling', color: '&#3F76E4', description: ['&fMore damage to wet targets.'] }
-    riptide: { name: 'Riptide', color: '&#55FFFF', description: ['&fLaunch yourself in water or rain.'] }
-    lunge: { name: 'Lunge', color: '&#55FFFF', description: ['&fDash forward with your spear.'] }
+    protection: { name: 'Protection', color: '&#4F86E8', description: ['&fGiảm sát thương phải nhận.'] }
+    vanishing_curse: { name: 'Curse of Vanishing', color: '&#FF5555', description: ['&fMón này biến mất khi bạn chết.'] }
+    unbreaking: { name: 'Unbreaking', color: '&#9C86E0', description: ['&fDùng đồ ít hao độ bền hơn.'] }
+    thorns: { name: 'Thorns', color: '&#55D655', description: ['&fGây sát thương ngược lên kẻ đánh bạn.'] }
+    swift_sneak: { name: 'Swift Sneak', color: '&#55FFFF', description: ['&fĐi nhanh hơn khi ngồi.'] }
+    feather_falling: { name: 'Feather Falling', color: '&#F2EDC4', description: ['&fNgã ít mất máu hơn.'] }
+    depth_strider: { name: 'Depth Strider', color: '&#3F76E4', description: ['&fĐi nhanh hơn dưới nước.'] }
+    sharpness: { name: 'Sharpness', color: '&#FF5555', description: ['&fĐánh cận chiến mạnh hơn.'] }
+    fire_aspect: { name: 'Fire Aspect', color: '&#FF9900', description: ['&fĐốt cháy mục tiêu.'] }
+    knockback: { name: 'Knockback', color: '&#BFC7D5', description: ['&fĐẩy mục tiêu bật xa hơn.'] }
+    looting: { name: 'Looting', color: '&#FFD24C', description: ['&fMob rơi nhiều đồ hơn.'] }
+    sweeping_edge: { name: 'Sweeping Edge', color: '&#55FFFF', description: ['&fĐòn chém quét mạnh hơn.'] }
+    efficiency: { name: 'Efficiency', color: '&#7CFC9A', description: ['&fĐào và chặt nhanh hơn.'] }
+    fortune: { name: 'Fortune', color: '&#FFD24C', description: ['&fBlock rơi nhiều đồ hơn.'] }
+    power: { name: 'Power', color: '&#FF5555', description: ['&fMũi tên gây nhiều sát thương hơn.'] }
+    punch: { name: 'Punch', color: '&#BFC7D5', description: ['&fMũi tên đẩy mục tiêu bật xa hơn.'] }
+    flame: { name: 'Flame', color: '&#FF9900', description: ['&fMũi tên đốt cháy mục tiêu.'] }
+    infinity: { name: 'Infinity', color: '&#B57BFF', description: ['&fBắn không tốn mũi tên.'] }
+    quick_charge: { name: 'Quick Charge', color: '&#55FFFF', description: ['&fLên dây nỏ nhanh hơn.'] }
+    multishot: { name: 'Multishot', color: '&#B57BFF', description: ['&fBắn 3 mũi tên cùng lúc.'] }
+    piercing: { name: 'Piercing', color: '&#BFC7D5', description: ['&fMũi tên xuyên qua mục tiêu.'] }
+    density: { name: 'Density', color: '&#8B6B61', description: ['&fRơi càng cao đập càng đau.'] }
+    breach: { name: 'Breach', color: '&#FF5555', description: ['&fBỏ qua một phần giáp.'] }
+    wind_burst: { name: 'Wind Burst', color: '&#55FFFF', description: ['&fBật bạn lên cao sau cú đập.'] }
+    loyalty: { name: 'Loyalty', color: '&#7CFC9A', description: ['&fĐinh ba tự bay về tay bạn.'] }
+    impaling: { name: 'Impaling', color: '&#3F76E4', description: ['&fĐánh mạnh hơn mục tiêu bị ướt.'] }
+    riptide: { name: 'Riptide', color: '&#55FFFF', description: ['&fPhóng người đi khi ở dưới nước hoặc trời mưa.'] }
+    lunge: { name: 'Lunge', color: '&#55FFFF', description: ['&fLao tới trước cùng ngọn giáo.'] }
     # riêng GenPvP (cúp): mỗi level +1 hit vào block thủ
-    strength: { name: 'Strength', color: '&#FF5555', description: ['&fDeal 1 more damage to protected blocks per break.'] }
+    strength: { name: 'Strength', color: '&#FF5555', description: ['&fMỗi lần đập gây thêm 1 sát thương lên block thủ.'] }
 
 # Pika "Remove an enchantment..." (4 hàng: ô 4 món đồ, sách từ ô 10) và "Confirm removal..." (3 hàng: 11 xác nhận,
 # 15 huỷ). %name% %color% %level% %refund%
@@ -227,31 +227,31 @@ enchant-remove:
       - '....I....'
       - '..Y...N..'
       - '.........'
-  title: 'Remove an enchantment...'
-  confirm-title: 'Confirm removal...'
+  title: 'Gỡ phù phép...'
+  confirm-title: 'Xác nhận gỡ...'
   entry:
     material: ENCHANTED_BOOK
-    name: '&#FF5555Remove %color%%name% %level%'
+    name: '&#FF5555Gỡ %color%%name% %level%'
     lore:
-      - '&7Enchantment'
+      - '&7Phù phép'
       - ''
-      - '&fYou get back:'
+      - '&fBạn nhận lại:'
       - '&7⬩ &a%refund%'
       - ''
-      - '&e▸ Click here to remove it'
+      - '&8[&#7CFC9AChuột trái để gỡ&8]'
   confirm:
     material: LIME_STAINED_GLASS_PANE
-    name: '&a&lConfirm'
+    name: '&aXác nhận'
     lore:
       - ''
-      - '&fThis removes %color%%name% %level%'
-      - '&ffrom your item entirely.'
+      - '&fGỡ %color%%name% %level%'
+      - '&fkhỏi đồ của bạn.'
       - ''
-      - '&fYou get back:'
+      - '&fBạn nhận lại:'
       - '&7⬩ &f%refund%'
   cancel:
     material: RED_STAINED_GLASS_PANE
-    name: '&c&lCancel'
+    name: '&cHuỷ'
     lore:
       - ''
-      - '&fKeep the enchantment.'
+      - '&fGiữ lại phù phép.'

@@ -1,0 +1,241 @@
+# Chữ mặc định của jar trước (tiếng Anh). Dòng nào trên server còn đúng chữ này thì dùng chữ mới của jar.
+enchant-menu:
+  title-pick: Select an item...
+  title-enchant: Select an enchantment...
+  title-upgrading: Upgrading %name%...
+  no-item:
+    name: '&#FF5555✘ No Item Selected'
+    lore:
+    - '&fClick an item in your inventory'
+    - '&fto begin enchanting!'
+  info-no-item:
+    name: '&#FF5555✘ No Item Selected'
+    lore:
+    - '&fClick an item in your inventory'
+    - '&fto begin enchanting!'
+  level-empty:
+    name: '&7Enchantment Level'
+    lore:
+    - '&7Select an enchantment above.'
+  selected:
+    lore-top:
+    - ''
+    - '&#8A9BB0| &#C9D3E0Enchants'
+    none:
+    - '&7No Enchants'
+    lore-bottom:
+    - ''
+    - '&7Click to take it back.'
+  enchant:
+    lore-top:
+    - '&7Enchantment Category'
+    - ''
+    lore-click:
+    - '&#FFD24C▸ &fClick to browse %color%%name% &fupgrades.'
+    lore-remove:
+    - '&#FF5555▸ &fClick to lower %color%%name% &fby one level.'
+  info-pick:
+    name: '&#7CFC00Select an Enchantment'
+    lore:
+    - '&fClick one of the enchantments above'
+    - '&fto begin upgrading it.'
+  info-chosen:
+    name: '&#7CFC00Upgrading %color%%name%'
+    lore:
+    - '&7Upgrade Menu'
+    - ''
+    - '&fClick the colored buttons on the right'
+    - '&fto purchase enchantment levels.'
+    - ''
+    - '&#7CFC00Progress your item and boost power!'
+  level-owned:
+    lore:
+    - '&7Enchantment Level Upgrade'
+    - ''
+    - '&fYour item already has this enchantment level.'
+  level-buy:
+    lore:
+    - '&7Enchantment Level Upgrade'
+    - ''
+    - '&fCost:'
+    - '&8| &a$ Money %price%'
+    - ''
+    - '&#FFD24C▸ &eLeft Click to upgrade with &a$ Money'
+  level-poor:
+    lore:
+    - '&7Enchantment Level Upgrade'
+    - ''
+    - '&fCost:'
+    - '&8| &a$ Money %price%'
+    - ''
+    - '&#FF5555▸ &cYou cannot afford this with &a$ Money'
+  level-previous:
+    lore:
+    - '&7Enchantment Level Upgrade'
+    - ''
+    - '&fYou must unlock lower enchant levels first.'
+  level-locked:
+    lore:
+    - '&7Enchantment Level Upgrade'
+    - ''
+    - '&cLocked'
+  level-conflict:
+    lore:
+    - '&7Enchantment Level Upgrade'
+    - ''
+    - '&cCannot be combined with %conflict%.'
+  remove:
+    name: '&#55FFFFRemove Enchantments'
+    lore:
+    - '&7Item Modification'
+    - ''
+    - '&fRemove an enchantment from your'
+    - '&fitem entirely.'
+    - ''
+    - '&fRefunds %refund%% of what its levels cost.'
+    - ''
+    - '&#FFD24C▸ &eClick to select'
+  remove-on:
+    name: '&#55FFFFRemove Enchantments &a(Active)'
+    lore:
+    - '&fClick an enchantment above to lower'
+    - '&fit by one level.'
+    - ''
+    - '&#FFD24C▸ &eClick to stop removing'
+  trims:
+    name: '&#FF55FFArmor Trims'
+    lore:
+    - '&7Item Modification'
+    - ''
+    - '&fApply a trim to this piece to'
+    - '&fchange how it looks.'
+    - ''
+    - '&#FFD24C▸ &eClick to open'
+  repair:
+    name: '&#FFAA00Repair Item'
+    lore:
+    - '&7Item Maintenance'
+    - ''
+    - '&fCost: &a%cost%'
+    - ''
+    - '&#FFD24C▸ &eClick to repair'
+  repair-full:
+    name: '&#FFAA00Repair Item'
+    lore:
+    - '&7Item Maintenance'
+    - ''
+    - '&aThis item is already at max durability.'
+  enchants:
+    protection:
+      description:
+      - '&fReduce the amount of incoming damage.'
+    vanishing_curse:
+      description:
+      - '&fThis item will vanish on death.'
+    unbreaking:
+      description:
+      - '&fLose less durability when using the item.'
+    thorns:
+      description:
+      - '&fDeal damage to enemies when they hit you.'
+    swift_sneak:
+      description:
+      - '&fMove faster while sneaking.'
+    feather_falling:
+      description:
+      - '&fTake less fall damage.'
+    depth_strider:
+      description:
+      - '&fMove faster under water.'
+    sharpness:
+      description:
+      - '&fDeal more melee damage.'
+    fire_aspect:
+      description:
+      - '&fSets your target on fire.'
+    knockback:
+      description:
+      - '&fPushes your target further away.'
+    looting:
+      description:
+      - '&fMobs drop more loot.'
+    sweeping_edge:
+      description:
+      - '&fStronger sweep attacks.'
+    efficiency:
+      description:
+      - '&fMine and chop faster.'
+    fortune:
+      description:
+      - '&fBlocks drop more items.'
+    power:
+      description:
+      - '&fArrows deal more damage.'
+    punch:
+      description:
+      - '&fArrows push targets further.'
+    flame:
+      description:
+      - '&fArrows set targets on fire.'
+    infinity:
+      description:
+      - '&fShooting does not use arrows.'
+    quick_charge:
+      description:
+      - '&fLoad the crossbow faster.'
+    multishot:
+      description:
+      - '&fShoots three arrows at once.'
+    piercing:
+      description:
+      - '&fArrows pass through targets.'
+    density:
+      description:
+      - '&fMore damage the further you fall.'
+    breach:
+      description:
+      - '&fIgnores part of the armor.'
+    wind_burst:
+      description:
+      - '&fLaunches you up after a smash.'
+    loyalty:
+      description:
+      - '&fThe trident comes back to you.'
+    impaling:
+      description:
+      - '&fMore damage to wet targets.'
+    riptide:
+      description:
+      - '&fLaunch yourself in water or rain.'
+    lunge:
+      description:
+      - '&fDash forward with your spear.'
+    strength:
+      description:
+      - '&fDeal 1 more damage to protected blocks per break.'
+enchant-remove:
+  title: Remove an enchantment...
+  confirm-title: Confirm removal...
+  entry:
+    name: '&#FF5555Remove %color%%name% %level%'
+    lore:
+    - '&7Enchantment'
+    - ''
+    - '&fYou get back:'
+    - '&7⬩ &a%refund%'
+    - ''
+    - '&e▸ Click here to remove it'
+  confirm:
+    name: '&a&lConfirm'
+    lore:
+    - ''
+    - '&fThis removes %color%%name% %level%'
+    - '&ffrom your item entirely.'
+    - ''
+    - '&fYou get back:'
+    - '&7⬩ &f%refund%'
+  cancel:
+    name: '&c&lCancel'
+    lore:
+    - ''
+    - '&fKeep the enchantment.'
