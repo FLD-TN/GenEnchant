@@ -189,7 +189,7 @@ public final class GenEnchantPlugin extends JavaPlugin implements Listener {
 
     public void send(Player p, String key, Object... ph) {
         String m = messages.str(key, "");
-        if (!m.isEmpty()) p.sendMessage(Text.color(Text.fill(m, ph)));
+        if (!m.isEmpty()) p.sendMessage(Text.color(messages.str("prefix", "") + Text.fill(m, ph)));
     }
 
     public void actionbar(Player p, String key, Object... ph) {
