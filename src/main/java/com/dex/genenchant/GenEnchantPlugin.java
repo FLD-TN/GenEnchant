@@ -189,7 +189,7 @@ public final class GenEnchantPlugin extends JavaPlugin implements Listener {
 
     public void send(Player p, String key, Object... ph) {
         String m = messages.str(key, "");
-        if (!m.isEmpty()) p.sendMessage(Text.color((java.util.Set.of("&8(&#E09A00G&#E6AA1Ce&#ECB938n&#F3C954P&#F9D870v&#FFE88CP&8) ", "&8(&#E09A00G&#E6AA1CE&#ECB938N&#F3C954P&#F9D870V&#FFE88CP&8) ").contains(messages.str("prefix", "")) ? "&8&l(&#E09A00&lG&#E6AA1C&le&#ECB938&ln&#F3C954&lP&#F9D870&lv&#FFE88C&lP&8&l)&8 " : messages.str("prefix", "")) + Text.fill(m, ph)));
+        if (!m.isEmpty()) p.sendMessage(Text.color((java.util.Set.of("&8&l(&#E09A00&lG&#E6AA1C&le&#ECB938&ln&#F3C954&lP&#F9D870&lv&#FFE88C&lP&8&l)&8 ", "&8(&#E09A00G&#E6AA1Ce&#ECB938n&#F3C954P&#F9D870v&#FFE88CP&8) ", "&8(&#E09A00G&#E6AA1CE&#ECB938N&#F3C954P&#F9D870V&#FFE88CP&8) ").contains(messages.str("prefix", "")) ? "&8(&#E09A00&lG&#E6AA1C&le&#ECB938&ln&#F3C954&lP&#F9D870&lv&#FFE88C&lP&8)&8 " : messages.str("prefix", "")) + Text.fill(m, ph)));
     }
 
     public void actionbar(Player p, String key, Object... ph) {
