@@ -54,6 +54,24 @@ public final class GenEnchantPlugin extends JavaPlugin implements Listener {
                 return gui.str("enchant-menu.enchants." + key + ".color", "&b")
                         + gui.str("enchant-menu.enchants." + key + ".name", key);
             }
+
+            // GenPvP's own enchantments (GenItems templates can carry them)
+            @Override
+            public java.util.List<String> customEnchants() {
+                return java.util.List.of(com.dex.gencore.item.CustomEnchants.STRENGTH);
+            }
+
+            @Override
+            public boolean applyCustom(ItemStack item, String key, int level) {
+                if (!com.dex.gencore.item.CustomEnchants.isCustom(key)) return false;
+                com.dex.gencore.item.CustomEnchants.set(item, key, level);
+                return true;
+            }
+
+            @Override
+            public int customLevel(ItemStack item, String key) {
+                return com.dex.gencore.item.CustomEnchants.level(item, key);
+            }
         });
         var cmd = getCommand("genenchant");
         if (cmd != null) {
