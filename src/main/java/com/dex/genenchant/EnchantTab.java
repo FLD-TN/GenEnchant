@@ -32,8 +32,8 @@ import java.util.UUID;
 
 /**
  * {@code enchant} (Pika "Chọn vật phẩm..." / "Chọn phù phép..." / "Upgrading X..."). A click on an item of
- * the inventory moves it into the menu (slot 5); it goes back to the inventory when the menu is closed, another tab
- * is opened, slot 5 is clicked or another item is picked - the menu keeps nothing. Slots: 12-16 / 21-25 the item's
+ * the inventory picks it: the menu shows a copy (slot 5), the real item stays in its slot and every change is
+ * written onto it - nothing to give back, nothing to lose or duplicate. Slots: 12-16 / 21-25 the item's
  * enchantments (gray panes when none), 29 help / the chosen enchantment, 30-34 / 39-43 its levels (gray bundles
  * before one is chosen; then a pane per level, amount = level: lime owned, yellow next, red locked), 49 remove
  * (Pika "Gỡ phù phép..." then "Xác nhận gỡ..."), 50 armor trims (armor only), 51 repair.
@@ -55,8 +55,8 @@ public final class EnchantTab implements MenuTab {
     }
 
     private final GenEnchantPlugin plugin;
-    /** viewer -> the item placed in the menu (taken out of the inventory). */
-    private final Map<UUID, ItemStack> held = new HashMap<>();
+    /** viewer -> the picked inventory slot (the item itself never leaves the inventory). */
+    private final Map<UUID, Pick> held = new HashMap<>();
     private final Map<UUID, String> chosen = new HashMap<>();
 
     public EnchantTab(GenEnchantPlugin plugin) {
@@ -85,60 +85,61 @@ public final class EnchantTab implements MenuTab {
     @Override
     public String title(Player viewer) {
         UUID u = viewer.getUniqueId();
-        if (held.get(u) == null) return gui().str("enchant-menu.title-pick", "Chọn vật phẩm...");
+        if (item(viewer) == null) return gui().str("enchant-menu.title-pick", "Chọn vật phẩm...");
         Ench e = chosen.containsKey(u) ? ench(chosen.get(u)) : null;
         if (e == null) return gui().str("enchant-menu.title-enchant", "Chọn phù phép...");
         return Text.fill(gui().str("enchant-menu.title-upgrading", "Nâng cấp %name%..."), "name", name(e));
     }
 
-    // ------------------------------------------------------------------ the held item
+    // ------------------------------------------------------------------ the picked item
 
-    private ItemStack item(Player p) {
-        return held.get(p.getUniqueId());
+    /** The inventory slot picked in the menu and how the item looked then. */
+    private record Pick(int slot, ItemStack snapshot) {
     }
 
     /**
-     * Crash safety: the item in the menu is also written to the player's saved data at once (and after every
-     * change), so a client crash, a lost connection or a server crash never loses it - it comes back on the next
-     * join ({@link #recover}).
+     * The real item stays in its inventory slot (owner 22/11/2026): the menu only shows a copy and every change is
+     * written straight onto the real item. Nothing leaves the inventory, so a crash or a full inventory never loses
+     * it and the copy in the menu cannot be duplicated. While a menu is open no click can move the item
+     * ({@link com.dex.gencore.gui.GuiListener} cancels them all); each change checks it is still the same item.
      */
+    private ItemStack item(Player p) {
+        UUID u = p.getUniqueId();
+        Pick pk = held.get(u);
+        if (pk == null) return null;
+        ItemStack real = pk.slot() < p.getInventory().getSize() ? p.getInventory().getItem(pk.slot()) : null;
+        if (real == null || real.getAmount() != pk.snapshot().getAmount() || !real.isSimilar(pk.snapshot())) {
+            held.remove(u);
+            chosen.remove(u);
+            return null;
+        }
+        return real;
+    }
+
+    /** Writes the changed copy into the item's slot. */
+    private void store(Player p, ItemStack changed) {
+        Pick pk = held.get(p.getUniqueId());
+        if (pk == null) return;
+        p.getInventory().setItem(pk.slot(), changed);
+        held.put(p.getUniqueId(), new Pick(pk.slot(), changed.clone()));
+    }
+
+    /** Forgets the picked item and the choices (the item never left the inventory). */
+    private void release(Player p) {
+        held.remove(p.getUniqueId());
+        chosen.remove(p.getUniqueId());
+    }
+
+    /** Older versions kept the item in the menu: one left by a crash comes back on join. */
     public static final String SAVED_KEY = "enchant-held";
 
-    private void save(Player p) {
-        ItemStack it = held.get(p.getUniqueId());
-        GenMenuApi.profile(p.getUniqueId(), SAVED_KEY, it == null ? null
-                : java.util.Base64.getEncoder().encodeToString(it.serializeAsBytes()));
-    }
-
-    /** Gives the held item back (inventory, else the mailbox) and forgets the choices. */
-    private void giveBack(Player p) {
-        UUID u = p.getUniqueId();
-        ItemStack it = held.remove(u);
-        chosen.remove(u);
-        if (it == null || it.getType().isAir()) return;
-        deliver(plugin, p, it);
-        // written with the item back in the inventory before the menu copy is forgotten (crash: never lost)
-        if (p.isOnline()) p.saveData();
-        GenMenuApi.profile(u, SAVED_KEY, null);
-    }
-
-    /** Into the inventory; what does not fit goes to the mailbox (never dropped: the player may be leaving). */
-    private static void deliver(GenEnchantPlugin plugin, Player p, ItemStack it) {
-        Map<Integer, ItemStack> left = p.getInventory().addItem(it);
-        if (left.isEmpty()) return;
-        GenMenuApi.mail(p.getUniqueId(), plugin.gui().str("enchant-menu.mail-sender", "Phù phép"),
-                new ArrayList<>(left.values()));
-        plugin.send(p, "enchant-returned-mail");
-    }
-
-    /** On join: an item left in the menu by a crash comes back. */
     public static void recover(GenEnchantPlugin plugin, Player p) {
         String v = GenMenuApi.profile(p.getUniqueId(), SAVED_KEY);
         if (v == null || v.isEmpty()) return;
         GenMenuApi.profile(p.getUniqueId(), SAVED_KEY, null);
         try {
             ItemStack it = ItemStack.deserializeBytes(java.util.Base64.getDecoder().decode(v));
-            deliver(plugin, p, it);
+            GenMenuApi.deliver(p.getUniqueId(), List.of(it));
             plugin.send(p, "enchant-recovered");
         } catch (RuntimeException ex) {
             plugin.getLogger().severe("Could not give back the enchanting item of " + p.getName() + ": " + v);
@@ -147,7 +148,7 @@ public final class EnchantTab implements MenuTab {
 
     @Override
     public void left(Player viewer) {
-        giveBack(viewer);
+        release(viewer);
     }
 
     @Override
@@ -161,13 +162,10 @@ public final class EnchantTab implements MenuTab {
             return;
         }
         if (slot < 0 || slot >= viewer.getInventory().getSize()) return;
-        ItemStack taken = viewer.getInventory().getItem(slot);
-        if (taken == null || taken.getType().isAir()) return;
-        giveBack(viewer);
-        held.put(viewer.getUniqueId(), taken);
-        save(viewer);
-        viewer.getInventory().setItem(slot, null);
-        viewer.saveData();
+        ItemStack real = viewer.getInventory().getItem(slot);
+        if (real == null || real.getType().isAir()) return;
+        release(viewer);
+        held.put(viewer.getUniqueId(), new Pick(slot, real.clone()));
         plugin.sounds().click(viewer);
         pane.redraw();
     }
@@ -332,7 +330,7 @@ public final class EnchantTab implements MenuTab {
             return;
         }
         pane.content(ITEM_SLOT, selectedItem(item), click -> {
-            giveBack(viewer);
+            release(viewer);
             pane.redraw();
         });
         Map<Ench, Integer> offered = offered(item);
@@ -459,9 +457,10 @@ public final class EnchantTab implements MenuTab {
             plugin.sounds().error(p);
             return;
         }
-        setLevel(item, e, level);
-        GenCorePlugin.instance().itemStyle().restyle(item);
-        save(p);
+        ItemStack changed = item.clone();
+        setLevel(changed, e, level);
+        GenCorePlugin.instance().itemStyle().restyle(changed);
+        store(p, changed);
         plugin.send(p, "enchanted", "enchant", color(e) + name(e), "level", roman(level),
                 "price", Numbers.money(price));
         plugin.sounds().success(p);
@@ -473,9 +472,10 @@ public final class EnchantTab implements MenuTab {
         ItemStack item = item(p);
         if (item == null || level(item, e) <= 0) return;
         double refund = refund(item, e);
-        setLevel(item, e, 0);
-        GenCorePlugin.instance().itemStyle().restyle(item);
-        save(p);
+        ItemStack changed = item.clone();
+        setLevel(changed, e, 0);
+        GenCorePlugin.instance().itemStyle().restyle(changed);
+        store(p, changed);
         GenMenuApi.money().give(p, refund);
         plugin.send(p, "enchant-removed-all", "enchant", color(e) + name(e), "refund", Numbers.money(refund));
         plugin.sounds().success(p);
@@ -483,8 +483,10 @@ public final class EnchantTab implements MenuTab {
 
     private void repair(Player p, double cost, Pane pane) {
         if (plugin.denyInCombat(p)) return;
-        ItemStack item = item(p);
-        if (item == null || !(item.getItemMeta() instanceof Damageable d)) return;
+        ItemStack real = item(p);
+        if (real == null) return;
+        ItemStack item = real.clone();
+        if (!(item.getItemMeta() instanceof Damageable d)) return;
         if (!GenMenuApi.money().take(p, cost)) {
             plugin.send(p, "not-enough-money", "price", Numbers.money(cost),
                     "balance", Numbers.money(GenMenuApi.money().balance(p)));
@@ -494,7 +496,7 @@ public final class EnchantTab implements MenuTab {
         d.setDamage(0);
         item.setItemMeta(d);
         GenCorePlugin.instance().itemStyle().restyle(item);
-        save(p);
+        store(p, item);
         plugin.send(p, "enchant-repaired", "price", Numbers.money(cost));
         plugin.sounds().success(p);
         pane.redraw();
