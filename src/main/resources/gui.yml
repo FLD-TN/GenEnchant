@@ -10,7 +10,7 @@ tabs:
       - '&#BFC7D5Phù phép đồ trong túi'
       - ''
       - '&#FFD166Thông tin:'
-      - '&7⬩ Level tối đa của bạn: &f%max%'
+      - '&7&l◦&7 Level tối đa của bạn: &f%max%'
       - ''
       - '&8[&#7CFC9AChuột trái để mở&8]'
 
@@ -236,7 +236,7 @@ enchant-remove:
       - '&7Phù phép'
       - ''
       - '&fBạn nhận lại:'
-      - '&7⬩ &a%refund%'
+      - '&7&l◦&7 &a%refund%'
       - ''
       - '&8[&#7CFC9AChuột trái để gỡ&8]'
   confirm:
@@ -248,7 +248,7 @@ enchant-remove:
       - '&fkhỏi đồ của bạn.'
       - ''
       - '&fBạn nhận lại:'
-      - '&7⬩ &f%refund%'
+      - '&7&l◦&7 &f%refund%'
   cancel:
     material: RED_STAINED_GLASS_PANE
     name: '&cHuỷ'

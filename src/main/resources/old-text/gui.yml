@@ -225,6 +225,13 @@ enchant-remove:
     - '&7⬩ &a%refund%'
     - ''
     - '&e▸ Click here to remove it'
+    lore~2:
+    - '&7Phù phép'
+    - ''
+    - '&fBạn nhận lại:'
+    - '&7⬩ &a%refund%'
+    - ''
+    - '&8[&#7CFC9AChuột trái để gỡ&8]'
   confirm:
     name: '&a&lConfirm'
     lore:
@@ -233,6 +240,13 @@ enchant-remove:
     - '&ffrom your item entirely.'
     - ''
     - '&fYou get back:'
+    - '&7⬩ &f%refund%'
+    lore~2:
+    - ''
+    - '&fGỡ %color%%name% %level%'
+    - '&fkhỏi đồ của bạn.'
+    - ''
+    - '&fBạn nhận lại:'
     - '&7⬩ &f%refund%'
   cancel:
     name: '&c&lCancel'
@@ -248,3 +262,10 @@ tabs:
     - '&7⬩ Level tối đa của bạn: &f%max%'
     - ''
     - '&#FFD24C▸ &eChuột trái để mở'
+    lore~2:
+    - '&#BFC7D5Phù phép đồ trong túi'
+    - ''
+    - '&#FFD166Thông tin:'
+    - '&7⬩ Level tối đa của bạn: &f%max%'
+    - ''
+    - '&8[&#7CFC9AChuột trái để mở&8]'
