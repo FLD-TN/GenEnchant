@@ -57,7 +57,7 @@ enchant-menu:
     line: '&#8A9BB0| %color%%name% %level%'
     lore-bottom:
       - ''
-      - '&7Chuột trái để lấy lại'
+      - '&8[&7Chuột trái để lấy lại&8]'
   # %name% %color% %max%
   enchant:
     name: '%color%%name% &fI - %max%'

@@ -269,3 +269,6 @@ tabs:
     - '&7⬩ Level tối đa của bạn: &f%max%'
     - ''
     - '&8[&#7CFC9AChuột trái để mở&8]'
+enchant-menu.selected.lore-bottom~2:
+  - ''
+  - '&7Chuột trái để lấy lại'
