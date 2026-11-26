@@ -35,6 +35,7 @@ enchant:
   trims-command: ''
   # Enchant hiện theo loại đồ (thứ tự = ô 12-16 rồi 21-25, tối đa 10), số = level cao nhất.
   # Loại: helmet chestplate leggings boots sword axe pickaxe shovel hoe spear bow crossbow trident mace
+  # (server không có mace / trident: bỏ khỏi bảng, chủ server 26/11/2026)
   # fishing_rod shield elytra. Pika: mũ có Protection, Curse of Vanishing, Unbreaking, Thorns (I - VI).
   items:
     helmet: { protection: 6, vanishing_curse: 1, unbreaking: 6, thorns: 6 }
@@ -51,8 +52,6 @@ enchant:
     spear: { sharpness: 6, lunge: 3, fire_aspect: 5, knockback: 3, unbreaking: 6, vanishing_curse: 1 }
     bow: { power: 6, punch: 5, flame: 5, infinity: 1, unbreaking: 6, vanishing_curse: 1 }
     crossbow: { quick_charge: 6, multishot: 1, piercing: 5, unbreaking: 6, vanishing_curse: 1 }
-    mace: { density: 5, breach: 4, wind_burst: 3, unbreaking: 6, vanishing_curse: 1 }
-    trident: { loyalty: 3, impaling: 5, riptide: 3, unbreaking: 6, vanishing_curse: 1 }
     shield: { unbreaking: 6, vanishing_curse: 1 }
     elytra: { unbreaking: 6, vanishing_curse: 1 }
 

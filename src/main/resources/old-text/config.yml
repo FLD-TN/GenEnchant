@@ -1,0 +1,11 @@
+# Chữ / giá trị mặc định của jar trước. Dòng nào trên server còn đúng giá trị này thì dùng giá trị mới của jar.
+enchant.items.mace.density: 5
+enchant.items.mace.breach: 4
+enchant.items.mace.wind_burst: 3
+enchant.items.mace.unbreaking: 6
+enchant.items.mace.vanishing_curse: 1
+enchant.items.trident.loyalty: 3
+enchant.items.trident.impaling: 5
+enchant.items.trident.riptide: 3
+enchant.items.trident.unbreaking: 6
+enchant.items.trident.vanishing_curse: 1
