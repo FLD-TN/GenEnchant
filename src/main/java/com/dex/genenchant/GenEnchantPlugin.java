@@ -72,6 +72,27 @@ public final class GenEnchantPlugin extends JavaPlugin implements Listener {
             public int customLevel(ItemStack item, String key) {
                 return com.dex.gencore.item.CustomEnchants.level(item, key);
             }
+
+            // +1 Level books (GenCore): every enchantment of config.yml enchant.items and its highest level
+            @Override
+            public java.util.List<String> enchantKeys() {
+                java.util.Set<String> out = new java.util.LinkedHashSet<>();
+                for (String type : cfg.keys("enchant.items")) {
+                    Cfg list = cfg.section("enchant.items." + type);
+                    if (list != null) out.addAll(list.keys());
+                }
+                return java.util.List.copyOf(out);
+            }
+
+            @Override
+            public int highestLevel(String key) {
+                int best = 0;
+                for (String type : cfg.keys("enchant.items")) {
+                    Cfg list = cfg.section("enchant.items." + type);
+                    if (list != null) best = Math.max(best, list.integer(key, 0));
+                }
+                return best;
+            }
         });
         var cmd = getCommand("genenchant");
         if (cmd != null) {
