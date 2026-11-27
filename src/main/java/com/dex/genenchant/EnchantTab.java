@@ -451,6 +451,9 @@ public final class EnchantTab implements MenuTab {
             return;
         }
         double price = price(e, level);
+        // GenTutorial: the first level of one enchant per item is free during the tutorial
+        if (level == 1 && GenMenuApi.money().balance(p) >= 0
+                && GenMenuApi.tutorialFree(p, "enchant:" + item.getType().name() + ":" + e.key())) price = 0;
         if (!GenMenuApi.money().take(p, price)) {
             plugin.send(p, "not-enough-money", "price", Numbers.money(price),
                     "balance", Numbers.money(GenMenuApi.money().balance(p)));
@@ -463,6 +466,7 @@ public final class EnchantTab implements MenuTab {
         store(p, changed);
         plugin.send(p, "enchanted", "enchant", color(e) + name(e), "level", roman(level),
                 "price", Numbers.money(price));
+        GenMenuApi.tutorialEvent(p, "enchant:" + changed.getType().name() + ":" + e.key());
         plugin.sounds().success(p);
         pane.redraw();
     }
