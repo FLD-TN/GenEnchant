@@ -9,3 +9,6 @@ enchant.items.trident.impaling: 5
 enchant.items.trident.riptide: 3
 enchant.items.trident.unbreaking: 6
 enchant.items.trident.vanishing_curse: 1
+enchant.items.sword.knockback: 3
+enchant.items.axe.knockback: 3
+enchant.items.spear.knockback: 3

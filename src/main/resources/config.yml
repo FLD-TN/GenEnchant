@@ -45,11 +45,11 @@ enchant:
     # Pika (14/11/2026): kiếm / rìu Knockback III, Fire Aspect V; spear Lunge III; cung Flame V, Punch V;
     # nỏ Quick Charge VI, Piercing V. Cúp: Strength I - V (riêng GenPvP: mỗi level +1 hit vào block thủ), không Fortune.
     # Lưu ý vanilla: Flame trên I không mạnh hơn (lửa luôn 5 giây); Quick Charge V trở lên = nạp tức thì.
-    sword: { sharpness: 6, fire_aspect: 5, knockback: 3, unbreaking: 6, vanishing_curse: 1 }
-    axe: { sharpness: 6, efficiency: 5, fire_aspect: 5, knockback: 3, unbreaking: 6, vanishing_curse: 1 }
+    sword: { sharpness: 6, fire_aspect: 5, knockback: 2, unbreaking: 6, vanishing_curse: 1 }
+    axe: { sharpness: 6, efficiency: 5, fire_aspect: 5, knockback: 2, unbreaking: 6, vanishing_curse: 1 }
     pickaxe: { strength: 5, efficiency: 6, unbreaking: 6, vanishing_curse: 1 }
     shovel: { efficiency: 6, unbreaking: 6, vanishing_curse: 1 }
-    spear: { sharpness: 6, lunge: 3, fire_aspect: 5, knockback: 3, unbreaking: 6, vanishing_curse: 1 }
+    spear: { sharpness: 6, lunge: 3, fire_aspect: 5, knockback: 2, unbreaking: 6, vanishing_curse: 1 }
     bow: { power: 6, punch: 5, flame: 5, infinity: 1, unbreaking: 6, vanishing_curse: 1 }
     crossbow: { quick_charge: 6, multishot: 1, piercing: 5, unbreaking: 6, vanishing_curse: 1 }
     shield: { unbreaking: 6, vanishing_curse: 1 }
