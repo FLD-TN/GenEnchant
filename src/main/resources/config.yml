@@ -31,8 +31,6 @@ enchant:
   remove-refund-percent: 10
   # Nút Repair Item: giá mỗi điểm độ bền bị mất
   repair-cost-per-point: 50
-  # Nút Armor Trims: lệnh chạy bằng người chơi (trống = báo chưa mở)
-  trims-command: ''
   # Enchant hiện theo loại đồ (thứ tự = ô 12-16 rồi 21-25, tối đa 10), số = level cao nhất.
   # Loại: helmet chestplate leggings boots sword axe pickaxe shovel hoe spear bow crossbow trident mace
   # (server không có mace / trident: bỏ khỏi bảng, chủ server 26/11/2026)
@@ -65,3 +63,8 @@ enchant-fire:
   flame:
     max-seconds: 5
     damage: [1.0, 1.25, 1.5, 1.75, 2.0]
+
+# Hoạ tiết giáp (nút Hoạ tiết giáp trong menu Enchant): sở hữu = quyền genenchant.trim.<id> (vĩnh viễn, nhận từ
+# phiếu), mọi màu miễn phí, chỉ giáp Netherite. block-smithing: true = bàn rèn không gắn hoạ tiết được.
+trims:
+  block-smithing: true

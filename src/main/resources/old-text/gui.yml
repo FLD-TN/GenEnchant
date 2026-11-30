@@ -272,3 +272,10 @@ tabs:
 enchant-menu.selected.lore-bottom~2:
   - ''
   - '&7Chuột trái để lấy lại'
+enchant-menu.trims.lore~2:
+  - '&7Chỉnh sửa vật phẩm'
+  - ''
+  - '&fGắn hoạ tiết lên món giáp'
+  - '&fđể đổi vẻ ngoài.'
+  - ''
+  - '&8[&#7CFC9AChuột trái để mở&8]'

@@ -327,6 +327,7 @@ public final class EnchantTab implements MenuTab {
             for (int s : ENCHANT_SLOTS) pane.content(s, noEnchant, null);
             pane.content(INFO_SLOT, Icons.of(gui(), "enchant-menu.info-no-item", Material.BOOK), null);
             for (int s : LEVEL_SLOTS) pane.content(s, bundle, null);
+            drawFooter(viewer, null, pane);
             return;
         }
         pane.content(ITEM_SLOT, selectedItem(item), click -> {
@@ -358,8 +359,20 @@ public final class EnchantTab implements MenuTab {
         } else {
             renderLevels(viewer, item, chosenE, offered.get(chosenE), pane);
         }
+        drawFooter(viewer, item, pane);
+    }
+
+    /**
+     * Remove / trims / repair (owner 30/11/2026): always shown so players know what they are; without an item a
+     * click says to pick one, each button says why it cannot be used.
+     */
+    private void drawFooter(Player viewer, ItemStack item, Pane pane) {
         pane.slot(REMOVE_SLOT, Icons.of(gui(), "enchant-menu.remove", Material.GRINDSTONE,
                 "refund", Numbers.format(cfg().num("enchant.remove-refund-percent", 10))), click -> {
+            if (item == null) {
+                pickFirst(viewer);
+                return;
+            }
             if (applied(item).isEmpty()) {
                 plugin.send(viewer, "enchant-none-to-remove");
                 plugin.sounds().error(viewer);
@@ -368,23 +381,52 @@ public final class EnchantTab implements MenuTab {
             plugin.sounds().click(viewer);
             pane.sub().open(new RemoveMenu(viewer, pane.sub()));
         });
-        String t = type(item.getType());
-        boolean armor = t.equals("helmet") || t.equals("chestplate") || t.equals("leggings") || t.equals("boots");
-        if (armor) pane.slot(TRIMS_SLOT, Icons.of(gui(), "enchant-menu.trims", Material.SMITHING_TABLE), click -> {
-            String cmd = cfg().str("enchant.trims-command", "");
-            if (cmd.isBlank()) {
-                plugin.send(viewer, "enchant-trims-soon");
+        pane.slot(TRIMS_SLOT, Icons.of(gui(), "enchant-menu.trims", Material.SMITHING_TABLE), click -> {
+            if (item == null) {
+                pickFirst(viewer);
                 return;
             }
-            viewer.closeInventory();
-            Bukkit.dispatchCommand(viewer, Text.fill(cmd, "player", viewer.getName()));
+            if (!isArmor(item.getType())) {
+                plugin.send(viewer, "trim-armor-only");
+                plugin.sounds().error(viewer);
+                return;
+            }
+            if (!item.getType().name().startsWith("NETHERITE_")) {
+                plugin.send(viewer, "trim-netherite-only");
+                plugin.sounds().error(viewer);
+                return;
+            }
+            plugin.sounds().click(viewer);
+            pane.sub().open(new TrimMenu(viewer, pane.sub()));
         });
-        int damage = item.getItemMeta() instanceof Damageable d ? d.getDamage() : 0;
+        int damage = item != null && item.getItemMeta() instanceof Damageable d ? d.getDamage() : 0;
         double cost = damage * cfg().num("enchant.repair-cost-per-point", 50);
-        pane.slot(REPAIR_SLOT, Icons.of(gui(), damage <= 0 ? "enchant-menu.repair-full" : "enchant-menu.repair",
-                Material.ANVIL, "cost", Numbers.money(cost), "damage", damage), click -> {
-            if (damage > 0) repair(viewer, cost, pane);
-        });
+        String repairIcon = item == null ? "enchant-menu.repair-empty" : damage <= 0 ? "enchant-menu.repair-full"
+                : "enchant-menu.repair";
+        pane.slot(REPAIR_SLOT, Icons.of(gui(), repairIcon, Material.ANVIL, "cost", Numbers.money(cost), "damage", damage),
+                click -> {
+                    if (item == null) {
+                        pickFirst(viewer);
+                    } else if (!(item.getItemMeta() instanceof Damageable)) {
+                        plugin.send(viewer, "enchant-repair-cannot");
+                        plugin.sounds().error(viewer);
+                    } else if (damage <= 0) {
+                        plugin.send(viewer, "enchant-repair-full");
+                        plugin.sounds().error(viewer);
+                    } else {
+                        repair(viewer, cost, pane);
+                    }
+                });
+    }
+
+    private void pickFirst(Player p) {
+        plugin.send(p, "enchant-pick-first");
+        plugin.sounds().error(p);
+    }
+
+    static boolean isArmor(Material m) {
+        String t = type(m);
+        return t.equals("helmet") || t.equals("chestplate") || t.equals("leggings") || t.equals("boots");
     }
 
     private void renderLevels(Player viewer, ItemStack item, Ench e, int max, Pane pane) {
@@ -611,6 +653,136 @@ public final class EnchantTab implements MenuTab {
                 go(new RemoveMenu(viewer, nav));
             });
         }
+    }
+
+    // ------------------------------------------------------------------ armor trims (owner 30/11/2026)
+
+    /** "Hoạ tiết giáp...": the item on top, every pattern (owned / on the item / not owned), back, remove trim. */
+    private final class TrimMenu extends Sub {
+        TrimMenu(Player viewer, SubMenus nav) {
+            super(viewer, nav);
+        }
+
+        @Override
+        protected int rows() {
+            return com.dex.gencore.gui.Layout.menu(gui(), "enchant-trims").rows(6);
+        }
+
+        @Override
+        protected String title() {
+            return gui().str("enchant-trims.title", "Hoạ tiết giáp...");
+        }
+
+        @Override
+        protected void draw() {
+            ItemStack item = item(viewer);
+            if (item == null) return;
+            var l = com.dex.gencore.gui.Layout.menu(gui(), "enchant-trims");
+            set(l.slot('I'), selectedItem(item), null);
+            org.bukkit.inventory.meta.trim.ArmorTrim cur = Trims.current(item);
+            int[] slots = l.all('T');
+            int i = 0;
+            for (String id : Trims.PATTERNS) {
+                var pattern = Trims.pattern(id);
+                if (pattern == null || i >= slots.length) continue;
+                boolean owned = Trims.owns(viewer, id);
+                boolean on = cur != null && cur.getPattern().equals(pattern);
+                String state = on ? "entry-current" : owned ? "entry-owned" : "entry-locked";
+                Object[] ph = {"name", Trims.name(gui(), id), "color", cur == null ? "" : Trims.colorName(gui(), cur)};
+                set(slots[i++], Icons.of(gui(), "enchant-trims." + state, Trims.icon(id), ph), click -> {
+                    if (!Trims.owns(viewer, id)) {
+                        plugin.send(viewer, "trim-locked", "name", Trims.name(gui(), id));
+                        plugin.sounds().error(viewer);
+                        return;
+                    }
+                    plugin.sounds().click(viewer);
+                    go(new TrimColorMenu(viewer, nav, id));
+                });
+            }
+            set(l.slot('R'), Icons.of(gui(), cur == null ? "enchant-trims.remove-none" : "enchant-trims.remove",
+                    Material.BARRIER), click -> {
+                if (Trims.current(item(viewer)) == null) {
+                    plugin.send(viewer, "trim-none");
+                    plugin.sounds().error(viewer);
+                    return;
+                }
+                setTrim(viewer, null, null);
+                plugin.send(viewer, "trim-removed");
+                plugin.sounds().success(viewer);
+                draw();
+            });
+            set(l.slot('B'), Icons.of(gui(), "enchant-trims.back", Material.ARROW), click -> {
+                plugin.sounds().click(viewer);
+                back();
+            });
+        }
+    }
+
+    /** "Chọn màu...": every trim material (all free), a click puts the trim on the item. */
+    private final class TrimColorMenu extends Sub {
+        private final String pattern;
+
+        TrimColorMenu(Player viewer, SubMenus nav, String pattern) {
+            super(viewer, nav);
+            this.pattern = pattern;
+        }
+
+        @Override
+        protected int rows() {
+            return com.dex.gencore.gui.Layout.menu(gui(), "enchant-trims.color-menu").rows(4);
+        }
+
+        @Override
+        protected String title() {
+            return Text.fill(gui().str("enchant-trims.color-title", "Chọn màu %name%..."), "name",
+                    Text.plain(Trims.name(gui(), pattern)));
+        }
+
+        @Override
+        protected void draw() {
+            ItemStack item = item(viewer);
+            if (item == null) return;
+            var l = com.dex.gencore.gui.Layout.menu(gui(), "enchant-trims.color-menu");
+            set(l.slot('I'), selectedItem(item), null);
+            org.bukkit.inventory.meta.trim.ArmorTrim cur = Trims.current(item);
+            int[] slots = l.all('C');
+            int i = 0;
+            for (String id : Trims.COLORS) {
+                var mat = Trims.material(id);
+                if (mat == null || i >= slots.length) continue;
+                boolean on = cur != null && cur.getMaterial().equals(mat) && cur.getPattern().equals(Trims.pattern(pattern));
+                Object[] ph = {"name", Trims.name(gui(), pattern), "color", Trims.colorName(gui(), id)};
+                set(slots[i++], Icons.of(gui(), on ? "enchant-trims.color-current" : "enchant-trims.color",
+                        Trims.colorIcon(id), ph), click -> {
+                    if (!Trims.owns(viewer, pattern)) return;
+                    setTrim(viewer, pattern, id);
+                    plugin.send(viewer, "trim-applied", ph);
+                    plugin.sounds().success(viewer);
+                    go(new TrimMenu(viewer, nav));
+                });
+            }
+            set(l.slot('B'), Icons.of(gui(), "enchant-trims.back", Material.ARROW), click -> {
+                plugin.sounds().click(viewer);
+                go(new TrimMenu(viewer, nav));
+            });
+        }
+    }
+
+    /** Puts the trim on the real item ({@code pattern == null} takes it off). */
+    private void setTrim(Player p, String pattern, String color) {
+        ItemStack real = item(p);
+        if (real == null || !(real.getItemMeta() instanceof org.bukkit.inventory.meta.ArmorMeta am)) return;
+        if (pattern == null) {
+            am.setTrim(null);
+        } else {
+            var pat = Trims.pattern(pattern);
+            var mat = Trims.material(color);
+            if (pat == null || mat == null) return;
+            am.setTrim(new org.bukkit.inventory.meta.trim.ArmorTrim(mat, pat));
+        }
+        ItemStack changed = real.clone();
+        changed.setItemMeta(am);
+        store(p, changed);
     }
 
     private static String pretty(String key) {

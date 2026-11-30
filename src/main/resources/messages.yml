@@ -9,7 +9,17 @@ enchanted: '%enchant% &fđã được nâng lên level &6%level%&f! &7(%price%)'
 enchant-not-enchantable: '&#FF6B6B✘ Món này không enchant được'
 # %enchant%
 enchant-conflict: '&#FF6B6B✘ Xung đột với %enchant%'
-enchant-trims-soon: '&#FF6B6BArmor Trims chưa mở'
+enchant-pick-first: '&#FF6B6B✘ Bấm một món trong túi đồ để chọn vật phẩm trước'
+enchant-repair-full: '&#FF6B6B✘ Món đồ này đã đầy độ bền'
+enchant-repair-cannot: '&#FF6B6B✘ Món này không sửa được'
+trim-armor-only: '&#FF6B6B✘ Chỉ giáp mới gắn được hoạ tiết'
+trim-netherite-only: '&#FF6B6B✘ Chỉ giáp Netherite mới gắn được hoạ tiết'
+# %name%
+trim-locked: '&#FF6B6B✘ Bạn chưa sở hữu hoạ tiết %name%'
+trim-none: '&#FF6B6B✘ Món giáp chưa có hoạ tiết'
+# %name% %color%
+trim-applied: '&#7CFC9A✔ Đã gắn hoạ tiết %name% &#7CFC9Amàu %color%'
+trim-removed: '&#7CFC9A✔ Đã gỡ hoạ tiết khỏi món giáp'
 enchant-remove-min: '&#FF6B6B✘ Chỉ hạ được enchant từ level II trở lên'
 # %enchant% %refund%
 enchant-removed-all:

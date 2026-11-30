@@ -158,8 +158,11 @@ enchant-menu:
     lore:
       - '&7Chỉnh sửa vật phẩm'
       - ''
-      - '&fGắn hoạ tiết lên món giáp'
+      - '&fGắn hoạ tiết lên giáp Netherite'
       - '&fđể đổi vẻ ngoài.'
+      - ''
+      - '&fHoạ tiết đã sở hữu dùng cho'
+      - '&fmọi món giáp, mọi màu.'
       - ''
       - '&8[&#7CFC9AChuột trái để mở&8]'
   # %cost% %damage%
@@ -179,6 +182,17 @@ enchant-menu:
       - '&7Bảo trì vật phẩm'
       - ''
       - '&aMón này đã đầy độ bền.'
+  # nút Sửa đồ khi chưa chọn vật phẩm
+  repair-empty:
+    material: ANVIL
+    name: '&#FFAA00Sửa đồ'
+    lore:
+      - '&7Bảo trì vật phẩm'
+      - ''
+      - '&fSửa đồ bị hao độ bền'
+      - '&fbằng tiền.'
+      - ''
+      - '&8[&#7CFC9AChuột trái để sửa&8]'
   # Tên, màu và mô tả từng enchant
   enchants:
     protection: { name: 'Protection', color: '&#4F86E8', description: ['&fGiảm sát thương phải nhận.'] }
@@ -255,3 +269,108 @@ enchant-remove:
     lore:
       - ''
       - '&fGiữ lại phù phép.'
+
+# Hoạ tiết giáp (nút Hoạ tiết giáp, chỉ giáp Netherite). %name% tên hoạ tiết, %color% tên màu.
+enchant-trims:
+  # I món giáp, T các hoạ tiết (18), R gỡ hoạ tiết, B quay lại
+  layout:
+    - '....I....'
+    - '.TTTTTTT.'
+    - '.TTTTTTT.'
+    - '..TTTT...'
+    - '.........'
+    - '...B.R...'
+  title: 'Hoạ tiết giáp...'
+  # material = khuôn rèn của hoạ tiết (không cần ghi)
+  entry-owned:
+    name: '%name%'
+    lore:
+      - '&7Hoạ tiết giáp'
+      - ''
+      - '&a✔ Đã sở hữu'
+      - ''
+      - '&8[&#7CFC9AChuột trái để chọn màu&8]'
+  entry-current:
+    name: '%name% &a(Đang dùng)'
+    lore:
+      - '&7Hoạ tiết giáp'
+      - ''
+      - '&a✔ Đã sở hữu'
+      - '&fMàu: %color%'
+      - ''
+      - '&8[&#7CFC9AChuột trái để đổi màu&8]'
+  entry-locked:
+    name: '%name%'
+    lore:
+      - '&7Hoạ tiết giáp'
+      - ''
+      - '&c✘ Chưa sở hữu'
+  remove:
+    material: BARRIER
+    name: '&#FF8A8AGỡ hoạ tiết'
+    lore:
+      - '&7Bỏ hoạ tiết khỏi món giáp này.'
+      - ''
+      - '&8[&#7CFC9AChuột trái để gỡ&8]'
+  remove-none:
+    material: BARRIER
+    name: '&#FF8A8AGỡ hoạ tiết'
+    lore:
+      - '&7Món giáp chưa có hoạ tiết.'
+  back:
+    material: ARROW
+    name: '&#BFC7D5Quay lại'
+  # Chọn màu: I món giáp, C các màu (11), B quay lại. Mọi màu miễn phí
+  color-menu:
+    layout:
+      - '....I....'
+      - '.CCCCCCC.'
+      - '..CCCC...'
+      - '....B....'
+  color-title: 'Chọn màu %name%...'
+  color:
+    name: '%color%'
+    lore:
+      - '&7Màu hoạ tiết'
+      - ''
+      - '&fGắn %name% &fmàu %color%'
+      - '&flên món giáp này.'
+      - ''
+      - '&8[&#7CFC9AChuột trái để gắn&8]'
+  color-current:
+    name: '%color% &a(Đang dùng)'
+    lore:
+      - '&7Màu hoạ tiết'
+      - ''
+      - '&fMón giáp đang dùng màu này.'
+  names:
+    rib: '&#B0413ERib'
+    tide: '&#5FC9B8Tide'
+    dune: '&#E3C98ADune'
+    silence: '&#3E6D8CSilence'
+    flow: '&#A99CE8Flow'
+    snout: '&#6E6476Snout'
+    eye: '&#E9E59AEye'
+    ward: '&#5D7A8CWard'
+    bolt: '&#E0795ABolt'
+    coast: '&#8FA9C4Coast'
+    host: '&#B08868Host'
+    sentry: '&#9CA59ASentry'
+    raiser: '&#C79A78Raiser'
+    spire: '&#D58BD8Spire'
+    wayfinder: '&#C9A27EWayfinder'
+    shaper: '&#B98563Shaper'
+    wild: '&#7FA35CWild'
+    vex: '&#A8B5AEVex'
+  colors:
+    quartz: '&#F2EDE4Thạch anh'
+    iron: '&#D8D8D8Sắt'
+    netherite: '&#6E5E5ENetherite'
+    redstone: '&#E53B3BRedstone'
+    copper: '&#E07A4FĐồng'
+    gold: '&#FFD24CVàng'
+    emerald: '&#3FD679Ngọc lục bảo'
+    diamond: '&#6FE3E3Kim cương'
+    lapis: '&#3F6FE4Lưu ly'
+    amethyst: '&#B57BFFThạch anh tím'
+    resin: '&#F09A35Nhựa cây'

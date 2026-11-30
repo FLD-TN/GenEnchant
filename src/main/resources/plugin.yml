@@ -9,9 +9,12 @@ depend: [GenCore]
 commands:
   genenchant:
     description: GenEnchant admin
-    usage: /genenchant reload
+    usage: /genenchant reload | trim give|take <người> <hoạ tiết|all>
 
 permissions:
   genenchant.admin:
     description: /genenchant
     default: op
+  genenchant.trim.*:
+    description: Mọi hoạ tiết giáp
+    default: false

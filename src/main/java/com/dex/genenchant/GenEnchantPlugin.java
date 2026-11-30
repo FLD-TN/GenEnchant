@@ -42,6 +42,7 @@ public final class GenEnchantPlugin extends JavaPlugin implements Listener {
         GenMenuApi.registerTab(cfg.str("menu.group", "combat"), tab);
         getServer().getPluginManager().registerEvents(new EnchantFire(this), this);
         getServer().getPluginManager().registerEvents(this, this);
+        getServer().getPluginManager().registerEvents(new Trims(this), this);
         GenMenuApi.setEnchantRules(new GenMenuApi.EnchantRules() {
             @Override
             public int maxLevel(ItemStack item, String key) {
@@ -101,8 +102,24 @@ public final class GenEnchantPlugin extends JavaPlugin implements Listener {
                 if (a.length > 0 && a[0].equalsIgnoreCase("reload")) {
                     load();
                     s.sendMessage(Text.color("&#7CFC9A✔ Đã tải lại config.yml, gui.yml, messages.yml"));
+                } else if (a.length >= 4 && a[0].equalsIgnoreCase("trim")
+                        && (a[1].equalsIgnoreCase("give") || a[1].equalsIgnoreCase("take"))) {
+                    // hoạ tiết = quyền LuckPerms genenchant.trim.<id> (vĩnh viễn); all = cả 18
+                    String id = a[3].toLowerCase(java.util.Locale.ROOT);
+                    List<String> ids = id.equals("all") ? Trims.PATTERNS : Trims.PATTERNS.contains(id) ? List.of(id) : List.of();
+                    if (ids.isEmpty()) {
+                        s.sendMessage(Text.color("&#FF6B6B✘ Không có hoạ tiết " + a[3] + ". Có: " + String.join(", ", Trims.PATTERNS)));
+                        return true;
+                    }
+                    boolean give = a[1].equalsIgnoreCase("give");
+                    for (String t : ids) {
+                        org.bukkit.Bukkit.dispatchCommand(org.bukkit.Bukkit.getConsoleSender(), "lp user " + a[2]
+                                + (give ? " permission set genenchant.trim." + t + " true" : " permission unset genenchant.trim." + t));
+                    }
+                    s.sendMessage(Text.color("&#7CFC9A✔ " + (give ? "Đã cho " : "Đã lấy lại ") + a[2] + " hoạ tiết: "
+                            + String.join(", ", ids)));
                 } else {
-                    s.sendMessage(Text.color("&#FFD166/genenchant reload"));
+                    s.sendMessage(Text.color("&#FFD166/genenchant reload &7| &#FFD166/genenchant trim give|take <người> <hoạ tiết|all>"));
                 }
                 return true;
             });
@@ -164,7 +181,7 @@ public final class GenEnchantPlugin extends JavaPlugin implements Listener {
         copySections(new File(core, "config.yml"), "config.yml", List.of("enchant", "enchant-fire"));
         copySections(new File(core, "gui.yml"), "gui.yml", List.of("enchant-menu", "enchant-remove", "tabs.enchant"));
         copySections(new File(core, "messages.yml"), "messages.yml", List.of("not-enough-money", "enchanted",
-                "enchant-not-enchantable", "enchant-conflict", "enchant-trims-soon", "enchant-remove-min",
+                "enchant-not-enchantable", "enchant-conflict", "enchant-remove-min",
                 "enchant-removed-all", "enchant-none-to-remove", "enchant-removed", "enchant-repaired",
                 "enchant-recovered", "enchant-returned-mail"));
     }
