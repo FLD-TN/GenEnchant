@@ -1,0 +1,2 @@
+# Chữ mặc định của jar trước. Dòng nào trên server còn đúng chữ này thì dùng chữ mới của jar.
+enchant-removed-all~2: ['&#7CFC9A✔ Đã xoá %enchant% &#7CFC9Akhỏi món đồ', '&#7CFC9A✔ Được hoàn &a%refund%']

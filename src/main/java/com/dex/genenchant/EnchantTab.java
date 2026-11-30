@@ -295,9 +295,9 @@ public final class EnchantTab implements MenuTab {
 
     /** Money back for removing {@code e} entirely: {@code remove-refund-percent} of every level's price. */
     private double refund(ItemStack item, Ench e) {
-        double total = 0;
-        for (int l = 1; l <= level(item, e); l++) total += price(e, l);
-        return total * Math.max(0, cfg().num("enchant.remove-refund-percent", 10)) / 100.0;
+        // owner 01/12/2026: removing gives no money back (kit / boss / voucher gear came enchanted for free, removing
+        // its enchants printed money); enchant.remove-refund-percent is no longer used
+        return 0;
     }
 
     private String color(Ench e) {
@@ -522,7 +522,6 @@ public final class EnchantTab implements MenuTab {
         setLevel(changed, e, 0);
         GenCorePlugin.instance().itemStyle().restyle(changed);
         store(p, changed);
-        GenMenuApi.money().give(p, refund);
         plugin.send(p, "enchant-removed-all", "enchant", color(e) + name(e), "refund", Numbers.money(refund));
         plugin.sounds().success(p);
     }

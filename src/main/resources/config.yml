@@ -28,7 +28,8 @@ enchant:
   # Giảm giá enchant theo tuần (tuần: %), chỉ dùng khi discounts.enabled: true. Pika đang giảm 50%.
   discount: {}
   # Nút Remove Enchantments (Pika): chọn 1 enchant, xác nhận, xoá hẳn enchant đó và hoàn % tổng giá các level đã mua
-  remove-refund-percent: 10
+  # (không dùng nữa: gỡ phù phép không hoàn tiền, 01/12/2026)
+  remove-refund-percent: 0
   # Nút Repair Item: giá mỗi điểm độ bền bị mất
   repair-cost-per-point: 50
   # Enchant hiện theo loại đồ (thứ tự = ô 12-16 rồi 21-25, tối đa 10), số = level cao nhất.

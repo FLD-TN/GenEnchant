@@ -141,7 +141,7 @@ enchant-menu:
       - '&fGỡ hẳn một phù phép'
       - '&fkhỏi đồ của bạn.'
       - ''
-      - '&fHoàn lại %refund%% số tiền đã nâng.'
+      - '&cKhông hoàn lại tiền.'
       - ''
       - '&8[&#7CFC9AChuột trái để chọn&8]'
   remove-on:
@@ -249,8 +249,7 @@ enchant-remove:
     lore:
       - '&7Phù phép'
       - ''
-      - '&fBạn nhận lại:'
-      - '&7&l◦&7 &a%refund%'
+      - '&cKhông hoàn lại tiền.'
       - ''
       - '&8[&#7CFC9AChuột trái để gỡ&8]'
   confirm:
@@ -261,8 +260,7 @@ enchant-remove:
       - '&fGỡ %color%%name% %level%'
       - '&fkhỏi đồ của bạn.'
       - ''
-      - '&fBạn nhận lại:'
-      - '&7&l◦&7 &f%refund%'
+      - '&cKhông hoàn lại tiền.'
   cancel:
     material: RED_STAINED_GLASS_PANE
     name: '&cHuỷ'
