@@ -45,8 +45,8 @@ enchant:
       overlord: '&#7560F5Overlord'
     level-5:
       default: hero
-      # theo Pika: giày Hero, quần Master, áo Legend (mũ chưa rõ: tạm Champion)
-      protection: { boots: hero, leggings: master, chestplate: legend, helmet: champion }
+      # giày Hero, mũ / quần Master, áo Legend
+      protection: { boots: hero, leggings: master, chestplate: legend, helmet: master }
       unbreaking: champion
       thorns: hero
       sharpness: zeus
