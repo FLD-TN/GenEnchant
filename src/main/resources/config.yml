@@ -51,6 +51,17 @@ enchant:
       thorns: hero
       sharpness: zeus
     level-6: {}
+    # Rank theo từng cấp của 1 phù phép (chủ server 01/12/2026), thay cho level-5 / level-6 với phù phép đó:
+    # { <cấp>: <rank> }, cấp không ghi = rank của cấp thấp hơn gần nhất có ghi; {} = không cần rank.
+    # Theo loại đồ: <phù phép>: { sword: { 4: hero }, default: {..} }
+    levels:
+      fire_aspect: { 4: hero, 5: legend }
+      flame: { 4: hero, 5: legend }
+      knockback: {}
+      multishot: {}
+      efficiency: { 6: hero }
+      strength: { 5: master }
+      power: { 5: hero, 6: legend }
   # Giảm giá enchant theo tuần (tuần: %), chỉ dùng khi discounts.enabled: true. Pika đang giảm 50%.
   discount: {}
   # Nút Remove Enchantments (Pika): chọn 1 enchant, xác nhận, xoá hẳn enchant đó và hoàn % tổng giá các level đã mua

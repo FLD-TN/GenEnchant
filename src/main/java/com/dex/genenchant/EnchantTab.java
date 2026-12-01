@@ -244,8 +244,32 @@ public final class EnchantTab implements MenuTab {
      */
     String neededRank(ItemStack item, Ench e, int level) {
         Cfg r = cfg().section("enchant.rank-levels");
-        if (r == null || !r.bool("enabled", true) || level < 5) return null;
+        if (r == null || !r.bool("enabled", true)) return null;
         String type = type(item.getType());
+        // levels.<enchant>: { <level>: <rank> } (or per item type { boots: {..} }): the rank of the highest written
+        // level not above this one; an enchant written here follows only this (owner 01/12/2026: Fire Aspect IV Hero)
+        Cfg per = r.section("levels." + e.key());
+        if (per != null || r.fileHas("levels." + e.key()) || r.has("levels." + e.key())) {
+            Cfg map = per == null ? null : per.section(type) != null ? per.section(type) : per;
+            String best = null;
+            int bestLevel = 0;
+            if (map != null) {
+                for (String k : map.keys()) {
+                    int l;
+                    try {
+                        l = Integer.parseInt(k.trim());
+                    } catch (NumberFormatException ex) {
+                        continue;
+                    }
+                    if (l <= level && l > bestLevel) {
+                        bestLevel = l;
+                        best = map.str(k, null);
+                    }
+                }
+            }
+            return best == null || best.isBlank() ? null : best;
+        }
+        if (level < 5) return null;
         String five = rankFor(r, "level-5", e.key(), type, "hero");
         if (level == 5) return five;
         String six = rankFor(r, "level-6", e.key(), type, null);
