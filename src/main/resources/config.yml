@@ -27,8 +27,9 @@ enchant:
   prices:
     # Curse of Vanishing I: 25.000.000 mọi món (chủ server 01/12/2026)
     vanishing_curse: [25000000]
-    # Infinity I: 25.000.000, cần rank Ultimate
+    # Infinity I / Multishot I: 25.000.000, cần rank Ultimate
     infinity: [25000000]
+    multishot: [25000000]
     # Pika: Flame / Punch bắt đầu đắt hơn 1 bậc (I 35.000, II 500.000, III 10.000.000)
     flame: [35000, 500000, 10000000, 250000000, 500000000]
     punch: [35000, 500000, 10000000]
@@ -67,7 +68,7 @@ enchant:
       fire_aspect: { 4: hero, 5: legend }
       flame: { 4: hero, 5: legend }
       knockback: {}
-      multishot: {}
+      multishot: { 1: ultimate }
       efficiency: { 6: hero }
       strength: { 5: master }
       power: { 5: hero, 6: legend }
@@ -77,6 +78,9 @@ enchant:
   # Giá Xu thay cho rank: chưa có rank của cấp đó thì trả bấy nhiêu Xu (có rank = trả tiền). {} = không dùng Xu
   # (chủ server 01/12/2026: Infinity bỏ Xu, chỉ cần rank Ultimate)
   xu-prices: {}
+  # Các cặp phù phép Minecraft cấm đi chung nhưng server cho ghép (như Pika): 'a + b'
+  allow-together:
+    - 'multishot + piercing'
   # Giảm giá enchant theo tuần (tuần: %), chỉ dùng khi discounts.enabled: true. Pika đang giảm 50%.
   discount: {}
   # Nút Remove Enchantments (Pika): chọn 1 enchant, xác nhận, xoá hẳn enchant đó và hoàn % tổng giá các level đã mua

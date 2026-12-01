@@ -200,12 +200,28 @@ public final class EnchantTab implements MenuTab {
     }
 
     /** A vanilla enchantment of the item that cannot go with {@code e}, {@code null} when none. */
-    private static Enchantment conflict(ItemStack item, Ench e) {
+    private Enchantment conflict(ItemStack item, Ench e) {
         if (e.vanilla() == null) return null;
         for (Enchantment has : item.getEnchantments().keySet()) {
-            if (!has.equals(e.vanilla()) && has.conflictsWith(e.vanilla())) return has;
+            if (!has.equals(e.vanilla()) && has.conflictsWith(e.vanilla()) && !allowedTogether(has, e.vanilla())) return has;
         }
         return null;
+    }
+
+    /**
+     * {@code enchant.allow-together}: pairs vanilla calls conflicting that may sit on one item anyway (owner
+     * 01/12/2026, like Pika: Multishot + Piercing on a crossbow; the game runs both fine once they are on it).
+     */
+    private boolean allowedTogether(Enchantment a, Enchantment b) {
+        String ka = a.getKey().getKey();
+        String kb = b.getKey().getKey();
+        for (String pair : cfg().list("enchant.allow-together")) {
+            String p = pair.toLowerCase(java.util.Locale.ROOT).replace("[", "").replace("]", "").replace(" ", "");
+            String[] two = p.split("[,+]");
+            if (two.length != 2) continue;
+            if ((two[0].equals(ka) && two[1].equals(kb)) || (two[0].equals(kb) && two[1].equals(ka))) return true;
+        }
+        return false;
     }
 
     /** Enchantments on the item (vanilla ones, then GenPvP's own). */
