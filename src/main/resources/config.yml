@@ -62,6 +62,8 @@ enchant:
       efficiency: { 6: hero }
       strength: { 5: master }
       power: { 5: hero, 6: legend }
+      punch: { 3: master }
+      piercing: { 5: hero }
   # Giảm giá enchant theo tuần (tuần: %), chỉ dùng khi discounts.enabled: true. Pika đang giảm 50%.
   discount: {}
   # Nút Remove Enchantments (Pika): chọn 1 enchant, xác nhận, xoá hẳn enchant đó và hoàn % tổng giá các level đã mua
@@ -86,7 +88,8 @@ enchant:
     pickaxe: { strength: 5, efficiency: 6, unbreaking: 6, vanishing_curse: 1 }
     shovel: { efficiency: 6, unbreaking: 6, vanishing_curse: 1 }
     spear: { sharpness: 6, lunge: 3, fire_aspect: 5, knockback: 2, unbreaking: 6, vanishing_curse: 1 }
-    bow: { power: 6, punch: 5, flame: 5, infinity: 1, unbreaking: 6, vanishing_curse: 1 }
+    # Punch tối đa III (chủ server 01/12/2026: Punch V đẩy quá xa)
+    bow: { power: 6, punch: 3, flame: 5, infinity: 1, unbreaking: 6, vanishing_curse: 1 }
     crossbow: { quick_charge: 6, multishot: 1, piercing: 5, unbreaking: 6, vanishing_curse: 1 }
     shield: { unbreaking: 6, vanishing_curse: 1 }
     elytra: { unbreaking: 6, vanishing_curse: 1 }
