@@ -12,3 +12,4 @@ enchant.items.trident.vanishing_curse: 1
 enchant.items.sword.knockback: 3
 enchant.items.axe.knockback: 3
 enchant.items.spear.knockback: 3
+enchant.default-prices: [500, 25000, 500000, 5000000, 50000000, 500000000]

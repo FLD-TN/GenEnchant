@@ -20,6 +20,8 @@ trim-none: '&#FF6B6B✘ Món giáp chưa có hoạ tiết'
 # %name% %color%
 trim-applied: '&#7CFC9A✔ Đã gắn hoạ tiết %name% &#7CFC9Amàu %color%'
 trim-removed: '&#7CFC9A✔ Đã gỡ hoạ tiết khỏi món giáp'
+# Cấp V / VI cần rank (enchant.rank-levels). %rank% %enchant% %level%
+enchant-need-rank: '&#FF6B6B✘ %enchant% %level% &#FF6B6Bcần rank %rank% &#FF6B6Btrở lên'
 enchant-remove-min: '&#FF6B6B✘ Chỉ hạ được enchant từ level II trở lên'
 # %enchant% %refund%
 enchant-removed-all:

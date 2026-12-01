@@ -119,6 +119,16 @@ enchant-menu:
       - '&7Nâng cấp phù phép'
       - ''
       - '&fCần mở các cấp thấp hơn trước.'
+  # Cấp V / VI khi chưa có rank cần (config.yml enchant.rank-levels). %rank% %price%
+  level-rank:
+    name: '%color%%name% %level%'
+    lore:
+      - '&7Nâng cấp phù phép'
+      - ''
+      - '&fGiá:'
+      - '&8| &a%price% $'
+      - ''
+      - '&cCần rank %rank% &ctrở lên'
   level-locked:
     name: '%color%%name% %level%'
     lore:

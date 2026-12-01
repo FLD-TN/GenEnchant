@@ -235,6 +235,44 @@ public final class EnchantTab implements MenuTab {
         return plugin.maxEnchantLevel(tier(p));
     }
 
+    // ------------------------------------------------------------------ rank of the top levels (owner 01/12/2026)
+
+    /**
+     * Rank needed for a level (no Xu, so it is not pay-to-win: rank + money): {@code enchant.rank-levels}. Level V:
+     * {@code level-5.<enchant>} (one rank, or one per item type with {@code default}), else {@code level-5.default}.
+     * Level VI and above: {@code level-6...} when written, else the rank after level V's on the ladder. Null = none.
+     */
+    String neededRank(ItemStack item, Ench e, int level) {
+        Cfg r = cfg().section("enchant.rank-levels");
+        if (r == null || !r.bool("enabled", true) || level < 5) return null;
+        String type = type(item.getType());
+        String five = rankFor(r, "level-5", e.key(), type, "hero");
+        if (level == 5) return five;
+        String six = rankFor(r, "level-6", e.key(), type, null);
+        if (six != null && !six.isBlank()) return six;
+        List<String> ladder = r.list("ladder");
+        int i = ladder.indexOf(five);
+        return i >= 0 && i + 1 < ladder.size() ? ladder.get(i + 1) : five;
+    }
+
+    private static String rankFor(Cfg r, String level, String key, String type, String fallback) {
+        String node = level + "." + key;
+        String def = r.str(level + ".default", fallback);
+        if (r.section(node) != null) return r.str(node + "." + type, r.str(node + ".default", def));
+        return r.str(node, def);
+    }
+
+    /** Has the rank (or a higher one: LuckPerms groups inherit, {@code rank-levels.permission}). */
+    boolean hasRank(Player p, String rank) {
+        if (rank == null) return true;
+        String perm = cfg().str("enchant.rank-levels.permission", "gencore.kit.%rank%").replace("%rank%", rank);
+        return p.hasPermission(perm);
+    }
+
+    String rankName(String rank) {
+        return cfg().str("enchant.rank-levels.names." + rank, rank);
+    }
+
     /** Type of an item for {@code enchant.items}: helmet, sword, bow... */
     public static String type(Material m) {
         String n = m.name();
@@ -443,17 +481,19 @@ public final class EnchantTab implements MenuTab {
             int level = i + 1;
             double price = price(e, level);
             boolean afford = GenMenuApi.money().balance(viewer) >= price;
+            String need = neededRank(item, e, level);
             String state = level <= current ? "owned" : conflict != null ? "conflict" : level > cap ? "locked"
-                    : level == current + 1 ? (afford ? "buy" : "poor") : "previous";
+                    : level == current + 1 ? (!hasRank(viewer, need) ? "rank" : afford ? "buy" : "poor") : "previous";
             String priceText = off > 0
                     ? Text.fill(gui().str("enchant-menu.price-discount", "&c&m%base%&r &a%price%"),
                     "base", Numbers.money(basePrice(e, level)), "price", Numbers.money(price))
                     : Text.fill(gui().str("enchant-menu.price", "&a%price%"), "price", Numbers.money(price));
             Object[] ph = {"name", name(e), "color", color(e), "level", roman(level), "price", priceText,
-                    "conflict", conflict == null ? "" : name(new Ench(conflict.getKey().getKey(), conflict))};
+                    "conflict", conflict == null ? "" : name(new Ench(conflict.getKey().getKey(), conflict)),
+                    "rank", need == null ? "" : rankName(need)};
             Material m = switch (state) {
                 case "owned" -> Material.LIME_STAINED_GLASS_PANE;
-                case "buy", "poor" -> Material.YELLOW_STAINED_GLASS_PANE;
+                case "buy", "poor", "rank" -> Material.YELLOW_STAINED_GLASS_PANE;
                 default -> Material.RED_STAINED_GLASS_PANE;
             };
             ItemStack icon = Icons.of(gui(), "enchant-menu.level-" + state, m, ph);
@@ -489,6 +529,13 @@ public final class EnchantTab implements MenuTab {
         Enchantment has = conflict(item, e);
         if (has != null) {
             plugin.send(p, "enchant-conflict", "enchant", name(new Ench(has.getKey().getKey(), has)));
+            plugin.sounds().error(p);
+            return;
+        }
+        // owner 01/12/2026: level V needs its rank, level VI a higher one (always with money, never Xu)
+        String need = neededRank(item, e, level);
+        if (!hasRank(p, need)) {
+            plugin.send(p, "enchant-need-rank", "rank", rankName(need), "enchant", color(e) + name(e), "level", roman(level));
             plugin.sounds().error(p);
             return;
         }

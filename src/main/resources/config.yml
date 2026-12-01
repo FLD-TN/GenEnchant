@@ -21,10 +21,36 @@ enchant:
     unbreaking: 4000
   # Giá từng level (I, II, III...). Pika: Protection I 500, II 25.000, III 500.000; từ IV trở đi là ước lượng.
   # Enchant không có trong prices dùng default-prices.
-  default-prices: [500, 25000, 500000, 5000000, 50000000, 500000000]
+  # 01/12/2026: cấp V = 250.000.000 (Pika), cấp VI = 750.000.000; cả hai còn cần rank (rank-levels bên dưới)
+  default-prices: [500, 25000, 500000, 5000000, 250000000, 750000000]
   prices:
     # Strength (cúp): I 25K, II 500K, III 10M (Pika), IV / V ước lượng x20 mỗi level
     strength: [25000, 500000, 10000000, 200000000, 4000000000]
+  # Cấp cao cần rank (chủ server 01/12/2026, chống p2w: chỉ rank + tiền, không trả bằng Xu).
+  # Rank = quyền permission (%rank% = tên nhóm; nhóm LuckPerms kế thừa nhau nên rank cao hơn cũng được).
+  # level-5: <enchant>: <rank> cho mọi món, hoặc theo loại đồ { boots: .., default: .. }; không ghi = level-5.default.
+  # level-6: không ghi = rank kế tiếp của rank cấp V trên ladder (vd cấp V hero -> cấp VI master).
+  # Tên rank hiện trong lore: names (Thug = hero... theo tên BoxPvP).
+  rank-levels:
+    enabled: true
+    permission: 'gencore.kit.%rank%'
+    ladder: [hero, master, legend, champion, zeus, ultimate, overlord]
+    names:
+      hero: '&#9BF26BThug'
+      master: '&#FF6EC7Ronin'
+      legend: '&#55D8FFBandit'
+      champion: '&#7CFC9APhantom'
+      zeus: '&#B57BFFMythic'
+      ultimate: '&#FF5555Reaper'
+      overlord: '&#FFD24CKingpin'
+    level-5:
+      default: hero
+      # Pika: giày Thug, quần Ronin, áo Bandit (mũ chưa rõ: tạm Phantom)
+      protection: { boots: hero, leggings: master, chestplate: legend, helmet: champion }
+      unbreaking: champion
+      thorns: hero
+      sharpness: zeus
+    level-6: {}
   # Giảm giá enchant theo tuần (tuần: %), chỉ dùng khi discounts.enabled: true. Pika đang giảm 50%.
   discount: {}
   # Nút Remove Enchantments (Pika): chọn 1 enchant, xác nhận, xoá hẳn enchant đó và hoàn % tổng giá các level đã mua
