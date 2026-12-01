@@ -298,8 +298,10 @@ public final class EnchantTab implements MenuTab {
         return cfg().longValue("enchant.xu-prices." + e.key() + "." + level, 0);
     }
 
+    /** Exactly as the /ranks menu shows it (GenShop), else rank-levels.names. */
     String rankName(String rank) {
-        return cfg().str("enchant.rank-levels.names." + rank, rank);
+        String shop = GenMenuApi.rankName(rank);
+        return shop != null ? shop : cfg().str("enchant.rank-levels.names." + rank, rank);
     }
 
     /** Type of an item for {@code enchant.items}: helmet, sword, bow... */

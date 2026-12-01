@@ -36,19 +36,20 @@ enchant:
   # Rank = quyền permission (%rank% = tên nhóm; nhóm LuckPerms kế thừa nhau nên rank cao hơn cũng được).
   # level-5: <enchant>: <rank> cho mọi món, hoặc theo loại đồ { boots: .., default: .. }; không ghi = level-5.default.
   # level-6: không ghi = rank kế tiếp của rank cấp V trên ladder (vd cấp V hero -> cấp VI master).
-  # Tên rank hiện trong lore: names (theo prefix rank GenPvP).
+  # Tên rank hiện trong lore / thông báo: đúng như menu /ranks (prefix rank).
   rank-levels:
     enabled: true
     permission: 'gencore.kit.%rank%'
     ladder: [hero, master, legend, champion, zeus, ultimate, overlord]
+    # Tên rank: lấy đúng như menu /ranks (GenShop); các dòng dưới chỉ dùng khi không có GenShop
     names:
-      hero: '&#9BF26BHero'
-      master: '&#41ABFFMaster'
-      legend: '&#FF5C6CLegend'
-      champion: '&#D2FD8CChampion'
-      zeus: '&#FFF27AZeus'
-      ultimate: '&#D64DCDUltimate'
-      overlord: '&#7560F5Overlord'
+      hero: '&x&9&B&F&2&6&B&lʜ&x&7&7&D&B&6&1&lᴇ&x&5&3&C&5&5&8&lʀ&x&2&F&A&E&4&E&lᴏ'
+      master: '&x&4&1&a&b&f&f&lᴍ&x&3&7&a&2&f&6&lᴀ&x&2&e&9&9&e&e&ls&x&2&4&9&0&e&5&lᴛ&x&1&b&8&7&d&d&lᴇ&x&1&1&7&e&d&4&lʀ'
+      legend: '&x&f&f&5&c&6&c&lʟ&x&f&7&5&1&6&3&lᴇ&x&e&f&4&6&5&9&lɢ&x&e&7&3&c&5&0&lᴇ&x&d&f&3&1&4&6&lɴ&x&d&7&2&6&3&d&lᴅ'
+      champion: '&x&d&2&f&d&8&c&lᴄ&x&d&2&f&c&8&8&lʜ&x&d&2&f&b&8&3&lᴀ&x&d&2&f&a&7&f&lᴍ&x&d&3&f&9&7&b&lᴘ&x&d&3&f&8&7&7&lɪ&x&d&3&f&7&7&2&lᴏ&x&d&3&f&6&6&e&lɴ'
+      zeus: '&x&F&F&F&2&7&A&lᴢ&x&F&C&D&F&5&1&lᴇ&x&F&8&C&B&2&9&lᴜ&x&F&5&B&8&0&0&ls'
+      ultimate: '&x&d&6&4&d&c&d&lᴜ&x&e&0&5&5&c&6&lʟ&x&e&9&5&d&c&0&lᴛ&x&f&3&6&5&b&9&lɪ&x&f&c&6&d&b&2&lᴍ&x&f&c&7&5&b&3&lᴀ&x&f&d&7&c&b&4&lᴛ&x&f&d&8&4&b&5&lᴇ'
+      overlord: '&x&7&5&6&0&f&5&lᴏ&x&7&e&6&1&f&2&lᴠ&x&8&7&6&2&e&e&lᴇ&x&8&f&6&2&e&b&lʀ&x&9&8&6&3&e&7&lʟ&x&a&a&6&6&d&c&lᴏ&x&b&b&6&8&d&1&lʀ&x&c&d&6&b&c&6&lᴅ'
     level-5:
       default: hero
       # giày Hero, mũ / quần Master, áo Legend
