@@ -66,6 +66,10 @@ enchant:
       power: { 5: hero, 6: legend }
       punch: { 3: master }
       piercing: { 5: hero }
+      infinity: { 1: ultimate }
+  # Giá Xu thay cho rank (chủ server 01/12/2026): chưa có rank của cấp đó thì trả bấy nhiêu Xu (có rank = trả tiền)
+  xu-prices:
+    infinity: { 1: 100 }
   # Giảm giá enchant theo tuần (tuần: %), chỉ dùng khi discounts.enabled: true. Pika đang giảm 50%.
   discount: {}
   # Nút Remove Enchantments (Pika): chọn 1 enchant, xác nhận, xoá hẳn enchant đó và hoàn % tổng giá các level đã mua

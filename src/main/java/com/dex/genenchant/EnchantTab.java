@@ -293,6 +293,11 @@ public final class EnchantTab implements MenuTab {
         return p.hasPermission(perm);
     }
 
+    /** {@code enchant.xu-prices.<enchant>.<level>}: Xu that replace the rank for that level, 0 = no Xu way. */
+    long xuPrice(Ench e, int level) {
+        return cfg().longValue("enchant.xu-prices." + e.key() + "." + level, 0);
+    }
+
     String rankName(String rank) {
         return cfg().str("enchant.rank-levels.names." + rank, rank);
     }
@@ -506,18 +511,20 @@ public final class EnchantTab implements MenuTab {
             double price = price(e, level);
             boolean afford = GenMenuApi.money().balance(viewer) >= price;
             String need = neededRank(item, e, level);
+            long xuCost = xuPrice(e, level);
             String state = level <= current ? "owned" : conflict != null ? "conflict" : level > cap ? "locked"
-                    : level == current + 1 ? (!hasRank(viewer, need) ? "rank" : afford ? "buy" : "poor") : "previous";
+                    : level == current + 1 ? (!hasRank(viewer, need) ? (xuCost > 0 ? "xu" : "rank") : afford ? "buy" : "poor")
+                    : "previous";
             String priceText = off > 0
                     ? Text.fill(gui().str("enchant-menu.price-discount", "&c&m%base%&r &a%price%"),
                     "base", Numbers.money(basePrice(e, level)), "price", Numbers.money(price))
                     : Text.fill(gui().str("enchant-menu.price", "&a%price%"), "price", Numbers.money(price));
             Object[] ph = {"name", name(e), "color", color(e), "level", roman(level), "price", priceText,
                     "conflict", conflict == null ? "" : name(new Ench(conflict.getKey().getKey(), conflict)),
-                    "rank", need == null ? "" : rankName(need)};
+                    "rank", need == null ? "" : rankName(need), "xu", Numbers.grouped(xuCost)};
             Material m = switch (state) {
                 case "owned" -> Material.LIME_STAINED_GLASS_PANE;
-                case "buy", "poor", "rank" -> Material.YELLOW_STAINED_GLASS_PANE;
+                case "buy", "poor", "rank", "xu" -> Material.YELLOW_STAINED_GLASS_PANE;
                 default -> Material.RED_STAINED_GLASS_PANE;
             };
             ItemStack icon = Icons.of(gui(), "enchant-menu.level-" + state, m, ph);
@@ -558,12 +565,19 @@ public final class EnchantTab implements MenuTab {
         }
         // owner 01/12/2026: level V needs its rank, level VI a higher one (always with money, never Xu)
         String need = neededRank(item, e, level);
+        boolean payXu = false;
         if (!hasRank(p, need)) {
-            plugin.send(p, "enchant-need-rank", "rank", rankName(need), "enchant", color(e) + name(e), "level", roman(level));
-            plugin.sounds().error(p);
-            return;
+            // owner 01/12/2026: some levels (Infinity) can be bought with Xu instead of having the rank
+            long xu = xuPrice(e, level);
+            if (xu <= 0) {
+                plugin.send(p, "enchant-need-rank", "rank", rankName(need), "enchant", color(e) + name(e), "level", roman(level));
+                plugin.sounds().error(p);
+                return;
+            }
+            if (!GenMenuApi.takeXu(p, xu)) return;
+            payXu = true;
         }
-        double price = price(e, level);
+        double price = payXu ? 0 : price(e, level);
         // GenTutorial: the first level of one enchant per item is free during the tutorial
         if (level == 1 && GenMenuApi.money().balance(p) >= 0
                 && GenMenuApi.tutorialFree(p, "enchant:" + item.getType().name() + ":" + e.key())) price = 0;

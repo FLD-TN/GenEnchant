@@ -129,6 +129,18 @@ enchant-menu:
       - '&8| &a%price% $'
       - ''
       - '&cCần rank %rank% &ctrở lên'
+  # Cấp có giá Xu thay rank (config.yml enchant.xu-prices) khi chưa có rank. %xu% %rank% %price%
+  level-xu:
+    name: '%color%%name% %level%'
+    lore:
+      - '&7Nâng cấp phù phép'
+      - ''
+      - '&fGiá:'
+      - '&8| &e%xu% Xu'
+      - ''
+      - '&7Có rank %rank% &7thì trả &a%price% $'
+      - ''
+      - '&8[&#7CFC9AChuột trái để nâng cấp bằng Xu&8]'
   level-locked:
     name: '%color%%name% %level%'
     lore:
