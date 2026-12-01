@@ -283,3 +283,8 @@ enchant-menu.trims.lore~2:
 enchant-menu.remove.lore~2: ['&7Chỉnh sửa vật phẩm', '', '&fGỡ hẳn một phù phép', '&fkhỏi đồ của bạn.', '', '&fHoàn lại %refund%% số tiền đã nâng.', '', '&8[&#7CFC9AChuột trái để chọn&8]']
 enchant-remove.entry.lore~2: ['&7Phù phép', '', '&fBạn nhận lại:', '&7&l◦&7 &a%refund%', '', '&8[&#7CFC9AChuột trái để gỡ&8]']
 enchant-remove.confirm.lore~2: ['', '&fGỡ %color%%name% %level%', '&fkhỏi đồ của bạn.', '', '&fBạn nhận lại:', '&7&l◦&7 &f%refund%']
+# 01/12/2026: giá bị lặp $ (Numbers.money đã có $)
+enchant-menu.level-buy.lore~3: ["&7Nâng cấp phù phép", "", "&fGiá:", "&8| &a%price% $", "", "&8[&#7CFC9AChuột trái để nâng cấp bằng tiền&8]"]
+enchant-menu.level-poor.lore~3: ["&7Nâng cấp phù phép", "", "&fGiá:", "&8| &a%price% $", "", "&#FF5555▸ &cKhông đủ tiền"]
+enchant-menu.level-rank.lore: ["&7Nâng cấp phù phép", "", "&fGiá:", "&8| &a%price% $", "", "&cCần rank %rank% &ctrở lên"]
+enchant-menu.level-xu.lore: ["&7Nâng cấp phù phép", "", "&fGiá:", "&8| &e%xu% Xu", "", "&7Có rank %rank% &7thì trả &a%price% $", "", "&8[&#7CFC9AChuột trái để nâng cấp bằng Xu&8]"]
