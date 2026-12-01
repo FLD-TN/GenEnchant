@@ -300,7 +300,13 @@ public final class EnchantTab implements MenuTab {
 
     /** Exactly as the /ranks menu shows it (GenShop), else rank-levels.names. */
     String rankName(String rank) {
-        String shop = GenMenuApi.rankName(rank);
+        String shop;
+        try {
+            shop = GenMenuApi.rankName(rank);
+        } catch (LinkageError olderGenCore) {
+            // GenCore older than the rank name lookup: the names of config.yml
+            shop = null;
+        }
         return shop != null ? shop : cfg().str("enchant.rank-levels.names." + rank, rank);
     }
 
