@@ -250,7 +250,8 @@ public final class EnchantTab implements MenuTab {
         // level not above this one; an enchant written here follows only this (owner 01/12/2026: Fire Aspect IV Hero)
         Cfg per = r.section("levels." + e.key());
         if (per != null || r.fileHas("levels." + e.key()) || r.has("levels." + e.key())) {
-            Cfg map = per == null ? null : per.section(type) != null ? per.section(type) : per;
+            Cfg byType = per == null ? null : per.section(type);
+            Cfg map = byType != null && !byType.keys().isEmpty() ? byType : per;
             String best = null;
             int bestLevel = 0;
             if (map != null) {
@@ -282,7 +283,12 @@ public final class EnchantTab implements MenuTab {
     private static String rankFor(Cfg r, String level, String key, String type, String fallback) {
         String node = level + "." + key;
         String def = r.str(level + ".default", fallback);
-        if (r.section(node) != null) return r.str(node + "." + type, r.str(node + ".default", def));
+        // a map per item type ({ boots: hero, ... }) only when it really has keys: GenCore's section() also answers
+        // for a plain value of the server's file ("sharpness: champion"), which then fell back to the default
+        Cfg perType = r.section(node);
+        if (perType != null && !perType.keys().isEmpty()) {
+            return r.str(node + "." + type, r.str(node + ".default", def));
+        }
         return r.str(node, def);
     }
 
