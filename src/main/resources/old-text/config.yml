@@ -15,3 +15,4 @@ enchant.items.spear.knockback: 3
 enchant.default-prices: [500, 25000, 500000, 5000000, 50000000, 500000000]
 enchant.items.bow.punch: 5
 enchant.default-prices~2: [500, 25000, 500000, 5000000, 250000000, 500000000]
+enchant.rank-levels.level-5.sharpness: zeus

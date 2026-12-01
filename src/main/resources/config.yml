@@ -56,7 +56,7 @@ enchant:
       protection: { boots: hero, leggings: master, chestplate: legend, helmet: master }
       unbreaking: champion
       thorns: hero
-      sharpness: zeus
+      sharpness: champion
     level-6: {}
     # Rank theo từng cấp của 1 phù phép (chủ server 01/12/2026), thay cho level-5 / level-6 với phù phép đó:
     # { <cấp>: <rank> }, cấp không ghi = rank của cấp thấp hơn gần nhất có ghi; {} = không cần rank.
