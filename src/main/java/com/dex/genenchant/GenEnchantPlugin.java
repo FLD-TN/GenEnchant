@@ -34,6 +34,16 @@ public final class GenEnchantPlugin extends JavaPlugin implements Listener {
     private volatile Map<String, Double> prices = Map.of();
     private volatile double defaultPrice = 5000;
 
+    /**
+     * Item types of enchant.items. A server file written before a type was added (fishing_rod, 06/12/2026) still
+     * gets it from the jar: section() answers from the bundled copy, keys() takes the server's section whole.
+     */
+    private List<String> itemTypes() {
+        java.util.Set<String> out = new java.util.LinkedHashSet<>(cfg.keys("enchant.items"));
+        if (cfg.section("enchant.items.fishing_rod") != null) out.add("fishing_rod");
+        return List.copyOf(out);
+    }
+
     @Override
     public void onEnable() {
         importFromGenCore();
@@ -78,7 +88,7 @@ public final class GenEnchantPlugin extends JavaPlugin implements Listener {
             @Override
             public java.util.List<String> enchantKeys() {
                 java.util.Set<String> out = new java.util.LinkedHashSet<>();
-                for (String type : cfg.keys("enchant.items")) {
+                for (String type : itemTypes()) {
                     Cfg list = cfg.section("enchant.items." + type);
                     if (list != null) out.addAll(list.keys());
                 }
@@ -88,7 +98,7 @@ public final class GenEnchantPlugin extends JavaPlugin implements Listener {
             @Override
             public int highestLevel(String key) {
                 int best = 0;
-                for (String type : cfg.keys("enchant.items")) {
+                for (String type : itemTypes()) {
                     Cfg list = cfg.section("enchant.items." + type);
                     if (list != null) best = Math.max(best, list.integer(key, 0));
                 }

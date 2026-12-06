@@ -75,6 +75,8 @@ enchant:
       punch: { 3: master }
       piercing: { 5: hero }
       infinity: { 1: ultimate }
+      # Lure (cần câu): không cần rank, chỉ trả tiền (06/12/2026)
+      lure: {}
   # Giá Xu thay cho rank: chưa có rank của cấp đó thì trả bấy nhiêu Xu (có rank = trả tiền). {} = không dùng Xu
   # (chủ server 01/12/2026: Infinity bỏ Xu, chỉ cần rank Ultimate)
   xu-prices: {}
@@ -110,6 +112,8 @@ enchant:
     crossbow: { quick_charge: 6, multishot: 1, piercing: 5, unbreaking: 6, vanishing_curse: 1 }
     shield: { unbreaking: 6, vanishing_curse: 1 }
     elytra: { unbreaking: 6, vanishing_curse: 1 }
+    # Cần câu (06/12/2026): Lure I - III (tối đa vanilla, không cần rank), Unbreaking như các món khác
+    fishing_rod: { lure: 3, unbreaking: 6 }
 
 # Lửa của Fire Aspect / Flame: thời gian cháy không quá max-seconds (vanilla: Fire Aspect II = 8 giây, Flame = 5 giây),
 # cấp cao hơn chỉ làm mỗi giây cháy đau hơn: damage = nhân theo cấp (I, II, III, IV, V)

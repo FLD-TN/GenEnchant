@@ -245,6 +245,7 @@ enchant-menu:
     loyalty: { name: 'Loyalty', color: '&#7CFC9A', description: ['&fĐinh ba tự bay về tay bạn.'] }
     impaling: { name: 'Impaling', color: '&#3F76E4', description: ['&fĐánh mạnh hơn mục tiêu bị ướt.'] }
     riptide: { name: 'Riptide', color: '&#55FFFF', description: ['&fPhóng người đi khi ở dưới nước hoặc trời mưa.'] }
+    lure: { name: 'Lure', color: '&#3F76E4', description: ['&fCá cắn câu nhanh hơn.'] }
     lunge: { name: 'Lunge', color: '&#55FFFF', description: ['&fLao tới trước cùng ngọn giáo.'] }
     # riêng GenPvP (cúp): mỗi level +1 hit vào block thủ
     strength: { name: 'Strength', color: '&#FF5555', description: ['&fMỗi lần đập gây thêm 1 sát thương lên block thủ.'] }
