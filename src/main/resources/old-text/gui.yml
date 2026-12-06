@@ -279,6 +279,17 @@ enchant-menu.trims.lore~2:
   - '&fđể đổi vẻ ngoài.'
   - ''
   - '&8[&#7CFC9AChuột trái để mở&8]'
+# 06/12/2026: hoạ tiết gắn được từ giáp sắt trở lên
+enchant-menu.trims.lore~3:
+  - '&7Chỉnh sửa vật phẩm'
+  - ''
+  - '&fGắn hoạ tiết lên giáp Netherite'
+  - '&fđể đổi vẻ ngoài.'
+  - ''
+  - '&fHoạ tiết đã sở hữu dùng cho'
+  - '&fmọi món giáp, mọi màu.'
+  - ''
+  - '&8[&#7CFC9AChuột trái để mở&8]'
 # 01/12/2026: gỡ phù phép không hoàn tiền
 enchant-menu.remove.lore~2: ['&7Chỉnh sửa vật phẩm', '', '&fGỡ hẳn một phù phép', '&fkhỏi đồ của bạn.', '', '&fHoàn lại %refund%% số tiền đã nâng.', '', '&8[&#7CFC9AChuột trái để chọn&8]']
 enchant-remove.entry.lore~2: ['&7Phù phép', '', '&fBạn nhận lại:', '&7&l◦&7 &a%refund%', '', '&8[&#7CFC9AChuột trái để gỡ&8]']

@@ -488,8 +488,8 @@ public final class EnchantTab implements MenuTab {
                 plugin.sounds().error(viewer);
                 return;
             }
-            if (!item.getType().name().startsWith("NETHERITE_")) {
-                plugin.send(viewer, "trim-netherite-only");
+            if (!trimTier(item.getType())) {
+                plugin.send(viewer, "trim-tier-only");
                 plugin.sounds().error(viewer);
                 return;
             }
@@ -519,6 +519,22 @@ public final class EnchantTab implements MenuTab {
     private void pickFirst(Player p) {
         plugin.send(p, "enchant-pick-first");
         plugin.sounds().error(p);
+    }
+
+    /**
+     * Owner 06/12/2026: trims go on iron armor and better (config.yml trims.armor-materials, default IRON, DIAMOND,
+     * NETHERITE; leather, chainmail, gold, turtle no).
+     */
+    private boolean trimTier(Material m) {
+        String name = m.name();
+        int cut = name.indexOf('_');
+        String tier = cut < 0 ? name : name.substring(0, cut);
+        java.util.List<String> tiers = cfg().list("trims.armor-materials");
+        if (tiers.isEmpty()) tiers = java.util.List.of("IRON", "DIAMOND", "NETHERITE");
+        for (String t : tiers) {
+            if (t != null && t.trim().equalsIgnoreCase(tier)) return true;
+        }
+        return false;
     }
 
     static boolean isArmor(Material m) {

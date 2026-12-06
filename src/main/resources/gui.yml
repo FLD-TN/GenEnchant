@@ -180,7 +180,8 @@ enchant-menu:
     lore:
       - '&7Chỉnh sửa vật phẩm'
       - ''
-      - '&fGắn hoạ tiết lên giáp Netherite'
+      - '&fGắn hoạ tiết lên giáp Sắt,'
+      - '&fKim Cương hoặc Netherite'
       - '&fđể đổi vẻ ngoài.'
       - ''
       - '&fHoạ tiết đã sở hữu dùng cho'
@@ -290,7 +291,7 @@ enchant-remove:
       - ''
       - '&fGiữ lại phù phép.'
 
-# Hoạ tiết giáp (nút Hoạ tiết giáp, chỉ giáp Netherite). %name% tên hoạ tiết, %color% tên màu.
+# Hoạ tiết giáp (nút Hoạ tiết giáp, giáp Sắt / Kim Cương / Netherite). %name% tên hoạ tiết, %color% tên màu.
 enchant-trims:
   # I món giáp, T các hoạ tiết (18), R gỡ hoạ tiết, B quay lại
   layout:

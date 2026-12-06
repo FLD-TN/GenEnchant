@@ -14,6 +14,8 @@ enchant-repair-full: '&#FF6B6B✘ Món đồ này đã đầy độ bền'
 enchant-repair-cannot: '&#FF6B6B✘ Món này không sửa được'
 trim-armor-only: '&#FF6B6B✘ Chỉ giáp mới gắn được hoạ tiết'
 trim-netherite-only: '&#FF6B6B✘ Chỉ giáp Netherite mới gắn được hoạ tiết'
+# Giáp dưới sắt (trims.armor-materials)
+trim-tier-only: '&#FF6B6B✘ Chỉ gắn được hoạ tiết lên giáp Sắt, Kim Cương hoặc Netherite'
 # %name%
 trim-locked: '&#FF6B6B✘ Bạn chưa sở hữu hoạ tiết %name%'
 trim-none: '&#FF6B6B✘ Món giáp chưa có hoạ tiết'

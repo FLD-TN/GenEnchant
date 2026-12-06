@@ -123,6 +123,8 @@ enchant-fire:
     damage: [1.0, 1.25, 1.5, 1.75, 2.0]
 
 # Hoạ tiết giáp (nút Hoạ tiết giáp trong menu Enchant): sở hữu = quyền genenchant.trim.<id> (vĩnh viễn, nhận từ
-# phiếu), mọi màu miễn phí, chỉ giáp Netherite. block-smithing: true = bàn rèn không gắn hoạ tiết được.
+# phiếu), mọi màu miễn phí. block-smithing: true = bàn rèn không gắn hoạ tiết được.
 trims:
   block-smithing: true
+  # Loại giáp gắn được hoạ tiết (06/12/2026: từ giáp sắt trở lên). Có thể thêm GOLDEN, CHAINMAIL, LEATHER
+  armor-materials: [IRON, DIAMOND, NETHERITE]
