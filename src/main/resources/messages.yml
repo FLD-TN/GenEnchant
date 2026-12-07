@@ -17,13 +17,13 @@ trim-netherite-only: '&#FF6B6B✘ Chỉ giáp Netherite mới gắn được ho�
 # Giáp dưới sắt (trims.armor-materials)
 trim-tier-only: '&#FF6B6B✘ Chỉ gắn được hoạ tiết lên giáp Sắt, Kim Cương hoặc Netherite'
 # %name%
-trim-locked: '&#FF6B6B✘ Bạn chưa sở hữu hoạ tiết %name% &8(&e/shopxu&8)'
+trim-locked: '&#FF6B6B✘ Bạn chưa sở hữu hoạ tiết %name%&#FF6B6B. Hoạ tiết mở bằng Phiếu Hoạ Tiết, nhận từ quà online &8(&e/playtime&8)'
 trim-none: '&#FF6B6B✘ Món giáp chưa có hoạ tiết'
 # %name% %color%
 trim-applied: '&#7CFC9A✔ Đã gắn hoạ tiết %name% &#7CFC9Amàu %color%'
 trim-removed: '&#7CFC9A✔ Đã gỡ hoạ tiết khỏi món giáp'
 # Cấp V / VI cần rank (enchant.rank-levels). %rank% %enchant% %level%
-enchant-need-rank: '&#FF6B6B✘ %enchant% %level% &#FF6B6Bcần rank %rank% &#FF6B6Btrở lên &8(&e/ranks&8)'
+enchant-need-rank: '&#FF6B6B✘ %enchant% %level% &#FF6B6Bcần rank %rank% &#FF6B6Btrở lên, mua rank trong Shop Xu &8(&e/ranks&8)'
 enchant-remove-min: '&#FF6B6B✘ Chỉ hạ được enchant từ level II trở lên'
 # %enchant% %refund%
 enchant-removed-all:

@@ -3,3 +3,5 @@ enchant-removed-all~2: ['&#7CFC9A✔ Đã xoá %enchant% &#7CFC9Akhỏi món đ�
 not-enough-money: '&#FF6B6B✘ Không đủ tiền: cần &a%price%&#FF6B6B, bạn có &a%balance%'
 enchant-need-rank: '&#FF6B6B✘ %enchant% %level% &#FF6B6Bcần rank %rank% &#FF6B6Btrở lên'
 trim-locked: '&#FF6B6B✘ Bạn chưa sở hữu hoạ tiết %name%'
+enchant-need-rank~2: '&#FF6B6B✘ %enchant% %level% &#FF6B6Bcần rank %rank% &#FF6B6Btrở lên &8(&e/ranks&8)'
+trim-locked~2: '&#FF6B6B✘ Bạn chưa sở hữu hoạ tiết %name% &8(&e/shopxu&8)'
