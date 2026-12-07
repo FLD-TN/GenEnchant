@@ -3,7 +3,7 @@
 prefix: '&8(&#E09A00&lG&#E6AA1C&le&#ECB938&ln&#F3C954&lP&#F9D870&lv&#FFE88C&lP&8) '
 
 # %price% %balance%
-not-enough-money: '&#FF6B6B✘ Không đủ tiền: cần &a%price%&#FF6B6B, bạn có &a%balance%'
+not-enough-money: '&#FF6B6B✘ Không đủ tiền: cần &a%price%&#FF6B6B, bạn có &a%balance%&#FF6B6B. Bán đồ Generators để kiếm tiền &8(&e/sell&8)'
 # %enchant% %level% %price%
 enchanted: '%enchant% &fđã được nâng lên level &6%level%&f! &7(%price%)'
 enchant-not-enchantable: '&#FF6B6B✘ Món này không enchant được'
@@ -17,13 +17,13 @@ trim-netherite-only: '&#FF6B6B✘ Chỉ giáp Netherite mới gắn được ho�
 # Giáp dưới sắt (trims.armor-materials)
 trim-tier-only: '&#FF6B6B✘ Chỉ gắn được hoạ tiết lên giáp Sắt, Kim Cương hoặc Netherite'
 # %name%
-trim-locked: '&#FF6B6B✘ Bạn chưa sở hữu hoạ tiết %name%'
+trim-locked: '&#FF6B6B✘ Bạn chưa sở hữu hoạ tiết %name% &8(&e/shopxu&8)'
 trim-none: '&#FF6B6B✘ Món giáp chưa có hoạ tiết'
 # %name% %color%
 trim-applied: '&#7CFC9A✔ Đã gắn hoạ tiết %name% &#7CFC9Amàu %color%'
 trim-removed: '&#7CFC9A✔ Đã gỡ hoạ tiết khỏi món giáp'
 # Cấp V / VI cần rank (enchant.rank-levels). %rank% %enchant% %level%
-enchant-need-rank: '&#FF6B6B✘ %enchant% %level% &#FF6B6Bcần rank %rank% &#FF6B6Btrở lên'
+enchant-need-rank: '&#FF6B6B✘ %enchant% %level% &#FF6B6Bcần rank %rank% &#FF6B6Btrở lên &8(&e/ranks&8)'
 enchant-remove-min: '&#FF6B6B✘ Chỉ hạ được enchant từ level II trở lên'
 # %enchant% %refund%
 enchant-removed-all:
