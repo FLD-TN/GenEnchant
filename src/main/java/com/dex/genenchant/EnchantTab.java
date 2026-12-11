@@ -893,7 +893,7 @@ public final class EnchantTab implements MenuTab {
             int i = 0;
             for (Skins.Skin s : skins.all()) {
                 if (i >= slots.length) break;
-                boolean owned = Skins.owns(viewer, s.id());
+                boolean owned = skins.owns(viewer, s.id());
                 boolean fits = s.fits(item.getType());
                 boolean on = cur != null && cur.id().equals(s.id());
                 String state = on ? "entry-current" : !owned ? "entry-locked" : !fits ? "entry-wrong-type" : "entry-owned";
@@ -902,7 +902,7 @@ public final class EnchantTab implements MenuTab {
                 ItemStack icon = skins.icon(fits ? item.getType() : Material.NETHERITE_SWORD, s,
                         Text.fill(gui().str(path + ".name", "%name%"), ph), skins.withBuffs(gui().list(path + ".lore"), s, ph));
                 set(slots[i++], icon, click -> {
-                    if (!Skins.owns(viewer, s.id())) {
+                    if (!skins.owns(viewer, s.id())) {
                         plugin.send(viewer, "skin-locked", "name", s.name());
                         plugin.sounds().error(viewer);
                         return;
@@ -926,11 +926,11 @@ public final class EnchantTab implements MenuTab {
                     draw();
                 });
             }
-            set(l.slot('R'), Icons.of(gui(), cur == null ? "enchant-skins.remove-none" : "enchant-skins.remove",
+            set(l.slot('R'), Icons.of(gui(), !skins.tagged(item) ? "enchant-skins.remove-none" : "enchant-skins.remove",
                     Material.BARRIER), click -> {
                 ItemStack real = item(viewer);
                 if (real == null) return;
-                if (skins.skinOf(real) == null) {
+                if (!skins.tagged(real)) {
                     plugin.send(viewer, "skin-none");
                     plugin.sounds().error(viewer);
                     return;

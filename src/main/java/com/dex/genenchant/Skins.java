@@ -64,6 +64,13 @@ public final class Skins implements Listener, GenMenuApi.SkinLook, GenMenuApi.Da
     private volatile Cfg file;
     /** player -> the effect this plugin gave (type, amplifier), to take it away when the weapon leaves the hand. */
     private final Map<UUID, PotionEffect> given = new HashMap<>();
+    /** Skins whose ItemsAdder item was missing, warned once (menus draw icons often). */
+    private final java.util.Set<String> warned = java.util.concurrent.ConcurrentHashMap.newKeySet();
+    /**
+     * player -> skins unlocked a moment ago: LuckPerms applies the permission a little later, so a second voucher
+     * clicked in that time is not used up and the menu shows the skin as owned at once.
+     */
+    private final Map<UUID, java.util.Set<String>> justUnlocked = new HashMap<>();
     private BukkitTask task;
 
     Skins(GenEnchantPlugin plugin) {
@@ -106,6 +113,7 @@ public final class Skins implements Listener, GenMenuApi.SkinLook, GenMenuApi.Da
                     s.list("buffs")));
         }
         skins = out;
+        warned.clear();
         restartTask();
     }
 
@@ -134,8 +142,16 @@ public final class Skins implements Listener, GenMenuApi.SkinLook, GenMenuApi.Da
         return false;
     }
 
-    public static boolean owns(Player p, String id) {
-        return p.hasPermission("genenchant.skin." + id);
+    public boolean owns(Player p, String id) {
+        if (p.hasPermission("genenchant.skin." + id)) return true;
+        java.util.Set<String> recent = justUnlocked.get(p.getUniqueId());
+        return recent != null && recent.contains(id);
+    }
+
+    /** The weapon carries a skin tag, even one no longer in skins.yml (so it can still be taken off). */
+    public boolean tagged(ItemStack item) {
+        return item != null && item.hasItemMeta()
+                && item.getItemMeta().getPersistentDataContainer().has(skinKey, PersistentDataType.STRING);
     }
 
     /** The skin on a weapon, null when none (or no longer in skins.yml). */
@@ -191,8 +207,11 @@ public final class Skins implements Listener, GenMenuApi.SkinLook, GenMenuApi.Da
             if (ia != null && ia.hasItemMeta()) {
                 ItemMeta im = ia.getItemMeta();
                 model = im.hasItemModel() ? im.getItemModel() : ia.getType().getKey();
-                if (cmd == 0 && im.hasCustomModelData()) cmd = im.getCustomModelData();
-            } else {
+                // the whole component (ItemsAdder may use floats or strings), unless skins.yml sets a number
+                if (cmd == 0 && im.hasCustomModelDataComponent()) {
+                    meta.setCustomModelDataComponent(im.getCustomModelDataComponent());
+                }
+            } else if (warned.add(s.id())) {
                 plugin.getLogger().warning("Skin " + s.id() + ": ItemsAdder item " + s.model().substring(3)
                         + " not found (ItemsAdder missing, not loaded yet, or /iazip not run)");
             }
@@ -227,8 +246,12 @@ public final class Skins implements Listener, GenMenuApi.SkinLook, GenMenuApi.Da
         // the look before the first skin: given back when the skin comes off
         if (!had) {
             pdc.set(prevModelKey, PersistentDataType.STRING, meta.hasItemModel() ? meta.getItemModel().toString() : "");
-            if (meta.hasCustomModelData()) pdc.set(new NamespacedKey(plugin, "skin-prev-cmd"), PersistentDataType.INTEGER,
-                    meta.getCustomModelData());
+            try {
+                if (meta.hasCustomModelData()) pdc.set(new NamespacedKey(plugin, "skin-prev-cmd"),
+                        PersistentDataType.INTEGER, meta.getCustomModelData());
+            } catch (RuntimeException ignored) {
+                // a model data of strings / flags only: nothing to give back as a number
+            }
         }
         // without GenItems the name / lore are written here, so the old ones are kept to give back
         boolean styled = GenMenuApi.gearStyler() != null;
@@ -350,12 +373,24 @@ public final class Skins implements Listener, GenMenuApi.SkinLook, GenMenuApi.Da
             plugin.sounds().error(p);
             return;
         }
+        if (!Bukkit.getPluginManager().isPluginEnabled("LuckPerms")) {
+            plugin.send(p, "skin-voucher-no-perms");
+            plugin.sounds().error(p);
+            plugin.getLogger().warning("Skin voucher of " + p.getName() + " not used: LuckPerms is not enabled");
+            return;
+        }
         EquipmentSlot hand = event.getHand() == null ? EquipmentSlot.HAND : event.getHand();
         ItemStack inHand = p.getInventory().getItem(hand);
         if (!inHand.isSimilar(it)) return;
         inHand.setAmount(inHand.getAmount() - 1);
         p.getInventory().setItem(hand, inHand.getAmount() <= 0 ? null : inHand);
         unlock(p.getName(), s.id(), true);
+        justUnlocked.computeIfAbsent(p.getUniqueId(), k -> new java.util.HashSet<>()).add(s.id());
+        UUID u = p.getUniqueId();
+        Bukkit.getScheduler().runTaskLater(plugin, () -> {
+            java.util.Set<String> r = justUnlocked.get(u);
+            if (r != null && r.remove(s.id()) && r.isEmpty()) justUnlocked.remove(u);
+        }, 20L * 60);
         plugin.send(p, "skin-unlocked", "name", s.name());
         plugin.sounds().success(p);
     }
@@ -414,10 +449,10 @@ public final class Skins implements Listener, GenMenuApi.SkinLook, GenMenuApi.Da
         int length = Math.max(40, file.integer("effect-ticks", 60));
         PotionEffect now = p.getPotionEffect(s.potion());
         boolean ours = now != null && given.containsKey(p.getUniqueId()) && now.getAmplifier() == s.amplifier()
-                && now.getDuration() <= length;
+                && now.isAmbient() && !now.isInfinite() && now.getDuration() <= length;
         if (now != null && !ours) {
             // a potion of the player's own: only replaced when weaker and about to end
-            if (now.getAmplifier() > s.amplifier() || now.getDuration() > length || now.isInfinite()) return;
+            if (now.isInfinite() || now.getAmplifier() > s.amplifier() || now.getDuration() > length) return;
         }
         if (now == null || now.getDuration() < length - 20 || !ours) {
             PotionEffect e = new PotionEffect(s.potion(), length, s.amplifier(), true, false, true);
@@ -449,5 +484,35 @@ public final class Skins implements Listener, GenMenuApi.SkinLook, GenMenuApi.Da
     @EventHandler
     public void onQuit(PlayerQuitEvent event) {
         takeEffect(event.getPlayer());
+    }
+
+    /** A voucher is not paper: never a crafting ingredient (book, map, firework...). */
+    @EventHandler
+    public void onCraft(org.bukkit.event.inventory.PrepareItemCraftEvent event) {
+        for (ItemStack it : event.getInventory().getMatrix()) {
+            if (isVoucher(it)) {
+                event.getInventory().setResult(null);
+                return;
+            }
+        }
+    }
+
+    /**
+     * Nor into a workstation (cartography table, loom, stonecutter, anvil, grindstone, smithing: Paper fires this
+     * for all of them): no result while a voucher is in.
+     */
+    @EventHandler
+    public void onWorkstation(org.bukkit.event.inventory.PrepareInventoryResultEvent event) {
+        for (ItemStack it : event.getInventory().getContents()) {
+            if (isVoucher(it)) {
+                event.setResult(null);
+                return;
+            }
+        }
+    }
+
+    public boolean isVoucher(ItemStack it) {
+        return it != null && it.hasItemMeta()
+                && it.getItemMeta().getPersistentDataContainer().has(voucherKey, PersistentDataType.STRING);
     }
 }
