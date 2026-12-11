@@ -1,0 +1,8 @@
+# Chữ mặc định của jar trước. Dòng nào trên server còn đúng chữ này thì dùng chữ mới của jar.
+skins:
+  winter_judgment:
+    buffs:
+    - '&#7CFC9ASức mạnh I &7khi cầm'
+  deadly_winter:
+    buffs:
+    - '&#7CFC9ATốc độ I &7khi cầm'

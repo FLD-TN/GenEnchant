@@ -14,7 +14,8 @@
 #   potion: '<hiệu ứng>:<cấp>' khi cầm ở tay chính, cấp 0 = I (strength, speed, haste, resistance...)
 #   damage-vs-players: % sát thương thêm khi đánh người chơi (cộng chung với set GenItems, trần ở GenCore
 #     config.yml damage-bonus.max-dealt)
-#   buffs: các dòng mô tả hiệu ứng (hiện trên phiếu, menu và lore vũ khí)
+#   buffs: các dòng mô tả hiệu ứng (hiện trên phiếu, menu và lore vũ khí). Màu hiệu ứng thuốc giống Shop
+#     thuốc GenShop: Sức mạnh &#FF5555, Tốc độ &#55FFAA
 
 # Mỗi bao nhiêu tick kiểm tra món trên tay (20 tick = 1 giây)
 check-ticks: 10
@@ -28,7 +29,7 @@ skins:
     applies-to: [SWORD]
     potion: 'strength:0'
     buffs:
-      - '&#7CFC9ASức mạnh I &7khi cầm'
+      - '&#FF5555Sức mạnh I &7khi cầm'
   winter_sword:
     name: '&#86A7E5&lᴡ&lɪ&lɴ&lᴛ&lᴇ&lʀ &lꜱ&lᴡ&lᴏ&lʀ&lᴅ'
     model: 'ia:boreaswhisper_items:irithyll_sword'
@@ -43,4 +44,4 @@ skins:
     applies-to: [SWORD]
     potion: 'speed:0'
     buffs:
-      - '&#7CFC9ATốc độ I &7khi cầm'
+      - '&#55FFAATốc độ I &7khi cầm'
