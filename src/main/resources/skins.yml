@@ -1,0 +1,46 @@
+# GenEnchant - skins.yml: skin vũ khí (nút "Áp dụng Skin" trong menu /enchants, 11/12/2026).
+#
+# Sở hữu skin = quyền genenchant.skin.<id> (vĩnh viễn, giống hoạ tiết giáp), mở bằng chuột phải phiếu skin.
+# Skin đã sở hữu ép được lên mọi vũ khí đúng loại, bao nhiêu món cũng được. Vũ khí ép skin đổi hình + đổi tên,
+# skin + hiệu ứng đi theo món đồ (rơi khi chết, giao dịch...).
+#
+# Lệnh: /genenchant skin give <người> <id> [số lượng]   (phát phiếu)
+#       /genenchant skin unlock|take <người> <id|all>   (mở / lấy lại quyền ngay, không cần phiếu)
+#
+# Mỗi skin:
+#   name: tên vũ khí sau khi ép (cũng là tên trên phiếu, sau "[Skin]")
+#   model: 'ia:<namespace>:<id>' = lấy hình của món ItemsAdder; hoặc 'namespace:key' = item model có sẵn
+#   applies-to: loại vũ khí ép được (SWORD, AXE, BOW, TRIDENT, MACE, SPEAR...)
+#   potion: '<hiệu ứng>:<cấp>' khi cầm ở tay chính, cấp 0 = I (strength, speed, haste, resistance...)
+#   damage-vs-players: % sát thương thêm khi đánh người chơi (cộng chung với set GenItems, trần ở GenCore
+#     config.yml damage-bonus.max-dealt)
+#   buffs: các dòng mô tả hiệu ứng (hiện trên phiếu, menu và lore vũ khí)
+
+# Mỗi bao nhiêu tick kiểm tra món trên tay (20 tick = 1 giây)
+check-ticks: 10
+# Độ dài hiệu ứng mỗi lần làm mới (tick). Bỏ vũ khí xuống thì hiệu ứng mất ngay
+effect-ticks: 60
+
+skins:
+  winter_judgment:
+    name: '&#729EEE&lᴡ&#77A1ED&lɪ&#7CA5EC&lɴ&#80A8EB&lᴛ&#85ABE9&lᴇ&#8AAEE8&lʀ &#94B5E6&lᴊ&#98B8E5&lᴜ&#9DBCE4&lᴅ&#A2BFE3&lɢ&#A7C2E1&lᴍ&#ABC5E0&lᴇ&#B0C9DF&lɴ&#B5CCDE&lᴛ'
+    model: 'ia:boreaswhisper_items:irithyll_axe'
+    applies-to: [SWORD]
+    potion: 'strength:0'
+    buffs:
+      - '&#7CFC9ASức mạnh I &7khi cầm'
+  winter_sword:
+    name: '&#86A7E5&lᴡ&lɪ&lɴ&lᴛ&lᴇ&lʀ &lꜱ&lᴡ&lᴏ&lʀ&lᴅ'
+    model: 'ia:boreaswhisper_items:irithyll_sword'
+    applies-to: [SWORD]
+    damage-vs-players: 4
+    buffs:
+      - '&#7CFC9A+4% &7sát thương lên'
+      - '&7người chơi'
+  deadly_winter:
+    name: '&#5679BC&lᴅ&#6087C7&lᴇ&#6A95D1&lᴀ&#74A3DC&lᴅ&#7DB0E7&lʟ&#87BEF1&lʏ &#99D0F8&lᴡ&#A1D4F4&lɪ&#A9D9F1&lɴ&#B0DDED&lᴛ&#B8E1E9&lᴇ&#C0E5E5&lʀ'
+    model: 'ia:nazgul_weaponry_vol_3:death_grip'
+    applies-to: [SWORD]
+    potion: 'speed:0'
+    buffs:
+      - '&#7CFC9ATốc độ I &7khi cầm'

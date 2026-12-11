@@ -5,16 +5,20 @@ api-version: '1.21'
 author: Dex
 description: GenPvP enchanting - Enchant tab (levels, remove, repair, Strength), Fire Aspect / Flame fire
 depend: [GenCore]
+softdepend: [ItemsAdder]
 
 commands:
   genenchant:
     description: GenEnchant admin
-    usage: /genenchant reload | trim give|take <người> <hoạ tiết|all>
+    usage: /genenchant reload | trim give|take <người> <hoạ tiết|all> | skin give|unlock|take <người> <skin>
 
 permissions:
   genenchant.admin:
     description: /genenchant
     default: op
+  genenchant.skin.*:
+    description: Mọi skin vũ khí
+    default: false
   genenchant.trim.*:
     description: Mọi hoạ tiết giáp
     default: false

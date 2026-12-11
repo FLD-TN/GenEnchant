@@ -30,6 +30,7 @@ public final class GenEnchantPlugin extends JavaPlugin implements Listener {
     private volatile Cfg cfg;
     private volatile Cfg gui;
     private volatile Cfg messages;
+    private Skins skins;
     private volatile TreeMap<Integer, Integer> tierMax = new TreeMap<>();
     private volatile Map<String, Double> prices = Map.of();
     private volatile double defaultPrice = 5000;
@@ -53,6 +54,11 @@ public final class GenEnchantPlugin extends JavaPlugin implements Listener {
         getServer().getPluginManager().registerEvents(new EnchantFire(this), this);
         getServer().getPluginManager().registerEvents(this, this);
         getServer().getPluginManager().registerEvents(new Trims(this), this);
+        skins = new Skins(this);
+        skins.load();
+        getServer().getPluginManager().registerEvents(skins, this);
+        GenMenuApi.setSkinLook(skins);
+        GenMenuApi.addDamageBonus(skins);
         GenMenuApi.setEnchantRules(new GenMenuApi.EnchantRules() {
             @Override
             public int maxLevel(ItemStack item, String key) {
@@ -111,6 +117,7 @@ public final class GenEnchantPlugin extends JavaPlugin implements Listener {
                 if (!s.hasPermission("genenchant.admin")) return true;
                 if (a.length > 0 && a[0].equalsIgnoreCase("reload")) {
                     load();
+                    skins.load();
                     s.sendMessage(Text.color("&#7CFC9A✔ Đã tải lại config.yml, gui.yml, messages.yml"));
                 } else if (a.length >= 4 && a[0].equalsIgnoreCase("trim")
                         && (a[1].equalsIgnoreCase("give") || a[1].equalsIgnoreCase("take"))) {
@@ -128,16 +135,71 @@ public final class GenEnchantPlugin extends JavaPlugin implements Listener {
                     }
                     s.sendMessage(Text.color("&#7CFC9A✔ " + (give ? "Đã cho " : "Đã lấy lại ") + a[2] + " hoạ tiết: "
                             + String.join(", ", ids)));
+                } else if (a.length >= 4 && a[0].equalsIgnoreCase("skin")) {
+                    skinCommand(s, a);
                 } else {
                     s.sendMessage(Text.color("&#FFD166/genenchant reload &7| &#FFD166/genenchant trim give|take <người> <hoạ tiết|all>"));
+                    s.sendMessage(Text.color("&#FFD166/genenchant skin give <người> <skin> [số lượng] &7(phiếu) | "
+                            + "&#FFD166/genenchant skin unlock|take <người> <skin|all>"));
                 }
                 return true;
             });
         }
     }
 
+    /** skin give (vouchers) / unlock / take (the permission straight away). */
+    private void skinCommand(org.bukkit.command.CommandSender s, String[] a) {
+        String act = a[1].toLowerCase(java.util.Locale.ROOT);
+        String id = a[3].toLowerCase(java.util.Locale.ROOT);
+        List<String> known = new java.util.ArrayList<>();
+        for (Skins.Skin k : skins.all()) known.add(k.id());
+        if (act.equals("give")) {
+            Player target = org.bukkit.Bukkit.getPlayerExact(a[2]);
+            Skins.Skin skin = skins.get(id);
+            if (target == null) {
+                s.sendMessage(Text.color("&#FF6B6B✘ " + a[2] + " không online"));
+            } else if (skin == null) {
+                s.sendMessage(Text.color("&#FF6B6B✘ Không có skin " + a[3] + ". Có: " + String.join(", ", known)));
+            } else {
+                int n = 1;
+                try {
+                    if (a.length >= 5) n = Math.max(1, Integer.parseInt(a[4]));
+                } catch (NumberFormatException ignored) {
+                    // 1
+                }
+                java.util.List<ItemStack> items = new java.util.ArrayList<>();
+                for (int left = n; left > 0; left -= 64) items.add(skins.voucher(skin, Math.min(64, left)));
+                for (ItemStack rest : target.getInventory().addItem(items.toArray(new ItemStack[0])).values()) {
+                    GenMenuApi.deliver(target.getUniqueId(), List.of(rest));
+                }
+                s.sendMessage(Text.color("&#7CFC9A✔ Đã đưa " + target.getName() + " " + n + " phiếu skin " + skin.id()));
+            }
+        } else if (act.equals("unlock") || act.equals("take")) {
+            List<String> ids = id.equals("all") ? known : known.contains(id) ? List.of(id) : List.of();
+            if (ids.isEmpty()) {
+                s.sendMessage(Text.color("&#FF6B6B✘ Không có skin " + a[3] + ". Có: " + String.join(", ", known)));
+                return;
+            }
+            boolean give = act.equals("unlock");
+            for (String t : ids) skins.unlock(a[2], t, give);
+            s.sendMessage(Text.color("&#7CFC9A✔ " + (give ? "Đã mở " : "Đã lấy lại ") + "skin cho " + a[2] + ": "
+                    + String.join(", ", ids)));
+        } else {
+            s.sendMessage(Text.color("&#FFD166/genenchant skin give|unlock|take <người> <skin> ..."));
+        }
+    }
+
     @Override
     public void onDisable() {
+        if (skins != null) {
+            skins.stop();
+            try {
+                GenMenuApi.setSkinLook(null);
+                GenMenuApi.removeDamageBonus(skins);
+            } catch (RuntimeException | LinkageError ignored) {
+                // GenCore already gone
+            }
+        }
         try {
             GenMenuApi.unregisterTab("enchant");
             GenMenuApi.setEnchantRules(null);
@@ -231,6 +293,10 @@ public final class GenEnchantPlugin extends JavaPlugin implements Listener {
 
     public Cfg gui() {
         return gui;
+    }
+
+    public Skins skins() {
+        return skins;
     }
 
     public Sounds sounds() {

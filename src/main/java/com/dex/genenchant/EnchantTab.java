@@ -35,8 +35,9 @@ import java.util.UUID;
  * the inventory picks it: the menu shows a copy (slot 5), the real item stays in its slot and every change is
  * written onto it - nothing to give back, nothing to lose or duplicate. Slots: 12-16 / 21-25 the item's
  * enchantments (gray panes when none), 29 help / the chosen enchantment, 30-34 / 39-43 its levels (gray bundles
- * before one is chosen; then a pane per level, amount = level: lime owned, yellow next, red locked), 49 remove
- * (Pika "Gỡ phù phép..." then "Xác nhận gỡ..."), 50 armor trims (armor only), 51 repair.
+ * before one is chosen; then a pane per level, amount = level: lime owned, yellow next, red locked), 48 remove
+ * (Pika "Gỡ phù phép..." then "Xác nhận gỡ..."), 49 weapon skins (owner 11/12/2026), 50 armor trims (armor only),
+ * 51 repair.
  * Pickaxes have GenPvP's own Strength I - V (1 more hit on protection blocks per level, {@link CustomEnchants}).
  */
 public final class EnchantTab implements MenuTab {
@@ -46,7 +47,8 @@ public final class EnchantTab implements MenuTab {
         return com.dex.gencore.gui.Layout.tab(gui(), "enchant-menu");
     }
 
-    private static final int REMOVE_SLOT = 49;
+    private static final int REMOVE_SLOT = 48;
+    private static final int SKINS_SLOT = 49;
     private static final int TRIMS_SLOT = 50;
     private static final int REPAIR_SLOT = 51;
 
@@ -478,6 +480,19 @@ public final class EnchantTab implements MenuTab {
             plugin.sounds().click(viewer);
             pane.sub().open(new RemoveMenu(viewer, pane.sub()));
         });
+        pane.slot(SKINS_SLOT, Icons.of(gui(), "enchant-menu.skins", Material.NETHERITE_SWORD), click -> {
+            if (item == null) {
+                pickFirst(viewer);
+                return;
+            }
+            if (!plugin.skins().anyFits(item.getType())) {
+                plugin.send(viewer, "skin-weapon-only");
+                plugin.sounds().error(viewer);
+                return;
+            }
+            plugin.sounds().click(viewer);
+            pane.sub().open(new SkinMenu(viewer, pane.sub()));
+        });
         pane.slot(TRIMS_SLOT, Icons.of(gui(), "enchant-menu.trims", Material.SMITHING_TABLE), click -> {
             if (item == null) {
                 pickFirst(viewer);
@@ -842,6 +857,90 @@ public final class EnchantTab implements MenuTab {
                 draw();
             });
             set(l.slot('B'), Icons.of(gui(), "enchant-trims.back", Material.ARROW), click -> {
+                plugin.sounds().click(viewer);
+                back();
+            });
+        }
+    }
+
+    // ------------------------------------------------------------------ weapon skins (owner 11/12/2026)
+
+    /** "Skin trang bị...": the weapon on top, every skin (owned / on the weapon / not owned), back, remove skin. */
+    private final class SkinMenu extends Sub {
+        SkinMenu(Player viewer, SubMenus nav) {
+            super(viewer, nav);
+        }
+
+        @Override
+        protected int rows() {
+            return com.dex.gencore.gui.Layout.menu(gui(), "enchant-skins").rows(4);
+        }
+
+        @Override
+        protected String title() {
+            return gui().str("enchant-skins.title", "Skin trang bị...");
+        }
+
+        @Override
+        protected void draw() {
+            ItemStack item = item(viewer);
+            if (item == null) return;
+            Skins skins = plugin.skins();
+            var l = com.dex.gencore.gui.Layout.menu(gui(), "enchant-skins");
+            set(l.slot('I'), selectedItem(item), null);
+            Skins.Skin cur = skins.skinOf(item);
+            int[] slots = l.all('S');
+            int i = 0;
+            for (Skins.Skin s : skins.all()) {
+                if (i >= slots.length) break;
+                boolean owned = Skins.owns(viewer, s.id());
+                boolean fits = s.fits(item.getType());
+                boolean on = cur != null && cur.id().equals(s.id());
+                String state = on ? "entry-current" : !owned ? "entry-locked" : !fits ? "entry-wrong-type" : "entry-owned";
+                String path = "enchant-skins." + state;
+                Object[] ph = {"name", s.name(), "types", skins.typeNames(s)};
+                ItemStack icon = skins.icon(fits ? item.getType() : Material.NETHERITE_SWORD, s,
+                        Text.fill(gui().str(path + ".name", "%name%"), ph), skins.withBuffs(gui().list(path + ".lore"), s, ph));
+                set(slots[i++], icon, click -> {
+                    if (!Skins.owns(viewer, s.id())) {
+                        plugin.send(viewer, "skin-locked", "name", s.name());
+                        plugin.sounds().error(viewer);
+                        return;
+                    }
+                    ItemStack real = item(viewer);
+                    if (real == null) return;
+                    if (!s.fits(real.getType())) {
+                        plugin.send(viewer, "skin-wrong-type", "name", s.name(), "types", skins.typeNames(s));
+                        plugin.sounds().error(viewer);
+                        return;
+                    }
+                    Skins.Skin now = skins.skinOf(real);
+                    if (now != null && now.id().equals(s.id())) {
+                        plugin.send(viewer, "skin-already", "name", s.name());
+                        plugin.sounds().error(viewer);
+                        return;
+                    }
+                    store(viewer, skins.withSkin(real, s));
+                    plugin.send(viewer, "skin-applied", "name", s.name());
+                    plugin.sounds().success(viewer);
+                    draw();
+                });
+            }
+            set(l.slot('R'), Icons.of(gui(), cur == null ? "enchant-skins.remove-none" : "enchant-skins.remove",
+                    Material.BARRIER), click -> {
+                ItemStack real = item(viewer);
+                if (real == null) return;
+                if (skins.skinOf(real) == null) {
+                    plugin.send(viewer, "skin-none");
+                    plugin.sounds().error(viewer);
+                    return;
+                }
+                store(viewer, skins.withSkin(real, null));
+                plugin.send(viewer, "skin-removed");
+                plugin.sounds().success(viewer);
+                draw();
+            });
+            set(l.slot('B'), Icons.of(gui(), "enchant-skins.back", Material.ARROW), click -> {
                 plugin.sounds().click(viewer);
                 back();
             });

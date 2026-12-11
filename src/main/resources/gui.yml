@@ -15,7 +15,7 @@ tabs:
       - '&8[&#7CFC9AChuột trái để mở&8]'
 
 # Combat > Enchantments (bố cục Pika: 5 đồ đang chọn, 12-16/21-25 enchant, 29 hướng dẫn, 30-34/39-43 level,
-# 49 Remove, 50 Armor Trims, 51 Repair)
+# 48 Gỡ phù phép, 49 Áp dụng Skin (11/12/2026), 50 Hoạ tiết giáp, 51 Sửa đồ)
 enchant-menu:
   # Tab (7 chữ / hàng, 5 hàng): I món đồ, E các enchant, N thông tin, L các cấp. Nút xoá / trims / sửa ở chân trang
   layout:
@@ -174,6 +174,19 @@ enchant-menu:
       - '&fgiảm 1 cấp.'
       - ''
       - '&8[&#FF8A8AChuột trái để thôi gỡ&8]'
+  skins:
+    material: NETHERITE_SWORD
+    name: '&#9DBCE4Áp dụng Skin trang bị'
+    lore:
+      - '&7Chỉnh sửa vật phẩm'
+      - ''
+      - '&fĐổi hình và tên vũ khí'
+      - '&fbằng skin đã sở hữu.'
+      - ''
+      - '&fMỗi skin có hiệu ứng riêng,'
+      - '&fdùng cho mọi vũ khí đúng loại.'
+      - ''
+      - '&8[&#7CFC9AChuột trái để mở&8]'
   trims:
     material: SMITHING_TABLE
     name: '&#FF55FFHoạ tiết giáp'
@@ -291,6 +304,105 @@ enchant-remove:
     lore:
       - ''
       - '&fGiữ lại phù phép.'
+
+# Skin vũ khí (nút Áp dụng Skin, 11/12/2026; skin khai báo trong skins.yml). %name% tên skin, %types% loại vũ khí.
+# Dòng chỉ có '%buffs%' = các dòng hiệu ứng của skin (mỗi dòng theo buff-line).
+enchant-skins:
+  # I vũ khí, S các skin, R gỡ skin, B quay lại
+  layout:
+    - '....I....'
+    - '.SSSSSSS.'
+    - '.SSSSSSS.'
+    - '...B.R...'
+  title: 'Skin trang bị...'
+  buff-line: '&7&l◦&7 %buff%'
+  types:
+    SWORD: 'Kiếm'
+    AXE: 'Rìu'
+    BOW: 'Cung'
+    CROSSBOW: 'Nỏ'
+    TRIDENT: 'Đinh ba'
+    MACE: 'Chuỳ'
+    SPEAR: 'Giáo'
+  types-separator: '&7, &e'
+  # icon = hình skin trên chính món đang chọn
+  entry-owned:
+    name: '%name%'
+    lore:
+      - '&7Skin vũ khí'
+      - ''
+      - '&fHiệu ứng:'
+      - '%buffs%'
+      - ''
+      - '&a✔ Đã sở hữu'
+      - ''
+      - '&8[&#7CFC9AChuột trái để áp dụng&8]'
+  entry-current:
+    name: '%name% &a(Đang dùng)'
+    lore:
+      - '&7Skin vũ khí'
+      - ''
+      - '&fHiệu ứng:'
+      - '%buffs%'
+      - ''
+      - '&a✔ Đang dùng trên món này'
+  entry-wrong-type:
+    name: '%name%'
+    lore:
+      - '&7Skin vũ khí'
+      - ''
+      - '&fHiệu ứng:'
+      - '%buffs%'
+      - ''
+      - '&a✔ Đã sở hữu'
+      - '&c✘ Chỉ dùng cho: &e%types%'
+  entry-locked:
+    name: '%name%'
+    lore:
+      - '&7Skin vũ khí'
+      - ''
+      - '&fHiệu ứng:'
+      - '%buffs%'
+      - ''
+      - '&c✘ Chưa sở hữu'
+  remove:
+    material: BARRIER
+    name: '&#FF8A8AGỡ skin'
+    lore:
+      - '&7Trả vũ khí về hình và tên cũ.'
+      - '&7Skin vẫn thuộc về bạn.'
+      - ''
+      - '&8[&#7CFC9AChuột trái để gỡ&8]'
+  remove-none:
+    material: BARRIER
+    name: '&#FF8A8AGỡ skin'
+    lore:
+      - '&7Vũ khí chưa ép skin.'
+  back:
+    material: ARROW
+    name: '&#BFC7D5Quay lại'
+  # Thêm vào cuối lore vũ khí đã ép skin (GenItems vẽ)
+  item-lore:
+    - ''
+    - '&#9DBCE4Skin: %name%'
+    - '%buffs%'
+  # Phiếu skin (cầm tay, chuột phải để mở khoá). Hình = hình skin. glint: true = phát sáng
+  voucher:
+    material: PAPER
+    name: '&8[&#9DBCE4Skin&8] %name%'
+    glint: false
+    lore:
+      - '&7Phiếu skin vũ khí'
+      - ''
+      - '&fDùng cho: &e%types%'
+      - '&fHiệu ứng:'
+      - '%buffs%'
+      - ''
+      - '&fDùng phiếu để mở khoá skin,'
+      - '&frồi ép trong &e/enchants&f.'
+      - '&fVũ khí sẽ đổi hình và tên.'
+      - ''
+      - '&8[&#7CFC9AChuột phải để dùng&8]'
 
 # Hoạ tiết giáp (nút Hoạ tiết giáp, giáp Sắt / Kim Cương / Netherite). %name% tên hoạ tiết, %color% tên màu.
 enchant-trims:
