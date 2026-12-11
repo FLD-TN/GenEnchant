@@ -481,6 +481,15 @@ public final class Skins implements Listener, GenMenuApi.SkinLook, GenMenuApi.Da
         });
     }
 
+    /** A set that gave the same effect came off (GenItems): the skin's effect back at once, not after check-ticks. */
+    @EventHandler(priority = EventPriority.MONITOR)
+    public void onArmor(com.destroystokyo.paper.event.player.PlayerArmorChangeEvent event) {
+        Player p = event.getPlayer();
+        Bukkit.getScheduler().runTaskLater(plugin, () -> {
+            if (p.isOnline()) check(p);
+        }, 2L);
+    }
+
     @EventHandler
     public void onQuit(PlayerQuitEvent event) {
         takeEffect(event.getPlayer());
