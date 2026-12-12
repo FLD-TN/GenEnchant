@@ -63,6 +63,12 @@ public final class GenEnchantPlugin extends JavaPlugin implements Listener {
         limitBreak = new LimitBreak(this);
         getServer().getPluginManager().registerEvents(limitBreak, this);
         GenMenuApi.addDamageBonus(limitBreak);
+        // Item Library (/items) > Tiêu hao: one Sách Phá Giới Hạn per enchantment (13/12/2026)
+        GenMenuApi.libraryItems("consumables", "genenchant-limit", p -> {
+            java.util.List<ItemStack> books = new java.util.ArrayList<>();
+            for (String e : limitBreak.enchants()) books.add(limitBreak.book(e, 1));
+            return books;
+        });
         GenMenuApi.setEnchantRules(new GenMenuApi.EnchantRules() {
             @Override
             public int maxLevel(ItemStack item, String key) {
@@ -279,6 +285,7 @@ public final class GenEnchantPlugin extends JavaPlugin implements Listener {
         }
         try {
             GenMenuApi.unregisterTab("enchant");
+            GenMenuApi.libraryItems("consumables", "genenchant-limit", null);
             GenMenuApi.setEnchantRules(null);
         } catch (RuntimeException ignored) {
             // GenCore already gone
