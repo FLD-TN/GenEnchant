@@ -144,7 +144,43 @@ public final class GenEnchantPlugin extends JavaPlugin implements Listener {
                 }
                 return true;
             });
+            cmd.setTabCompleter((s, c, l, a) -> s.hasPermission("genenchant.admin") ? complete(a) : List.of());
         }
+    }
+
+    /** Tab suggestions of /genenchant (owner 12/12/2026: admins should not have to guess the arguments). */
+    private List<String> complete(String[] a) {
+        List<String> out = new java.util.ArrayList<>();
+        String sub = a[0].toLowerCase(java.util.Locale.ROOT);
+        if (a.length == 1) {
+            out.addAll(List.of("reload", "trim", "skin"));
+        } else if (sub.equals("trim")) {
+            if (a.length == 2) out.addAll(List.of("give", "take"));
+            else if (a.length == 3) out.addAll(onlineNames());
+            else if (a.length == 4) {
+                out.add("all");
+                out.addAll(Trims.PATTERNS);
+            }
+        } else if (sub.equals("skin")) {
+            String act = a.length > 1 ? a[1].toLowerCase(java.util.Locale.ROOT) : "";
+            if (a.length == 2) out.addAll(List.of("give", "unlock", "take"));
+            else if (a.length == 3) out.addAll(onlineNames());
+            else if (a.length == 4) {
+                if (!act.equals("give")) out.add("all");
+                for (Skins.Skin k : skins.all()) out.add(k.id());
+            } else if (a.length == 5 && act.equals("give")) {
+                out.addAll(List.of("1", "5", "10"));
+            }
+        }
+        String last = a[a.length - 1].toLowerCase(java.util.Locale.ROOT);
+        out.removeIf(x -> !x.toLowerCase(java.util.Locale.ROOT).startsWith(last));
+        return out;
+    }
+
+    private static List<String> onlineNames() {
+        List<String> out = new java.util.ArrayList<>();
+        for (Player p : org.bukkit.Bukkit.getOnlinePlayers()) out.add(p.getName());
+        return out;
     }
 
     /** skin give (vouchers) / unlock / take (the permission straight away). */
