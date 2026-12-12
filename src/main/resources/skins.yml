@@ -43,7 +43,6 @@ skins:
     name: '&#5679BC&lᴅ&#6087C7&lᴇ&#6A95D1&lᴀ&#74A3DC&lᴅ&#7DB0E7&lʟ&#87BEF1&lʏ &#99D0F8&lᴡ&#A1D4F4&lɪ&#A9D9F1&lɴ&#B0DDED&lᴛ&#B8E1E9&lᴇ&#C0E5E5&lʀ'
     model: 'ia:nazgul_weaponry_vol_3:death_grip'
     applies-to: [SWORD]
-    potions: ['strength:0', 'speed:0']
+    potions: ['speed:0']
     buffs:
-      - '&#FF5555Sức mạnh I &7khi cầm'
       - '&#55FFAATốc độ I &7khi cầm'

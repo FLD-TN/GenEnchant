@@ -9,3 +9,7 @@ skins:
     - '&#7CFC9ATốc độ I &7khi cầm'
     buffs~2:
     - '&#55FFAATốc độ I &7khi cầm'
+    buffs~3:
+    - '&#FF5555Sức mạnh I &7khi cầm'
+    - '&#55FFAATốc độ I &7khi cầm'
+    potions: ['strength:0', 'speed:0']
