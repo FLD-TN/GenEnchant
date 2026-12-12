@@ -48,9 +48,9 @@ skin-voucher-unknown: '&#FF6B6B✘ Skin của phiếu này không còn nữa, b�
 skin-voucher-no-perms: '&#FF6B6B✘ Chưa dùng được phiếu skin lúc này, phiếu được giữ lại. Báo admin'
 
 # Sách Phá Giới Hạn (12/12/2026). %enchant% tên phù phép, %level% cấp, %max% cấp cao nhất
-limit-done: '&#7CFC9A✔ Đã mở %enchant% %level% &#7CFC9Acho món đồ (tối đa %max%), mua cấp mới trong &f/enchants'
+limit-done: '&#7CFC9A✔ Đã mở khoá %enchant% %level% &#7CFC9Acho món đồ, vào &f/enchants &#7CFC9Ađể mua cấp này'
 limit-wrong-item: '&#FF6B6B✘ Món này không có %enchant%&#FF6B6B, hãy bấm sách vào đúng loại đồ &8(&e/enchants&8)'
 limit-maxed: '&#FF6B6B✘ Món này đã mở tới %enchant% %max%&#FF6B6B, không mở thêm được &8(&e/enchants&8)'
-limit-need-level: '&#FF6B6B✘ Nâng %enchant% lên %level% &#FF6B6Btrước rồi mới mở cấp tiếp &8(&e/enchants&8)'
-limit-need-book: '&#FF6B6B✘ %enchant% %level% &#FF6B6Bvượt giới hạn, bấm Sách Phá Giới Hạn vào món đồ trước &8(&e/enchants&8)'
+limit-need-level: '&#FF6B6B✘ Món này mới có %enchant% %has%&#FF6B6B, nâng lên %level% &#FF6B6Btrong /enchants rồi mới dùng sách &8(&e/enchants&8)'
+limit-need-book: '&#FF6B6B✘ %enchant% %level% &#FF6B6Bvượt cấp tối đa, cần dùng Sách Phá Giới Hạn cho món đồ trước &8(&e/items&8)'
 limit-how: '&#FFD166Cầm Sách Phá Giới Hạn trên chuột rồi bấm vào món đồ trong túi đồ để mở thêm cấp'

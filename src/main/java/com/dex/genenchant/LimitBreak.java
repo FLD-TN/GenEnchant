@@ -167,7 +167,8 @@ public final class LimitBreak implements Listener, GenMenuApi.DamageBonus {
         }
         int has = EnchantTab.levelOf(target, ench);
         if (has < open) {
-            plugin.send(p, "limit-need-level", "enchant", name(ench), "level", EnchantTab.roman(open));
+            plugin.send(p, "limit-need-level", "enchant", name(ench), "level", EnchantTab.roman(open),
+                    "has", has <= 0 ? "0" : EnchantTab.roman(has));
             plugin.sounds().error(p);
             return;
         }

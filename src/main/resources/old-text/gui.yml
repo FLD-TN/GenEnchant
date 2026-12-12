@@ -299,3 +299,15 @@ enchant-menu.level-buy.lore~3: ["&7Nâng cấp phù phép", "", "&fGiá:", "&8| 
 enchant-menu.level-poor.lore~3: ["&7Nâng cấp phù phép", "", "&fGiá:", "&8| &a%price% $", "", "&#FF5555▸ &cKhông đủ tiền"]
 enchant-menu.level-rank.lore: ["&7Nâng cấp phù phép", "", "&fGiá:", "&8| &a%price% $", "", "&cCần rank %rank% &ctrở lên"]
 enchant-menu.level-xu.lore: ["&7Nâng cấp phù phép", "", "&fGiá:", "&8| &e%xu% Xu", "", "&7Có rank %rank% &7thì trả &a%price% $", "", "&8[&#7CFC9AChuột trái để nâng cấp bằng Xu&8]"]
+limit-book:
+  lore:
+    - '&7Vật phẩm nâng cấp'
+    - ''
+    - '&fMở thêm &#C9A0FF1 cấp %enchant%'
+    - '&fcho một món đồ, tối đa &#C9A0FF%max%&f.'
+    - ''
+    - '&fĐồ phải đạt cấp đang mở trước.'
+    - '&fMở xong, mua cấp mới trong'
+    - '&f/enchants.'
+    - ''
+    - '&8[&#7CFC9ACầm sách bấm vào món đồ&8]'
