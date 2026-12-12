@@ -451,7 +451,7 @@ public final class EnchantTab implements MenuTab {
         for (Map.Entry<Ench, Integer> en : offered.entrySet()) {
             Ench e = en.getKey();
             Object[] ph = {"name", name(e), "color", color(e),
-                    "max", roman(plugin.limitBreak().unlocked(item, e.key(), en.getValue()))};
+                    "max", roman(en.getValue())};
             List<String> lore = new ArrayList<>(Text.fill(gui().list("enchant-menu.enchant.lore-top"), ph));
             lore.addAll(Text.fill(gui().list("enchant-menu.enchants." + e.key() + ".description"), ph));
             lore.add("");
@@ -575,29 +575,24 @@ public final class EnchantTab implements MenuTab {
         final int[] LEVEL_SLOTS = lay.all('L');
         int current = level(item, e);
         int cap = rankCap(viewer);
-        // Sách Phá Giới Hạn (12/12/2026): levels above /enchants' own shown up to limit-break.max, opened by books
-        int base = max;
-        int open = plugin.limitBreak().unlocked(item, e.key(), base);
-        int limit = plugin.limitBreak().max(e.key());
-        if (limit > base) max = limit;
+        // levels above max come only from Sách Phá Giới Hạn (+1 level, 13/12/2026), never bought here
         Enchantment conflict = conflict(item, e);
         pane.content(INFO_SLOT, Icons.of(gui(), "enchant-menu.info-chosen", Material.ENCHANTED_BOOK,
                 "name", name(e), "color", color(e)), null);
         double off = discount();
         for (int i = 0; i < LEVEL_SLOTS.length && i < max; i++) {
             int level = i + 1;
-            double over = level > base ? plugin.limitBreak().price(e.key(), level, base) : -1;
-            double price = over >= 0 ? over * (100 - off) / 100.0 : price(e, level);
+            double price = price(e, level);
             boolean afford = GenMenuApi.money().balance(viewer) >= price;
             String need = neededRank(item, e, level);
             long xuCost = xuPrice(e, level);
-            String state = level <= current ? "owned" : conflict != null ? "conflict" : level > open ? "limit"
+            String state = level <= current ? "owned" : conflict != null ? "conflict"
                     : level > cap ? "locked"
                     : level == current + 1 ? (!hasRank(viewer, need) ? (xuCost > 0 ? "xu" : "rank") : afford ? "buy" : "poor")
                     : "previous";
             String priceText = off > 0
                     ? Text.fill(gui().str("enchant-menu.price-discount", "&c&m%base%&r &a%price%"),
-                    "base", Numbers.money(over >= 0 ? over : basePrice(e, level)), "price", Numbers.money(price))
+                    "base", Numbers.money(basePrice(e, level)), "price", Numbers.money(price))
                     : Text.fill(gui().str("enchant-menu.price", "&a%price%"), "price", Numbers.money(price));
             Object[] ph = {"name", name(e), "color", color(e), "level", roman(level), "price", priceText,
                     "conflict", conflict == null ? "" : name(new Ench(conflict.getKey().getKey(), conflict)),
@@ -605,14 +600,12 @@ public final class EnchantTab implements MenuTab {
             Material m = switch (state) {
                 case "owned" -> Material.LIME_STAINED_GLASS_PANE;
                 case "buy", "poor", "rank", "xu" -> Material.YELLOW_STAINED_GLASS_PANE;
-                case "limit" -> Material.PURPLE_STAINED_GLASS_PANE;
                 default -> Material.RED_STAINED_GLASS_PANE;
             };
             ItemStack icon = Icons.of(gui(), "enchant-menu.level-" + state, m, ph);
             icon.setAmount(level);
             pane.content(LEVEL_SLOTS[i], icon, click -> {
-                if (click == ClickType.LEFT && level(item, e) + 1 == level && level <= rankCap(viewer)
-                        && level <= plugin.limitBreak().unlocked(item(viewer), e.key(), base)) {
+                if (click == ClickType.LEFT && level(item, e) + 1 == level && level <= rankCap(viewer)) {
                     buy(viewer, e, level, pane);
                 }
             });
@@ -645,8 +638,8 @@ public final class EnchantTab implements MenuTab {
             plugin.sounds().error(p);
             return;
         }
-        if (level > plugin.limitBreak().unlocked(item, e.key(), offered(item).getOrDefault(e, 0))) {
-            plugin.send(p, "limit-need-book", "enchant", color(e) + name(e), "level", roman(level));
+        if (level > offered(item).getOrDefault(e, 0)) {
+            plugin.send(p, "limit-use-book", "enchant", color(e) + name(e), "level", roman(level));
             plugin.sounds().error(p);
             return;
         }
@@ -664,9 +657,7 @@ public final class EnchantTab implements MenuTab {
             if (!GenMenuApi.takeXu(p, xu)) return;
             payXu = true;
         }
-        int base = offered(item).getOrDefault(e, 0);
-        double over = level > base ? plugin.limitBreak().price(e.key(), level, base) * (100 - discount()) / 100.0 : -1;
-        double price = payXu ? 0 : over >= 0 ? over : price(e, level);
+        double price = payXu ? 0 : price(e, level);
         // GenTutorial: the first level of one enchant per item is free during the tutorial
         if (level == 1 && GenMenuApi.money().balance(p) >= 0
                 && GenMenuApi.tutorialFree(p, "enchant:" + item.getType().name() + ":" + e.key())) price = 0;

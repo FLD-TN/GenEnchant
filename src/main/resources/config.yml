@@ -124,6 +124,7 @@ limit-break:
   max:
     sharpness: 9
     protection: 8
+  # (không dùng từ 13/12/2026: sách cộng thẳng +1 cấp, không mua cấp vượt giới hạn trong /enchants)
   prices:
     sharpness: [1000000000, 2000000000, 4000000000]
     protection: [1000000000, 2000000000]

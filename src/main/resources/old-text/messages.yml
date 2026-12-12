@@ -8,3 +8,7 @@ trim-locked~2: '&#FF6B6B✘ Bạn chưa sở hữu hoạ tiết %name% &8(&e/sho
 limit-need-level: '&#FF6B6B✘ Nâng %enchant% lên %level% &#FF6B6Btrước rồi mới mở cấp tiếp &8(&e/enchants&8)'
 limit-need-book: '&#FF6B6B✘ %enchant% %level% &#FF6B6Bvượt giới hạn, bấm Sách Phá Giới Hạn vào món đồ trước &8(&e/enchants&8)'
 limit-done: '&#7CFC9A✔ Đã mở %enchant% %level% &#7CFC9Acho món đồ (tối đa %max%), mua cấp mới trong &f/enchants'
+limit-maxed: '&#FF6B6B✘ Món này đã mở tới %enchant% %max%&#FF6B6B, không mở thêm được &8(&e/enchants&8)'
+limit-how: '&#FFD166Cầm Sách Phá Giới Hạn trên chuột rồi bấm vào món đồ trong túi đồ để mở thêm cấp'
+limit-need-level~2: '&#FF6B6B✘ Món này mới có %enchant% %has%&#FF6B6B, nâng lên %level% &#FF6B6Btrong /enchants rồi mới dùng sách &8(&e/enchants&8)'
+limit-done~2: '&#7CFC9A✔ Đã mở khoá %enchant% %level% &#7CFC9Acho món đồ, vào &f/enchants &#7CFC9Ađể mua cấp này'

@@ -300,7 +300,7 @@ enchant-menu.level-poor.lore~3: ["&7Nâng cấp phù phép", "", "&fGiá:", "&8|
 enchant-menu.level-rank.lore: ["&7Nâng cấp phù phép", "", "&fGiá:", "&8| &a%price% $", "", "&cCần rank %rank% &ctrở lên"]
 enchant-menu.level-xu.lore: ["&7Nâng cấp phù phép", "", "&fGiá:", "&8| &e%xu% Xu", "", "&7Có rank %rank% &7thì trả &a%price% $", "", "&8[&#7CFC9AChuột trái để nâng cấp bằng Xu&8]"]
 limit-book:
-  lore:
+  lore~2:
     - '&7Vật phẩm nâng cấp'
     - ''
     - '&fMở thêm &#C9A0FF1 cấp %enchant%'
@@ -309,5 +309,26 @@ limit-book:
     - '&fĐồ phải đạt cấp đang mở trước.'
     - '&fMở xong, mua cấp mới trong'
     - '&f/enchants.'
+    - ''
+    - '&8[&#7CFC9ACầm sách bấm vào món đồ&8]'
+  lore:
+    - '&7Vật phẩm nâng cấp'
+    - ''
+    - '&fCho %enchant% &fvượt cấp tối đa'
+    - '&fcủa /enchants, cao nhất &#C9A0FF%max%&f.'
+    - ''
+    - '&#FFD166Bước 1'
+    - '&fNâng %enchant% &fcủa món đồ'
+    - '&ftới cấp cao nhất trong /enchants.'
+    - ''
+    - '&#FFD166Bước 2'
+    - '&fCầm sách trên chuột, bấm'
+    - '&fvào món đồ trong túi đồ.'
+    - ''
+    - '&#FFD166Bước 3'
+    - '&fVào /enchants mua cấp vừa mở.'
+    - ''
+    - '&7Mỗi sách mở thêm 1 cấp'
+    - '&7cho 1 món đồ.'
     - ''
     - '&8[&#7CFC9ACầm sách bấm vào món đồ&8]'

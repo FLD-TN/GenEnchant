@@ -81,11 +81,9 @@ public final class LimitBreak implements Listener, GenMenuApi.DamageBonus {
         return v == null ? 0 : Math.max(0, v);
     }
 
-    /** /enchants' level of this item type plus what books opened on it, never above limit-break.max. */
+    /** /enchants' highest level of this item type (books add real levels above it, nothing is unlocked). */
     public int unlocked(ItemStack item, String ench, int base) {
-        int extra = extra(item, ench);
-        if (extra <= 0 || base <= 0) return base;
-        return Math.min(Math.max(base, max(ench)), base + extra);
+        return base;
     }
 
     /** Money for a level above the base, {@code -1} when limit-break.prices does not list it. */
@@ -114,7 +112,7 @@ public final class LimitBreak implements Listener, GenMenuApi.DamageBonus {
 
     public ItemStack book(String ench, int amount) {
         String path = "limit-book";
-        Object[] ph = {"enchant", name(ench), "max", EnchantTab.roman(max(ench))};
+        Object[] ph = {"enchant", name(ench), "max", EnchantTab.roman(max(ench)), "from", EnchantTab.roman(from(ench))};
         ItemStack it = new ItemStack(com.dex.gencore.gui.Icons.material(gui().str(path + ".material", "ENCHANTED_BOOK"),
                 Material.ENCHANTED_BOOK), Math.max(1, Math.min(64, amount)));
         ItemMeta meta = it.getItemMeta();
@@ -129,6 +127,13 @@ public final class LimitBreak implements Listener, GenMenuApi.DamageBonus {
         meta.setMaxStackSize(64);
         it.setItemMeta(meta);
         return it;
+    }
+
+    /** /enchants' highest level of this enchantment over all item types: books work from there. */
+    private int from(String ench) {
+        int best = 0;
+        for (String type : cfg().keys("enchant.items")) best = Math.max(best, cfg().integer("enchant.items." + type + "." + ench, 0));
+        return best;
     }
 
     public String bookOf(ItemStack it) {
@@ -159,33 +164,45 @@ public final class LimitBreak implements Listener, GenMenuApi.DamageBonus {
             plugin.sounds().error(p);
             return;
         }
-        int open = unlocked(target, ench, base);
-        if (open >= max) {
+        // 13/12/2026 (owner): the book itself is +1 level, like the +1 Level book, only above /enchants' highest
+        int has = EnchantTab.levelOf(target, ench);
+        if (has >= max) {
             plugin.send(p, "limit-maxed", "enchant", name(ench), "max", EnchantTab.roman(max));
             plugin.sounds().error(p);
             return;
         }
-        int has = EnchantTab.levelOf(target, ench);
-        if (has < open) {
-            plugin.send(p, "limit-need-level", "enchant", name(ench), "level", EnchantTab.roman(open),
+        if (has < base) {
+            plugin.send(p, "limit-need-level", "enchant", name(ench), "level", EnchantTab.roman(base),
                     "has", has <= 0 ? "0" : EnchantTab.roman(has));
             plugin.sounds().error(p);
             return;
         }
         ItemStack changed = target.clone();
-        ItemMeta meta = changed.getItemMeta();
-        PersistentDataContainer pdc = meta.getPersistentDataContainer();
-        pdc.set(extraKey(ench), PersistentDataType.INTEGER, open + 1 - base);
-        changed.setItemMeta(meta);
+        if (!setLevel(changed, ench, has + 1)) {
+            plugin.send(p, "limit-wrong-item", ph);
+            plugin.sounds().error(p);
+            return;
+        }
         GenCorePlugin.instance().itemStyle().restyle(changed);
         event.setCurrentItem(changed);
         ItemStack cursor = event.getCursor().clone();
         cursor.setAmount(cursor.getAmount() - 1);
         p.setItemOnCursor(cursor.getAmount() <= 0 ? null : cursor);
-        plugin.send(p, "limit-done", "enchant", name(ench), "level", EnchantTab.roman(open + 1),
+        plugin.send(p, "limit-done", "enchant", name(ench), "level", EnchantTab.roman(has + 1),
                 "max", EnchantTab.roman(max));
         p.playSound(p.getLocation(), "minecraft:block.enchantment_table.use", 1f, 1.2f);
         plugin.sounds().success(p);
+    }
+
+    private static boolean setLevel(ItemStack item, String ench, int level) {
+        if (com.dex.gencore.item.CustomEnchants.isCustom(ench)) {
+            com.dex.gencore.item.CustomEnchants.set(item, ench, level);
+            return true;
+        }
+        org.bukkit.enchantments.Enchantment e = EnchantTab.vanillaOf(ench);
+        if (e == null) return false;
+        item.addUnsafeEnchantment(e, level);
+        return true;
     }
 
     /** The book does nothing in the hand (an enchanted book cannot be used anyway; says how to). */
@@ -220,20 +237,9 @@ public final class LimitBreak implements Listener, GenMenuApi.DamageBonus {
     // ------------------------------------------------------------------ lore on the gear
 
     /** "Giới hạn Sharpness: VII / IX" lines of the item (only enchantments a book opened). */
+    /** Nothing on the item any more (books add real levels, 13/12/2026); kept for Skins.lore. */
     public List<String> lore(ItemStack item) {
-        List<String> out = new ArrayList<>();
-        if (item == null || !item.hasItemMeta()) return out;
-        for (String ench : enchants()) {
-            int extra = extra(item, ench);
-            if (extra <= 0) continue;
-            int base = base(item, ench);
-            if (base <= 0) continue;
-            out.add(Text.fill(gui().str("limit-book.item-line", "&#C9A0FFGiới hạn %enchant%&#C9A0FF: &f%level% &7/ %max%"),
-                    "enchant", name(ench), "level", EnchantTab.roman(unlocked(item, ench, base)),
-                    "max", EnchantTab.roman(max(ench))));
-        }
-        if (!out.isEmpty()) out.addAll(0, gui().list("limit-book.item-top"));
-        return out;
+        return new ArrayList<>();
     }
 
     // ------------------------------------------------------------------ Protection above V
