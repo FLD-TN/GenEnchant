@@ -199,9 +199,12 @@ public final class Skins implements Listener, GenMenuApi.SkinLook, GenMenuApi.Da
 
     @Override
     public List<String> lore(ItemStack item) {
+        // GenItems draws one extra block of lines through SkinLook: the skin, then Sách Phá Giới Hạn (12/12/2026)
+        List<String> out = new ArrayList<>();
         Skin s = skinOf(item);
-        if (s == null) return List.of();
-        return withBuffs(gui().list("enchant-skins.item-lore"), s, "name", s.name());
+        if (s != null) out.addAll(withBuffs(gui().list("enchant-skins.item-lore"), s, "name", s.name()));
+        if (plugin.limitBreak() != null) out.addAll(plugin.limitBreak().lore(item));
+        return out;
     }
 
     // ------------------------------------------------------------------ the model

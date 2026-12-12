@@ -115,6 +115,24 @@ enchant:
     # Cần câu (06/12/2026): Lure I - III (tối đa vanilla, không cần rank), Unbreaking như các món khác
     fishing_rod: { lure: 3, unbreaking: 6 }
 
+
+# Sách Phá Giới Hạn (chủ server 12/12/2026): /enchants dừng ở cấp của enchant.items (Sharpness / Protection VI).
+# Bấm sách vào món đồ (túi đồ của mình, đồ đã đạt cấp đang mở) = món đó mở thêm 1 cấp, tối đa max.
+# Cấp mới mua trong /enchants bằng tiền: prices = giá từng cấp vượt (cấp đầu tiên trên enchant.items, rồi tiếp),
+# cần rank như cấp VI. Phù phép không có trong max = không có sách. Tăng max sau này chỉ cần sửa số.
+limit-break:
+  max:
+    sharpness: 9
+    protection: 8
+  prices:
+    sharpness: [1000000000, 2000000000, 4000000000]
+    protection: [1000000000, 2000000000]
+  # Protection trên mức này không có tác dụng trong vanilla (4 món Protection V = trần 20 điểm giáp):
+  # mỗi cấp vượt trên protection-from, mỗi món đang mặc, giảm thêm protection-percent % sát thương từ người chơi
+  # (cộng chung giới hạn damage-bonus.max-taken của GenCore)
+  protection-from: 5
+  protection-percent: 0.75
+
 # Lửa của Fire Aspect / Flame: thời gian cháy không quá max-seconds (vanilla: Fire Aspect II = 8 giây, Flame = 5 giây),
 # cấp cao hơn chỉ làm mỗi giây cháy đau hơn: damage = nhân theo cấp (I, II, III, IV, V)
 enchant-fire:

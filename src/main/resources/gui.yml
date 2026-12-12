@@ -141,6 +141,15 @@ enchant-menu:
       - '&7Có rank %rank% &7thì trả &a%price%'
       - ''
       - '&8[&#7CFC9AChuột trái để nâng cấp bằng Xu&8]'
+  # Cấp trên mức /enchants, món này chưa mở bằng Sách Phá Giới Hạn (config.yml limit-break)
+  level-limit:
+    name: '%color%%name% %level%'
+    lore:
+      - '&7Nâng cấp phù phép'
+      - ''
+      - '&#C9A0FF✘ Cấp vượt giới hạn'
+      - '&fBấm Sách Phá Giới Hạn vào'
+      - '&fmón đồ để mở cấp này.'
   level-locked:
     name: '%color%%name% %level%'
     lore:
@@ -508,3 +517,23 @@ enchant-trims:
     lapis: '&#3F6FE4Lưu ly'
     amethyst: '&#B57BFFThạch anh tím'
     resin: '&#F09A35Nhựa cây'
+
+# Sách Phá Giới Hạn (config.yml limit-break). %enchant% tên phù phép (màu), %max% cấp cao nhất
+limit-book:
+  material: ENCHANTED_BOOK
+  name: '&#C9A0FFSách Phá Giới Hạn: %enchant%'
+  lore:
+    - '&7Vật phẩm nâng cấp'
+    - ''
+    - '&fMở thêm &#C9A0FF1 cấp %enchant%'
+    - '&fcho một món đồ, tối đa &#C9A0FF%max%&f.'
+    - ''
+    - '&fĐồ phải đạt cấp đang mở trước.'
+    - '&fMở xong, mua cấp mới trong'
+    - '&f/enchants.'
+    - ''
+    - '&8[&#7CFC9ACầm sách bấm vào món đồ&8]'
+  # dòng trên đồ đã mở thêm cấp. %enchant% %level% (đang mở) %max%
+  item-top:
+    - ''
+  item-line: '&#C9A0FFGiới hạn %enchant%&#C9A0FF: &f%level% &7/ %max%'

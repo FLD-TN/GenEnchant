@@ -31,6 +31,7 @@ public final class GenEnchantPlugin extends JavaPlugin implements Listener {
     private volatile Cfg gui;
     private volatile Cfg messages;
     private Skins skins;
+    private LimitBreak limitBreak;
     private volatile TreeMap<Integer, Integer> tierMax = new TreeMap<>();
     private volatile Map<String, Double> prices = Map.of();
     private volatile double defaultPrice = 5000;
@@ -59,11 +60,15 @@ public final class GenEnchantPlugin extends JavaPlugin implements Listener {
         getServer().getPluginManager().registerEvents(skins, this);
         GenMenuApi.setSkinLook(skins);
         GenMenuApi.addDamageBonus(skins);
+        limitBreak = new LimitBreak(this);
+        getServer().getPluginManager().registerEvents(limitBreak, this);
+        GenMenuApi.addDamageBonus(limitBreak);
         GenMenuApi.setEnchantRules(new GenMenuApi.EnchantRules() {
             @Override
             public int maxLevel(ItemStack item, String key) {
                 Cfg list = cfg.section("enchant.items." + EnchantTab.type(item.getType()));
-                return list == null ? 0 : list.integer(key, 0);
+                // + levels opened on this item by Sách Phá Giới Hạn
+                return list == null ? 0 : limitBreak.unlocked(item, key, list.integer(key, 0));
             }
 
             @Override
@@ -137,8 +142,11 @@ public final class GenEnchantPlugin extends JavaPlugin implements Listener {
                             + String.join(", ", ids)));
                 } else if (a.length >= 4 && a[0].equalsIgnoreCase("skin")) {
                     skinCommand(s, a);
+                } else if (a.length >= 4 && a[0].equalsIgnoreCase("limitbook") && a[1].equalsIgnoreCase("give")) {
+                    limitBookCommand(s, a);
                 } else {
                     s.sendMessage(Text.color("&#FFD166/genenchant reload &7| &#FFD166/genenchant trim give|take <người> <hoạ tiết|all>"));
+                    s.sendMessage(Text.color("&#FFD166/genenchant limitbook give <người> <phù phép> [số lượng] &7(Sách Phá Giới Hạn)"));
                     s.sendMessage(Text.color("&#FFD166/genenchant skin give <người> <skin> [số lượng] &7(phiếu) | "
                             + "&#FFD166/genenchant skin unlock|take <người> <skin|all>"));
                 }
@@ -153,7 +161,12 @@ public final class GenEnchantPlugin extends JavaPlugin implements Listener {
         List<String> out = new java.util.ArrayList<>();
         String sub = a[0].toLowerCase(java.util.Locale.ROOT);
         if (a.length == 1) {
-            out.addAll(List.of("reload", "trim", "skin"));
+            out.addAll(List.of("reload", "trim", "skin", "limitbook"));
+        } else if (sub.equals("limitbook")) {
+            if (a.length == 2) out.add("give");
+            else if (a.length == 3) out.addAll(onlineNames());
+            else if (a.length == 4) out.addAll(limitBreak.enchants());
+            else if (a.length == 5) out.addAll(List.of("1", "5", "10"));
         } else if (sub.equals("trim")) {
             if (a.length == 2) out.addAll(List.of("give", "take"));
             else if (a.length == 3) out.addAll(onlineNames());
@@ -181,6 +194,33 @@ public final class GenEnchantPlugin extends JavaPlugin implements Listener {
         List<String> out = new java.util.ArrayList<>();
         for (Player p : org.bukkit.Bukkit.getOnlinePlayers()) out.add(p.getName());
         return out;
+    }
+
+    /** limitbook give &lt;player&gt; &lt;enchant&gt; [n]: Sách Phá Giới Hạn into the inventory (full = mailbox). */
+    private void limitBookCommand(org.bukkit.command.CommandSender s, String[] a) {
+        Player target = org.bukkit.Bukkit.getPlayerExact(a[2]);
+        String ench = a[3].toLowerCase(java.util.Locale.ROOT);
+        if (target == null) {
+            s.sendMessage(Text.color("&#FF6B6B✘ " + a[2] + " không online"));
+            return;
+        }
+        if (limitBreak.max(ench) <= 0) {
+            s.sendMessage(Text.color("&#FF6B6B✘ Không có sách cho " + a[3] + ". Có: " + String.join(", ", limitBreak.enchants())
+                    + " &8(&econfig.yml limit-break.max&8)"));
+            return;
+        }
+        int n = 1;
+        try {
+            if (a.length >= 5) n = Math.max(1, Integer.parseInt(a[4]));
+        } catch (NumberFormatException ignored) {
+            // 1
+        }
+        java.util.List<ItemStack> items = new java.util.ArrayList<>();
+        for (int left = n; left > 0; left -= 64) items.add(limitBreak.book(ench, Math.min(64, left)));
+        for (ItemStack rest : target.getInventory().addItem(items.toArray(new ItemStack[0])).values()) {
+            GenMenuApi.deliver(target.getUniqueId(), List.of(rest));
+        }
+        s.sendMessage(Text.color("&#7CFC9A✔ Đã đưa " + target.getName() + " " + n + " Sách Phá Giới Hạn " + ench));
     }
 
     /** skin give (vouchers) / unlock / take (the permission straight away). */
@@ -232,6 +272,7 @@ public final class GenEnchantPlugin extends JavaPlugin implements Listener {
             try {
                 GenMenuApi.setSkinLook(null);
                 GenMenuApi.removeDamageBonus(skins);
+                GenMenuApi.removeDamageBonus(limitBreak);
             } catch (RuntimeException | LinkageError ignored) {
                 // GenCore already gone
             }
@@ -329,6 +370,10 @@ public final class GenEnchantPlugin extends JavaPlugin implements Listener {
 
     public Cfg gui() {
         return gui;
+    }
+
+    public LimitBreak limitBreak() {
+        return limitBreak;
     }
 
     public Skins skins() {
