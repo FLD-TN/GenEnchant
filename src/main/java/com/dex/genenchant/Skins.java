@@ -48,7 +48,7 @@ public final class Skins implements Listener, GenMenuApi.SkinLook, GenMenuApi.Da
 
     /** One skin of skins.yml. */
     public record Skin(String id, String name, List<String> types, String model, int customModelData,
-                       PotionEffectType potion, int amplifier, double damageVsPlayers, List<String> buffs) {
+                       Map<PotionEffectType, Integer> potions, double damageVsPlayers, List<String> buffs) {
         public boolean fits(Material m) {
             return types.contains(typeOf(m));
         }
@@ -62,8 +62,8 @@ public final class Skins implements Listener, GenMenuApi.SkinLook, GenMenuApi.Da
     private final NamespacedKey prevLoreKey;
     private volatile Map<String, Skin> skins = Map.of();
     private volatile Cfg file;
-    /** player -> the effect this plugin gave (type, amplifier), to take it away when the weapon leaves the hand. */
-    private final Map<UUID, PotionEffect> given = new HashMap<>();
+    /** player -> the effects this plugin gave (type -> amplifier), to take them away when the weapon leaves the hand. */
+    private final Map<UUID, Map<PotionEffectType, Integer>> given = new HashMap<>();
     /** Skins whose ItemsAdder item was missing, warned once (menus draw icons often). */
     private final java.util.Set<String> warned = java.util.concurrent.ConcurrentHashMap.newKeySet();
     /**
@@ -95,21 +95,29 @@ public final class Skins implements Listener, GenMenuApi.SkinLook, GenMenuApi.Da
             List<String> types = new ArrayList<>();
             for (String t : s.list("applies-to")) types.add(t.trim().toUpperCase(Locale.ROOT));
             if (types.isEmpty()) types.add("SWORD");
-            PotionEffectType potion = null;
-            int amp = 0;
-            String pot = s.str("potion", "").trim();
-            if (!pot.isEmpty()) {
-                String[] p = pot.split(":", 2);
-                potion = Registry.EFFECT.get(NamespacedKey.minecraft(p[0].trim().toLowerCase(Locale.ROOT)));
-                if (potion == null) plugin.getLogger().warning("skins.yml " + id + ": unknown potion " + p[0]);
+            // potion: 'strength:0' (one) or potions: ['strength:0', 'speed:0'] (several, 12/12/2026)
+            List<String> specs = new ArrayList<>(s.list("potions"));
+            String one = s.str("potion", "").trim();
+            if (!one.isEmpty()) specs.add(one);
+            Map<PotionEffectType, Integer> potions = new LinkedHashMap<>();
+            for (String pot : specs) {
+                if (pot == null || pot.isBlank()) continue;
+                String[] p = pot.trim().split(":", 2);
+                PotionEffectType type = Registry.EFFECT.get(NamespacedKey.minecraft(p[0].trim().toLowerCase(Locale.ROOT)));
+                if (type == null) {
+                    plugin.getLogger().warning("skins.yml " + id + ": unknown potion " + p[0]);
+                    continue;
+                }
+                int amp = 0;
                 try {
                     amp = p.length > 1 ? Math.max(0, Integer.parseInt(p[1].trim())) : 0;
-                } catch (NumberFormatException ex) {
-                    amp = 0;
+                } catch (NumberFormatException ignored) {
+                    // level I
                 }
+                potions.put(type, amp);
             }
             out.put(key, new Skin(key, s.str("name", "&f" + id), List.copyOf(types), s.str("model", "").trim(),
-                    s.integer("custom-model-data", 0), potion, amp, Math.max(0, s.num("damage-vs-players", 0)),
+                    s.integer("custom-model-data", 0), Map.copyOf(potions), Math.max(0, s.num("damage-vs-players", 0)),
                     s.list("buffs")));
         }
         skins = out;
@@ -435,41 +443,58 @@ public final class Skins implements Listener, GenMenuApi.SkinLook, GenMenuApi.Da
     }
 
     /**
-     * The held skin's effect, refreshed while the weapon is in the main hand (short, so it ends by itself on a
+     * The held skin's effects, refreshed while the weapon is in the main hand (short, so they end by themselves on a
      * crash). A stronger or longer effect of the same type (a potion) is left alone.
      */
     private void check(Player p) {
         Skin s = p.isDead() ? null : held(p);
-        PotionEffect mine = given.get(p.getUniqueId());
-        if (s == null || s.potion() == null) {
-            if (mine != null) takeEffect(p);
-            return;
+        Map<PotionEffectType, Integer> want = s == null ? Map.of() : s.potions();
+        Map<PotionEffectType, Integer> mine = given.get(p.getUniqueId());
+        if (mine != null) {
+            for (var e : new ArrayList<>(mine.entrySet())) {
+                if (!e.getValue().equals(want.get(e.getKey()))) {
+                    takeOne(p, e.getKey(), e.getValue());
+                    mine.remove(e.getKey());
+                }
+            }
+            if (mine.isEmpty()) given.remove(p.getUniqueId());
         }
-        if (mine != null && (!mine.getType().equals(s.potion()) || mine.getAmplifier() != s.amplifier())) takeEffect(p);
-        int length = Math.max(40, file.integer("effect-ticks", 60));
-        PotionEffect now = p.getPotionEffect(s.potion());
-        boolean ours = now != null && given.containsKey(p.getUniqueId()) && now.getAmplifier() == s.amplifier()
-                && now.isAmbient() && !now.isInfinite() && now.getDuration() <= length;
-        if (now != null && !ours) {
-            // a potion of the player's own: only replaced when weaker and about to end
-            if (now.isInfinite() || now.getAmplifier() > s.amplifier() || now.getDuration() > length) return;
+        int length = length();
+        for (var w : want.entrySet()) {
+            PotionEffectType type = w.getKey();
+            int amp = w.getValue();
+            Map<PotionEffectType, Integer> gave = given.get(p.getUniqueId());
+            PotionEffect now = p.getPotionEffect(type);
+            boolean ours = now != null && gave != null && Integer.valueOf(amp).equals(gave.get(type))
+                    && now.getAmplifier() == amp && now.isAmbient() && !now.isInfinite() && now.getDuration() <= length;
+            if (now != null && !ours) {
+                // a potion of the player's own: only replaced when weaker and about to end
+                if (now.isInfinite() || now.getAmplifier() > amp || now.getDuration() > length) continue;
+            }
+            if (now == null || !ours || now.getDuration() < length - 20) {
+                p.addPotionEffect(new PotionEffect(type, length, amp, true, false, true));
+                given.computeIfAbsent(p.getUniqueId(), k -> new HashMap<>()).put(type, amp);
+            }
         }
-        if (now == null || now.getDuration() < length - 20 || !ours) {
-            PotionEffect e = new PotionEffect(s.potion(), length, s.amplifier(), true, false, true);
-            p.addPotionEffect(e);
-            given.put(p.getUniqueId(), e);
+    }
+
+    private int length() {
+        return Math.max(40, file.integer("effect-ticks", 60));
+    }
+
+    /** Takes one of our effects away (only if it still is ours: same level, short, ambient). */
+    private void takeOne(Player p, PotionEffectType type, int amp) {
+        PotionEffect now = p.getPotionEffect(type);
+        if (now != null && now.getAmplifier() == amp && now.isAmbient() && !now.isInfinite()
+                && now.getDuration() <= length()) {
+            p.removePotionEffect(type);
         }
     }
 
     private void takeEffect(Player p) {
-        PotionEffect mine = given.remove(p.getUniqueId());
+        Map<PotionEffectType, Integer> mine = given.remove(p.getUniqueId());
         if (mine == null) return;
-        PotionEffect now = p.getPotionEffect(mine.getType());
-        int length = Math.max(40, file.integer("effect-ticks", 60));
-        if (now != null && now.getAmplifier() == mine.getAmplifier() && now.isAmbient() && !now.isInfinite()
-                && now.getDuration() <= length) {
-            p.removePotionEffect(mine.getType());
-        }
+        for (var e : mine.entrySet()) takeOne(p, e.getKey(), e.getValue());
     }
 
     /** Switching the held slot: the effect follows at once (next tick, when the hand has changed). */

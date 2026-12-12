@@ -4,5 +4,8 @@ skins:
     buffs:
     - '&#7CFC9ASức mạnh I &7khi cầm'
   deadly_winter:
+    potion: speed:0
     buffs:
     - '&#7CFC9ATốc độ I &7khi cầm'
+    buffs~2:
+    - '&#55FFAATốc độ I &7khi cầm'
