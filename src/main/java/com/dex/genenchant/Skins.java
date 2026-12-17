@@ -422,7 +422,7 @@ public final class Skins implements Listener, GenMenuApi.SkinLook, GenMenuApi.Da
     public double dealt(Player attacker, LivingEntity victim) {
         if (!(victim instanceof Player)) return 0;
         Skin s = held(attacker);
-        return s == null ? 0 : s.damageVsPlayers();
+        return s == null || !owns(attacker, s.id()) ? 0 : s.damageVsPlayers();
     }
 
     @Override
@@ -450,6 +450,10 @@ public final class Skins implements Listener, GenMenuApi.SkinLook, GenMenuApi.Da
      * crash). A stronger or longer effect of the same type (a potion) is left alone.
      */
     private void check(Player p) {
+        if (!p.isDead()) {
+            stripForeign(p, EquipmentSlot.HAND);
+            stripForeign(p, EquipmentSlot.OFF_HAND);
+        }
         Skin s = p.isDead() ? null : held(p);
         Map<PotionEffectType, Integer> want = s == null ? Map.of() : s.potions();
         Map<PotionEffectType, Integer> mine = given.get(p.getUniqueId());
@@ -479,6 +483,19 @@ public final class Skins implements Listener, GenMenuApi.SkinLook, GenMenuApi.Da
                 given.computeIfAbsent(p.getUniqueId(), k -> new HashMap<>()).put(type, amp);
             }
         }
+    }
+
+    /**
+     * Only the skin's owner may use it (owner 17/12/2026): a weapon skinned by someone else (lent to an owner, skinned,
+     * given back) loses the skin as soon as a player who does not own it holds it - back to its old look, no bonus.
+     */
+    private void stripForeign(Player p, EquipmentSlot slot) {
+        ItemStack it = p.getInventory().getItem(slot);
+        Skin s = skinOf(it);
+        if (s == null || owns(p, s.id())) return;
+        p.getInventory().setItem(slot, withSkin(it, null));
+        plugin.send(p, "skin-not-owner", "name", s.name());
+        plugin.sounds().error(p);
     }
 
     private int length() {
