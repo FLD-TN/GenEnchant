@@ -55,6 +55,7 @@ public final class GenEnchantPlugin extends JavaPlugin implements Listener {
         getServer().getPluginManager().registerEvents(new EnchantFire(this), this);
         getServer().getPluginManager().registerEvents(this, this);
         getServer().getPluginManager().registerEvents(new Trims(this), this);
+        getServer().getPluginManager().registerEvents(new QuickChargeCap(this), this);
         skins = new Skins(this);
         skins.load();
         getServer().getPluginManager().registerEvents(skins, this);

@@ -34,6 +34,8 @@ enchant-removed: '&#7CFC9A✔ %enchant% còn %level% &7(hoàn %refund%)'
 # %price%
 enchant-repaired: '&#7CFC9A✔ Đã sửa đồ &7(%price%)'
 enchant-recovered: '&#7CFC9A✔ Món đồ còn trong menu Enchant lần trước đã được trả lại'
+# Nỏ có Quick Charge cao hơn giới hạn mới (22/12/2026) được hạ xuống. %level%
+quick-charge-capped: '&#FFD166Quick Charge trên nỏ của bạn đã được hạ về &f%level% &#FFD166theo giới hạn mới'
 # Skin vũ khí (11/12/2026)
 skin-weapon-only: '&#FF6B6B✘ Món này không ép skin được, hãy chọn một cây kiếm &8(&e/enchants&8)'
 skin-locked: '&#FF6B6B✘ Bạn chưa sở hữu skin %name%'

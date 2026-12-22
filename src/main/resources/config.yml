@@ -100,7 +100,7 @@ enchant:
     leggings: { protection: 6, vanishing_curse: 1, unbreaking: 6, thorns: 6 }
     boots: { protection: 6, vanishing_curse: 1, unbreaking: 6, thorns: 6 }
     # Pika (14/11/2026): kiếm / rìu Knockback III, Fire Aspect V; spear Lunge III; cung Flame V, Punch V;
-    # nỏ Quick Charge VI, Piercing V. Cúp: Strength I - V (riêng GenPvP: mỗi level +1 hit vào block thủ), không Fortune.
+    # nỏ Piercing V. Cúp: Strength I - V (riêng GenPvP: mỗi level +1 hit vào block thủ), không Fortune.
     # Lưu ý vanilla: Flame trên I không mạnh hơn (lửa luôn 5 giây); Quick Charge V trở lên = nạp tức thì.
     sword: { sharpness: 6, fire_aspect: 5, knockback: 2, unbreaking: 6, vanishing_curse: 1 }
     axe: { sharpness: 6, efficiency: 5, fire_aspect: 5, knockback: 2, unbreaking: 6, vanishing_curse: 1 }
@@ -109,7 +109,8 @@ enchant:
     spear: { sharpness: 6, lunge: 3, fire_aspect: 5, knockback: 2, unbreaking: 6, vanishing_curse: 1 }
     # Punch tối đa III (chủ server 01/12/2026: Punch V đẩy quá xa)
     bow: { power: 6, punch: 3, flame: 5, infinity: 1, unbreaking: 6, vanishing_curse: 1 }
-    crossbow: { quick_charge: 6, multishot: 1, piercing: 5, unbreaking: 6, vanishing_curse: 1 }
+    # Quick Charge tối đa II (chủ server 22/12/2026); nỏ đang có cấp cao hơn tự hạ về số này khi cầm / nạp / vào server
+    crossbow: { quick_charge: 2, multishot: 1, piercing: 5, unbreaking: 6, vanishing_curse: 1 }
     shield: { unbreaking: 6, vanishing_curse: 1 }
     elytra: { unbreaking: 6, vanishing_curse: 1 }
     # Cần câu (06/12/2026): Lure I - III (tối đa vanilla, không cần rank), Unbreaking như các món khác
