@@ -18,3 +18,4 @@ enchant.default-prices~2: [500, 25000, 500000, 5000000, 250000000, 500000000]
 enchant.rank-levels.level-5.sharpness: zeus
 enchant.xu-prices.infinity.1: 100
 enchant.items.crossbow.quick_charge: 6
+enchant.items.crossbow.quick_charge~2: 2

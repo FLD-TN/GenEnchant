@@ -20,7 +20,7 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.PlayerInventory;
 
 /**
- * Owner 22/12/2026: Quick Charge of crossbows at most II. A crossbow that already has more (bought before, anvil)
+ * Owner 22/12/2026: Quick Charge of crossbows at most II, IV since 24/12/2026. A crossbow that already has more (bought before, anvil)
  * is lowered to the cap of config.yml enchant.items.crossbow.quick_charge: on join, when held, and when the player
  * starts loading it (that click is cancelled once, so the load never runs at the old speed).
  */
@@ -41,7 +41,7 @@ final class QuickChargeCap implements Listener {
     }
 
     private int cap() {
-        return Math.max(1, plugin.cfg().integer("enchant.items.crossbow.quick_charge", 2));
+        return Math.max(1, plugin.cfg().integer("enchant.items.crossbow.quick_charge", 4));
     }
 
     /** Lowers Quick Charge of one item to the cap. True when it was changed. */
